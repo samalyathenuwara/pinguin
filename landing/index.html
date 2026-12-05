@@ -162,10 +162,13 @@ tr.us td{background:var(--soft);font-weight:600}
 .nav[data-n=light] .brand span{color:var(--mint)}
 
 /* Future: globe */
-.fhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
-.globe{position:relative;aspect-ratio:1;width:100%;max-width:460px;justify-self:end}
+
+#future{position:relative;overflow:hidden}
+.fhead{position:relative;min-height:min(78vh,720px)}
+.fhead>.rv:first-child{max-width:min(52%,620px);position:relative;z-index:1}
+.globe{position:absolute;top:50%;right:calc(-1 * max(24px,4vw) - 22vw);transform:translateY(-50%);width:min(78vw,112vh);aspect-ratio:1;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 88%,transparent);mask-image:radial-gradient(closest-side,#000 88%,transparent)}
 .globe canvas{width:100%;height:100%;display:block}
-@media(max-width:900px){.fhead{grid-template-columns:minmax(0,1fr)}.globe{justify-self:center;max-width:340px}}
+@media(max-width:900px){.fhead{min-height:0}.fhead>.rv:first-child{max-width:none}.globe{position:relative;top:auto;right:auto;transform:none;width:115%;margin:10px -7.5% 0}}
 /* tabs: one section per page, picked from the nav */
 main>section{display:none}main>section.tab-on{display:block}main>section.qwall.tab-on{display:flex}
 .links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
@@ -603,7 +606,7 @@ footer .wrap{padding-right:112px}
 <section class="sec" id="future" data-g="dark" aria-label="Future directions">
   <div class="wrap">
     <div class="fhead"><div class="rv"><p class="eyebrow">Future directions</p><h2 class="t1" style="margin-top:14px;max-width:22ch">From Baltimore to Uganda.</h2>
-    <p class="lede" style="margin-top:14px">Uganda is our first target for real-world implementation. We prove the product and the 60-minute protocol close to home, then take it to the partners already funding cold chain there.</p></div><div class="globe rv" aria-label="Globe with a route from Baltimore to Uganda" role="img"><canvas id="globe"></canvas></div></div>
+    <p class="lede" style="margin-top:14px">Uganda is our first target for real-world implementation. We prove the product and the 60-minute protocol close to home, then take it to the partners already funding cold chain there.</p></div><div class="globe" aria-label="Globe with a route from Baltimore to Uganda" role="img"><canvas id="globe"></canvas></div></div>
     <div class="path rv">
       <div class="stp"><small>Step 1 · Prove it</small><h3>Baltimore pilot</h3><p>UMD and VFC clinics test the product and the 60-minute protocol in a low-risk setting.</p></div>
       <div class="stp"><small>Step 2 · Build it</small><h3>JHU Spark + UMD</h3><p>Spark accelerator next semester. Reconnect with Dr. Justin Ortiz at UMD's Center for Vaccine Development &amp; Global Health for validation, early funding or in-kind access.</p></div>
@@ -683,14 +686,18 @@ const BAL=[-76.61,39.29],KLA=[32.58,0.35];
  const ctx=cv.getContext("2d"),interp=d3.geoInterpolate(BAL,KLA);
  const proj=d3.geoOrthographic().clipAngle(90).precision(.4),path=d3.geoPath(proj,ctx);
  let W,R,dpr;
- function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;cv.width=cv.height=W*dpr;R=W/2*.86;proj.scale(R).translate([W/2,W/2])}
+ function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;cv.width=cv.height=W*dpr;R=W*.6;proj.scale(R).translate([W/2,W/2])}
  size();new ResizeObserver(size).observe(cv);
  const t0=performance.now();
  function draw(now){
   if(!cv.offsetParent||!W){if(!RMg)requestAnimationFrame(draw);else setTimeout(()=>requestAnimationFrame(draw),500);return}
   const t=(now-t0)/1000;
-  const lam=RMg?22:22-((t*9)%360);           // ~40 s per turn
-  proj.rotate([lam,-18]);
+  // timeline: hold Baltimore 1.2s, travel 5s, hold Uganda 2.8s, glide back 1.5s
+  const L=10.5,c=RMg?7:(t%L),ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  let e,cam,fade=1;
+  if(c<1.2){e=0;cam=0}else if(c<6.2){e=ez((c-1.2)/5);cam=e}else if(c<9){e=1;cam=1}else{e=1;cam=1-ez((c-9)/1.5);fade=Math.max(0,1-(c-9)/.6)}
+  const ctr=interp(cam);
+  proj.rotate([-ctr[0]+8,-ctr[1]*.85+6]);
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
   // glow
   const g=ctx.createRadialGradient(W/2,W/2,R*.95,W/2,W/2,R*1.16);g.addColorStop(0,"rgba(116,200,223,.28)");g.addColorStop(1,"rgba(116,200,223,0)");
@@ -701,8 +708,7 @@ const BAL=[-76.61,39.29],KLA=[32.58,0.35];
   ctx.strokeStyle="rgba(116,200,223,.09)";ctx.lineWidth=.6;ctx.beginPath();path(grat);ctx.stroke();
   ctx.fillStyle="#1f5470";ctx.strokeStyle="rgba(116,200,223,.45)";ctx.lineWidth=.6;ctx.beginPath();path(land);ctx.fill();ctx.stroke();
   // arc: draw 0..1 over 4 s, hold 3 s, fade 1 s
-  const cyc=RMg?5:(t%8),pr=Math.min(1,cyc/4),fade=cyc>7?1-(cyc-7):1;
-  const e=pr<.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2,N=80,pts=[];
+  const N=80,pts=[];
   for(let i=0;i<=N*e;i++)pts.push(interp(i/N));if(e<1)pts.push(interp(e));
   // lift the arc off the surface: draw in screen space with altitude
   const P=pts.map((p,i)=>{const k=i/(pts.length-1||1)*e,alt=1+.22*Math.sin(Math.PI*k);const r=proj.rotate(),c=d3.geoRotation(r)(p);
