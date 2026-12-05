@@ -295,7 +295,7 @@ footer .wrap{padding-right:112px}
 <header class="nav" id="nav"><div class="bar">
   <!-- LOGO: p!nguin wordmark from the brand board (Nunito 900, teal "!" on light, mint on dark) -->
   <a class="brand wordmark" href="#top" aria-label="Pinguin">p<span class="wordmark-accent">!</span>nguin</a>
-  <nav class="links" aria-label="Site"><a href="#top">Home</a><a href="#night">The night</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a><a href="#future">Future</a></nav>
+  <nav class="links" aria-label="Site"><a href="#top">Home</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a><a href="#future">Future</a></nav>
   <a class="cta" href="#pilot">Join the pilot</a>
 </div></header>
 
@@ -313,7 +313,7 @@ footer .wrap{padding-right:112px}
   <path fill="#607B88" d="M209.28 155.84Q256 113.6 302.72 155.84L256 201.28Z"/></g><g id="bang"><circle cx="450" cy="70" r="64" fill="#24b99f"/><rect x="440.1" y="26.4" width="19.8" height="53.5" rx="9.9" fill="#fff"/><circle cx="450" cy="103.7" r="11.1" fill="#fff"/></g></svg></div>
     <div class="after" id="after">
       <p class="t3">Pinguin plugs into the fridge monitor a clinic already owns. When a unit fails, it finds a named owner, books a repair tech, lines up backup cold storage for staff to move the doses, and drafts the report.</p>
-      <div class="row"><a class="pill solid" href="#pilot">Join the pilot</a><a class="pill" href="#night">Watch a rescue</a></div>
+      <div class="row"><a class="pill solid" href="#pilot">Join the pilot</a><a class="pill" href="#how">Watch a rescue</a></div>
       <p class="eyebrow" style="margin-top:28px">Detect · dispatch · transfer · within 60 minutes</p>
     </div>
     <div class="hint" id="hint" aria-hidden="true">⌄</div>
@@ -330,7 +330,7 @@ footer .wrap{padding-right:112px}
   </div>
 </section>
 
-<section class="ch" id="night" data-g="dark" style="height:340vh" aria-label="One night, one fridge">
+<section class="ch" id="night" data-tab="how" data-g="dark" style="height:340vh" aria-label="One night, one fridge">
   <div class="view">
     <div class="wash" id="wash"></div>
     <div class="tcopy"><div class="wrap">
@@ -614,10 +614,11 @@ function show(){
   pager.dataset.g=secs[i].dataset.g||"light";
   pager.innerHTML=(i>0?`<a href="#${ids[i-1]}">← ${label(ids[i-1])}</a>`:"")+(i<ids.length-1?`<a class="next" href="#${ids[i+1]}">${label(ids[i+1])} →</a>`:"");
   document.title=(id==="top"?"":label(id)+" · ")+"Pinguin Vaccine Rescue";
-  if(inner)inner.scrollIntoView();else scrollTo(0,0);
+  if(inner&&inner.matches("main>section"))inner=null;
+  const go=()=>inner?inner.scrollIntoView():scrollTo(0,0);go();requestAnimationFrame(go);setTimeout(go,60);
   dispatchEvent(new Event("resize"));
 }
-addEventListener("hashchange",show);show();
+history.scrollRestoration="manual";addEventListener("hashchange",show);show();addEventListener("load",()=>setTimeout(show,0));
 }
 </script>
 <script>
