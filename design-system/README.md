@@ -7,7 +7,7 @@ The identity pairs a calm, cool aurora palette with one unmistakable alert mark:
 ## Name and wordmark
 
 - The company, product and penguin assistant are all **Pinguin** in running text.
-- The **logo** is the wordmark **p!nguin**: lowercase Nunito 900 with the "!" in `aurora-teal` (mint `#9bf0d0` on dark). The "!" lives in the logo and in the penguin's alert bubble only.
+- The **logo** is the wordmark **p!nguin**: lowercase Nunito 900 (the only place Nunito is used) with the "!" in `aurora-teal` (mint `#9bf0d0` on dark). The "!" lives in the logo and in the penguin's alert bubble only.
 - Logo files: `Logos/pinguin-wordmark.svg` (ink on light) and `Logos/pinguin-aurora.svg` (on a polar sky with aurora bands). Both set the word as live text in Nunito, so outline them before print.
 - Directions on the board: rounded primary on frost, teal signal on white, night shift (white with mint "!") on deep blue.
 
@@ -37,8 +37,9 @@ Aurora gradient: polar sky `#071b30 → #153b52 → #102b3b`, with soft bands of
 
 ## Type
 
-- **Nunito** for interface and headlines (700 headings with tight tracking, 900 for the wordmark).
-- **DM Mono** for operational data: times, countdowns, temperatures, route IDs, and small uppercase system labels.
+- **Instrument Sans** for everything in the interface: display headlines (600, tight tracking), titles, body, buttons and labels. No serif.
+- **DM Mono** for operational data: times, countdowns, temperatures, route IDs and small uppercase system labels.
+- **Nunito 900 is for the p!nguin wordmark only.** Never use it for UI text.
 
 ## Shape and space
 

@@ -1,5 +1,7 @@
 # Pinguin
 
+**Landing page:** [`landing/index.html`](landing/index.html). To view it in a browser, download the file and open it. A one-click live link goes here once GitHub Pages is on. Chat needs the server below.
+
 **Your monitor tells you the fridge died. Pinguin tells you what to do in the next 60 minutes.**
 
 Grokathon 2026 · Vaccine cold chain
