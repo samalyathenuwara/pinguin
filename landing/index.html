@@ -498,10 +498,10 @@ footer .wrap{padding-right:112px}
   <div class="wrap">
     <p class="eyebrow">Business</p>
     <h2 class="t1" id="who-buys-pinguin" style="margin-top:14px">Who buys Pinguin</h2>
-    <p class="lede" style="margin-top:14px">We’re starting with independent pediatric practices and community health centers. The practice manager or operations lead buys Pinguin. The vaccine coordinator uses it when a fridge alarm goes off.</p>
+    <p class="lede" style="margin-top:14px">We’re starting with independent pediatric practices and community health centers. The clinic pays for the subscription, the practice manager or operations lead approves it, and the vaccine coordinator uses it when a fridge alarm goes off.</p>
 
     <h3 class="bh">Why we charge per site</h3>
-    <p class="bsub">One clinic team responds whether one fridge fails or four do. Our proposed U.S. price is <strong>$79 per site per month ($948 per year)</strong> for up to four storage units. Clinics pay repair vendors directly.</p>
+    <p class="bsub">The Baltimore pilot has no subscription fee. Afterward, we’ll test <strong>$79 per clinic site per month ($948 per year)</strong> for up to four storage units. One on-call team covers the site, whether it has one fridge or four. A U.S. state immunization program could later cover multiple clinics under one contract.</p>
     <div class="bgrid">
       <div class="bcard"><h4>Pricing comparison</h4>
         <table class="roi"><tbody>
@@ -519,26 +519,39 @@ footer .wrap{padding-right:112px}
       </div>
     </div>
 
+    <h3 class="bh">What it costs</h3>
+    <p class="bsub">Pinguin pays to run the software. Clinics pay the repair vendor directly when a fridge needs service.</p>
+    <div class="tbl" style="margin-top:14px"><table>
+      <thead><tr><th scope="col">Cost</th><th scope="col">Who covers it</th><th scope="col">Planning estimate</th></tr></thead>
+      <tbody>
+        <tr><td>Hosting, alert messages, and routine support</td><td>Pinguin</td><td>About <strong>$12 per site per month</strong>, to test in Baltimore</td></tr>
+        <tr><td>Clinic setup and monitor integrations</td><td>Pinguin</td><td>Tracked separately during the pilot</td></tr>
+        <tr><td>Refrigeration repair</td><td>Clinic</td><td>Billed directly by the repair vendor</td></tr>
+        <tr><td>Replacement doses</td><td>Clinic, if its program requires replacement</td><td>Depends on which doses were lost</td></tr>
+      </tbody>
+    </table></div>
+
     <h3 class="bh">How Pinguin fits with existing monitors</h3>
-    <p class="bsub">The monitor raises the alarm. Pinguin calls the on-call team, books a repair, coordinates backup storage and drafts the report. Clinic staff move the doses, review the draft and submit it.</p>
+    <p class="bsub">The monitor detects the fridge failure. Pinguin alerts the on-call team, tracks repair requests, helps staff coordinate backup storage and drafts the incident report. Clinic staff lead the response, arrange the repair, confirm storage, move the doses and review and submit the report.</p>
     <div class="tbl rv" style="margin-top:18px"><table>
-      <thead><tr><th>Product</th><th>Alerts</th><th>Books the repair</th><th>Coordinates backup storage</th><th>Prepares an incident report</th></tr></thead>
+      <thead><tr><th>Product</th><th>Alerts</th><th>Repair requests</th><th>Backup storage</th><th>Prepares an incident report</th></tr></thead>
       <tbody>
         <tr><td><a href="https://www.carrier.com/us/en/news/corporate/2024/sensitechto-strengthen-life-sciences-cold-chain-solutions-with-acquisition-of-berlinger-co-monitoring-solutions/">Berlinger Fridge-tag</a> (Sensitech)</td><td>On-device; cloud extra</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
         <tr><td><a href="https://www.sonicu.com/solutions/regulatory-compliance-reporting/cdc-vaccine-for-children">Sonicu</a></td><td class="ck">Escalates</td><td class="no">No</td><td class="no">No</td><td>Logs only</td></tr>
         <tr><td><a href="https://www.sensoscientific.com/applications/vaccine-temperature-monitoring/">SensoScientific</a></td><td class="ck">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
         <tr><td><a href="https://www.technet-21.org/fr/tableau-de-bord/blogs/a-history-of-coldtrace">Nexleaf ColdTrace</a></td><td class="ck">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
         <tr><td>Status quo: binder and phone tree</td><td>Someone notices</td><td>Manager calls around</td><td>Staff improvise</td><td>Typed up later</td></tr>
-        <tr class="us"><td>Pinguin</td><td class="ck">Calls on-call staff</td><td class="ck">Books a vendor</td><td class="ck">Confirms a backup site</td><td class="ck">Drafts it for clinic review and submission</td></tr>
+        <tr class="us"><td>Pinguin</td><td class="ck">Alerts on-call staff</td><td class="ck">Tracks staff requests</td><td class="ck">Tracks staff confirmation</td><td class="ck">Drafts it for clinic review and submission</td></tr>
       </tbody></table></div>
 
     <h3 class="bh">Market size</h3>
+    <p class="bsub"><strong>Global opportunity.</strong> Vaccine programs need help responding when cold-chain equipment fails. Uganda is the first international market we’d explore after Baltimore. We’d work with a local immunization partner to identify eligible facilities, who would pay and what the service would cost to run. Global pricing and market size are open.</p>
     <div class="tbl" style="margin-top:14px"><table>
       <thead><tr><th scope="col">U.S. market</th><th scope="col">Annual subscriptions</th><th scope="col">Basis</th></tr></thead>
       <tbody>
-        <tr><th scope="row">TAM · National ceiling</th><td><strong>$35.1M</strong></td><td>About 37,000 U.S. Vaccines for Children (VFC) sites × $948 per year. <a href="https://www.cdc.gov/vaccines-for-children/media/pdfs/2026/07/vfc-ops-guide-508.pdf#page=18">CDC site count</a></td></tr>
-        <tr><th scope="row">SAM · Utah-based estimate</th><td><strong>$26.9M</strong></td><td>About 28,400 sites at $948 per year if the U.S. matches Utah’s mix. Private providers and health centers account for 266 of Utah’s 347 VFC sites. <a href="https://immunize.utah.gov/wp-content/uploads/VFC-report_Mar2026_ADA-Compliant.pdf">Utah provider mix</a></td></tr>
-        <tr><th scope="row">SOM · Modeled 2031 year-end run rate</th><td><strong>$5.32M</strong></td><td>3,500 clinic subscriptions × $948 plus 4,000 state-licensed sites × an assumed $500 per year.</td></tr>
+        <tr><th scope="row">TAM · U.S. VFC ceiling</th><td><strong>$35.1M</strong></td><td>About 37,000 U.S. Vaccines for Children (VFC) sites × $948 per year. <a href="https://www.cdc.gov/vaccines-for-children/media/pdfs/2026/07/vfc-ops-guide-508.pdf#page=18">CDC site count</a></td></tr>
+        <tr><th scope="row">SAM · First U.S. segments (estimate)</th><td><strong>$26.9M</strong></td><td>About 28,400 sites at $948 per year if the U.S. matches Utah’s mix. Private providers and health centers account for 266 of Utah’s 347 VFC sites. <a href="https://immunize.utah.gov/wp-content/uploads/VFC-report_Mar2026_ADA-Compliant.pdf">Utah provider mix</a></td></tr>
+        <tr><th scope="row">SOM · Modeled U.S. year-end 2031 target</th><td><strong>$5.32M</strong></td><td>Annual subscription run rate across distinct sites: 3,500 clinic sites × $948 plus 4,000 U.S. state-licensed sites × an assumed $500 per year.</td></tr>
       </tbody>
     </table></div>
 
@@ -552,7 +565,6 @@ footer .wrap{padding-right:112px}
         <tr><td>Projected revenue</td><td>$12k</td><td>$162k</td><td>$1.05M</td><td>$2.60M</td><td>$4.84M</td></tr>
         <tr><td>Projected EBITDA</td><td>−$239k</td><td>−$561k</td><td>−$560k</td><td>−$122k</td><td>+$1.06M</td></tr></tbody></table></div>
     </div>
-    <p class="bsub" style="margin-top:14px">Uganda is a future market to explore. Pricing and who would pay are open questions.</p>
 
     <div class="business-pilot" style="margin-top:48px">
       <h3 class="t3" id="business-pilot-title">Where we start</h3>
