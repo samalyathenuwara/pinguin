@@ -20,12 +20,14 @@
 </p>
 
 <p align="center">
-  <a href="landing/index.html"><b>Landing page</b></a> ·
+  <a href="https://pinguin-j5ou.onrender.com"><b>Live site</b></a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#ask-pinguin">Ask Pinguin</a> ·
   <a href="#run-it-locally">Run it locally</a> ·
   <a href="design-system/">Design system</a>
 </p>
+
+<p align="center"><sub>The live site runs on a free Render instance: the first visit after it idles can take about 30 seconds to wake up.</sub></p>
 
 <p align="center">
   <img alt="Scrolling through the Pinguin landing page: the hero, one night with a failing fridge, and the four steps" src="docs/media/demo.gif" width="880" />
@@ -132,7 +134,7 @@ whether a dose is still usable.
 
 | Part | Status |
 | --- | --- |
-| Landing page with the scroll story and the night demo | Built ([`landing/`](landing/)) |
+| Landing page with the scroll story and the night demo | Built and [live](https://pinguin-j5ou.onrender.com) ([`landing/`](landing/)) |
 | Ask Pinguin chat, Node server, xAI Grok streaming | Built, 17 tests ([`server/`](server/)) |
 | Design system and brand | Built ([`design-system/`](design-system/), [`brand/`](brand/)) |
 | Logger connectors, dispatch, rescue and report drafting | Designed; the night demo uses a sample clinic and sample numbers |

@@ -47,9 +47,9 @@ Radius: `radius-control` 10px (buttons, inputs), `radius-card` 18px, `radius-pil
 
 ## Pinguin, the penguin assistant
 
-Website icons are a little geometric penguin in four moods: resting, alert, thinking, and happy (`Mascot/pinguin-resting.svg`, `pinguin-alert.svg`, `pinguin-thinking.svg`, `pinguin-happy.svg`). Same ink body, white face, and amber beak. The teal "!" appears only on alert.
+Website icons are a flat, minimal penguin in four moods: resting, alert, thinking, and happy (`Mascot/pinguin-resting.svg`, `pinguin-alert.svg`, `pinguin-thinking.svg`, `pinguin-happy.svg`). One solid ink silhouette with a white heart-shaped face, white belly, dot eyes and a small ink beak. The teal "!" appears only on alert.
 
-The speech-bubble portraits are a round polar-ink penguin with a white face, pink cheeks, and an amber beak. The alert bubble is the teal "!" from the wordmark.
+The speech-bubble portraits put the same flat penguin in a round frame: snow mist for calm, soft alert pink for ping, snow mist with a green check for resolved. The alert bubble is the teal "!" from the wordmark.
 
 | State | Asset | When |
 | --- | --- | --- |
