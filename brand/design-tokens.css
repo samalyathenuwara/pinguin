@@ -1,0 +1,39 @@
+:root {
+  /* Brand */
+  --pinguin-ink: #102b3b;
+  --pinguin-aurora-teal: #24b99f;
+  --pinguin-rescue-blue: #276b89;
+  --pinguin-ice-blue: #74c8df;
+  --pinguin-boreal-green: #8fe4bd;
+  --pinguin-snow-mist: #e1f5f1;
+  --pinguin-frost: #e1f5f1;
+  --pinguin-alert-amber: #ffbd73;
+  --pinguin-mint: #b6f1dc;
+  --pinguin-white: #ffffff;
+
+  /* Semantic UI */
+  --color-page: #f2f8f8;
+  --color-surface: var(--pinguin-white);
+  --color-text: var(--pinguin-ink);
+  --color-text-muted: #607b88;
+  --color-primary: var(--pinguin-rescue-blue);
+  --color-secondary: var(--pinguin-aurora-teal);
+  --color-alert: #bd5269;
+  --color-alert-accent: var(--pinguin-alert-amber);
+  --color-border: #d7e9eb;
+
+  /* Typography */
+  --font-ui: "Nunito", "Quicksand", "Avenir Next", sans-serif;
+  --font-data: "DM Mono", "SFMono-Regular", monospace;
+
+  /* Shape and spacing */
+  --radius-control: 10px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+}

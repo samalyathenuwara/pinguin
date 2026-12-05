@@ -1,0 +1,85 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-05T18:30:00Z"
+ },
+ "title": "Pinguin",
+ "namespace": "Pinguin",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos",
+  "Mascot"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "pinguin-wordmark.svg",
+    "pinguin-aurora.svg"
+   ],
+   "files": {
+    "pinguin-wordmark.svg": {
+     "name": "pinguin-wordmark.svg",
+     "blob": "0f51fd9879932bcea4aadc7ca7041522",
+     "size": 8383,
+     "type": "image/svg+xml"
+    },
+    "pinguin-aurora.svg": {
+     "name": "pinguin-aurora.svg",
+     "blob": "2083fe8900143a82a45c878a9c606ac2",
+     "size": 9469,
+     "type": "image/svg+xml"
+    },
+    "coldline-mark.svg": {
+     "name": "coldline-mark.svg",
+     "blob": "f14d0566cfc9d1fd7858d0e857252b14",
+     "size": 8101,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Mascot": {
+   "name": "Mascot",
+   "tile": "l",
+   "order": [
+    "pinguin-calm.svg",
+    "pinguin-ping.svg",
+    "pinguin-resolved.svg"
+   ],
+   "files": {
+    "pinguin-calm.svg": {
+     "name": "pinguin-calm.svg",
+     "blob": "dbb76f66fecc59f179f288dc7a125008",
+     "size": 8798,
+     "type": "image/svg+xml"
+    },
+    "pinguin-ping.svg": {
+     "name": "pinguin-ping.svg",
+     "blob": "9ad9767dbc30e6435ecaeea4fa6d41a5",
+     "size": 8978,
+     "type": "image/svg+xml"
+    },
+    "pinguin-resolved.svg": {
+     "name": "pinguin-resolved.svg",
+     "blob": "0e3bd814b83edb4998442e931e05c781",
+     "size": 8985,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Ye Yint",
+  "at": "2026-12-05T19:05:00Z",
+  "via": "Claude project thread",
+  "note": "Rebuilt from Ye Yint's brand board: aurora palette, Nunito + DM Mono, p!nguin wordmark logos, new components (Wordmark, RescueTimer)."
+ }
+}

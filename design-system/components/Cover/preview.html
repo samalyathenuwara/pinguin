@@ -1,0 +1,35 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Pinguin</title>
+<style>
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font-family:var(--font-ui);overflow:hidden}
+.cover{position:relative;height:288px;overflow:hidden}
+.art{position:absolute;top:0;left:480px;width:480px;height:288px;overflow:hidden}
+.art svg{display:block;width:480px;height:288px}
+.night{fill:var(--polar-night)}.blue{fill:var(--primary)}.glow{fill:var(--ice-glow)}.teal{fill:var(--aurora-teal)}.green{fill:var(--boreal-green)}.mist{fill:var(--snow-mist)}
+.band{fill:none;stroke-linecap:round}
+.words{position:absolute;left:32px;bottom:32px;max-width:440px}
+.name{margin:0;font-size:104px;line-height:.92;font-weight:900;letter-spacing:-.04em;color:var(--ink)}
+.tag{margin:8px 0 0 4px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+</style></head><body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      polar-night 312x320 slab bled off top and right (the anchor) · primary 120x136 · ice-glow 120x72 · boreal-green 56x56 disc · teal "!" once
+  arrangement one dark slab with satellites at its left edge, bottoms on one line space-8 above the edge, space-3 gutters
+  pattern     aurora bands, from "teal and green flow through it like northern lights": three pill-capped strokes across the slab in teal, ice-glow and boreal-green
+  scales      gutters space-3 (12); inset space-8 (32); corners radius-card (18); bands as pills
+-->
+<rect class="night" x="168" y="-18" width="330" height="274" rx="18"/>
+<rect class="blue" x="36" y="120" width="120" height="136" rx="18"/>
+<rect class="mist" x="36" y="36" width="120" height="72" rx="18"/>
+<circle class="green" cx="96" cy="72" r="22"/>
+<path class="band" d="M190 170 C 250 120, 300 190, 360 140 S 450 110, 500 90" stroke="var(--aurora-teal)" stroke-width="18"/>
+<path class="band" d="M190 206 C 250 164, 310 224, 370 180 S 450 156, 500 140" stroke="var(--ice-glow)" stroke-width="8"/>
+<path class="band" d="M190 234 C 260 200, 320 248, 380 214 S 460 196, 500 186" stroke="var(--boreal-green)" stroke-width="4"/>
+<rect class="teal" x="420" y="30" width="14" height="44" rx="7"/><circle class="teal" cx="427" cy="92" r="8"/>
+</svg></div>
+<div class="words"><h1 class="name">Pinguin</h1><p class="tag">Cold chain, covered. Detect, dispatch, transfer within 60 minutes.</p></div>
+</div></body></html>

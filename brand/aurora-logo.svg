@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="title">
+  <title id="title">p!nguin aurora gradient logo</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b30"/><stop offset=".55" stop-color="#153b52"/><stop offset="1" stop-color="#102b3b"/></linearGradient>
+    <linearGradient id="aurora" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#24b99f" stop-opacity="0"/><stop offset=".35" stop-color="#37d4a4" stop-opacity=".84"/><stop offset=".7" stop-color="#74c8df" stop-opacity=".7"/><stop offset="1" stop-color="#8fe4bd" stop-opacity="0"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+    <linearGradient id="word" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1f5f1"/></linearGradient>
+  </defs>
+  <rect width="1200" height="400" rx="34" fill="url(#sky)"/>
+  <path d="M-40 215C170 95 270 250 480 135S790 92 935 170s210 27 320-80v150c-160 120-235 80-390 35S605 238 430 295 116 320-40 350Z" fill="url(#aurora)" opacity=".7" filter="url(#soft)"/>
+  <path d="M-40 245C155 148 285 266 475 170s300-60 442 7 210 40 343-43" fill="none" stroke="url(#aurora)" stroke-width="30" opacity=".66"/>
+  <path d="M-30 289C150 204 283 307 466 219s302-45 436 16 235 32 354-27" fill="none" stroke="url(#aurora)" stroke-width="11" opacity=".48"/>
+  <text x="600" y="248" text-anchor="middle" font-family="Nunito, Quicksand, Avenir Next, sans-serif" font-size="150" font-weight="800" letter-spacing="2" fill="url(#word)">p<tspan fill="#55e2b6">!</tspan>nguin</text>
+</svg>

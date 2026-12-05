@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinguin Vaccine Rescue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a scroll story for judges, calm and cinematic, one alarm
+   IDEA one fridge's bad night told in pinned chapters, like a product film
+   PICTURE Pinguin lit on a night ground, then the temperature trace drawing as you scroll
+   COLOUR Ye Yint's brand board: polar night, glacial blue, aurora teal and boreal green; rose and amber only for urgency
+   TYPE Nunito (interface, headlines) + DM Mono (times, temperatures, labels)
+   LAYOUT centred hero, sticky full-screen chapters alternating dark and light, floating capsule nav */
+/* PALETTE: mirrors the Pinguin design system tokens. Swap colour values here only. */
+:root{--night:#0b2235;--deep:#102b3b;--ink:#102b3b;--mute:#607b88;--line:#d7e9eb;--soft:#e1f5f1;--paper:#f2f8f8;--card:#ffffff;--ice:#276b89;--ice-hi:#74c8df;--ice-soft:#e1f5f1;--teal:#24b99f;--mint:#9bf0d0;--green:#8fe4bd;--alert:#bd5269;--alert-hi:#ef7d96;--beak:#ffbd73;--on-dark:#ffffff;--on-dark-mute:#b9c5dc;--sky1:#071b30;--sky2:#153b52;--font:Nunito,"Avenir Next",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--on-dark);font:17px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+[data-g=dark]{background:var(--night);color:var(--on-dark);--fg:var(--on-dark);--fg2:var(--on-dark-mute);--hair:rgba(255,255,255,.14);--ok:var(--ice-hi);--bad:var(--alert-hi)}
+[data-g=light]{background:var(--paper);color:var(--ink);--fg:var(--ink);--fg2:var(--mute);--hair:var(--line);--ok:var(--ice);--bad:var(--alert)}
+.eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg2)}
+.display{font-size:clamp(44px,7.4vw,84px);line-height:1.03;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.t1{font-size:clamp(34px,5vw,56px);line-height:1.06;font-weight:800;letter-spacing:-.04em;text-wrap:balance}
+.t3{font-size:clamp(21px,2.4vw,28px);line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.lede{color:var(--fg2);max-width:60ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(24px,4vw)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--hair);background:transparent;color:var(--fg);font:700 15px var(--font);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s,opacity .2s}
+.pill:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.pill.solid{background:var(--ice);color:#fff;border-color:var(--ice)}
+[data-g=dark] .pill.solid{background:var(--teal);border-color:var(--teal);color:var(--night)}
+.pill.alert{background:var(--teal);border-color:var(--teal);color:var(--night)}
+.pill:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* nav: transparent over the hero, a glass capsule once scrolled, in the colours of the ground beneath */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:center;padding:10px 12px 0;pointer-events:none}
+.bar{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;max-width:1180px;height:54px;padding:0 8px 0 18px;border-radius:999px;border:1px solid transparent;transition:max-width .6s cubic-bezier(.2,.8,.2,1),background .4s,border-color .4s,box-shadow .4s}
+.nav.on .bar{max-width:900px;background:color-mix(in srgb,var(--nb) 72%,transparent);border-color:var(--nh);box-shadow:0 10px 30px rgba(4,16,28,.18);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
+.nav{--nb:var(--night);--nf:var(--on-dark);--nm:var(--on-dark-mute);--nh:rgba(255,255,255,.14)}
+.nav[data-n=light]{--nb:var(--card);--nf:var(--ink);--nm:var(--mute);--nh:var(--line)}
+.brand{font:900 24px/1 var(--font);letter-spacing:-.04em;text-decoration:none;color:var(--nf)}
+.brand span{color:var(--teal)}.nav:not([data-n=light]) .brand span{color:var(--mint)}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--nm);text-decoration:none}
+.links a:hover{color:var(--nf);background:color-mix(in srgb,var(--nf) 9%,transparent)}
+.cta{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--teal);color:var(--night);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+/* chapters: tall sections whose inner view sticks while their timeline plays */
+.ch{position:relative}
+.view{position:sticky;top:0;height:100svh;overflow:hidden}
+/* hero */
+.glow{position:absolute;left:50%;top:60%;width:min(92vw,1100px);aspect-ratio:1.6;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(36,185,159,.3),transparent 70%),radial-gradient(closest-side,rgba(116,200,223,.12),transparent 60%);filter:blur(20px);pointer-events:none}
+.head{position:absolute;inset:calc(54px + 9vh) 0 auto;text-align:center;padding:0 24px}
+.line{display:block;overflow:hidden;padding-bottom:.06em}
+.line>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.ready .line>span{transform:none}
+.ready .line:nth-child(2)>span{transition-delay:.12s}
+.pg{position:absolute;left:50%;top:0;width:min(40vh,60vw);aspect-ratio:1;will-change:transform}
+.pg svg{width:100%;height:100%;overflow:visible}
+.after{position:absolute;inset:auto 0 max(8vh,40px);text-align:center;padding:0 24px;max-width:780px;margin:0 auto}
+.after>*{opacity:0;transform:translateY(40px)}
+.after .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:22px;color:var(--fg2);animation:hint 2s infinite}
+@keyframes hint{50%{transform:translate(-50%,6px)}}
+/* trace chapter */
+.wash{position:absolute;inset:0;pointer-events:none}
+.tcopy{position:absolute;top:calc(54px + 6vh);left:0;right:0}
+.tcopy .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.fig{position:absolute;left:0;right:0;bottom:7vh;height:min(48vh,440px)}
+.fig svg{width:100%;height:100%;display:block}
+.fig text{font:12px var(--mono);fill:var(--on-dark-mute)}
+.meter b{display:block;font:500 clamp(34px,5vw,56px)/1 var(--mono);letter-spacing:-.04em}
+.meter .trk{display:block;height:3px;border-radius:9px;background:rgba(255,255,255,.14);margin-top:12px;overflow:hidden}
+.meter .trk i{display:block;height:100%;background:currentColor;border-radius:9px;transform-origin:left;transform:scaleX(0)}
+.say{position:absolute;max-width:300px;padding:10px 14px;border-radius:18px 18px 18px 6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:15px;line-height:1.4;opacity:0;transition:opacity .3s,transform .3s;transform:translateY(8px)}
+.say.show{opacity:1;transform:none}
+.say b{color:var(--alert-hi)}.say.ok b{color:var(--ice-hi)}
+/* steps chapter */
+.steps .view{display:grid;align-items:center}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.scopy{position:relative;min-height:260px}
+.step{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.step.on{opacity:1;transform:none}
+.step p{margin-top:14px}
+.dots{display:flex;gap:8px;margin-top:28px}
+.dots i{width:28px;height:4px;border-radius:9px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--teal)}
+.screen{position:relative;aspect-ratio:4/3.2;border-radius:18px;background:var(--soft);overflow:hidden}
+.card{position:absolute;left:8%;right:8%;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 32px rgba(16,43,59,.10);opacity:0;transform:translateY(30px) scale(.97);transition:opacity .5s,transform .5s}
+.card.on{opacity:1;transform:none}
+.card small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.card b{display:block;font-size:19px;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--ice-soft);color:var(--ice)}
+.chip.a{background:var(--card);border:1px solid var(--line);color:var(--alert)}
+.chip.a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--alert)}
+/* numbers, lists */
+.sec{padding:clamp(72px,10vw,120px) 0}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px;text-align:center}
+.nums b{display:block;font:500 clamp(40px,5vw,58px)/1 var(--mono);letter-spacing:-.05em}
+.nums span{display:block;margin-top:12px;font-size:15px;color:var(--mute)}
+.cap{font-size:13px;color:var(--fg2);text-align:center;max-width:62ch;margin:44px auto 0}
+.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px;margin-top:48px}
+.list div{border-top:1px solid var(--hair);padding:22px 0}
+.list h3{font-size:21px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.list h3 em{font-style:normal;color:var(--fg2);transition:transform .2s}
+.list div:hover h3 em{transform:translateX(4px)}
+.list p{margin-top:8px;font-size:15px;color:var(--fg2)}
+.list .price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:10px;white-space:nowrap;color:var(--fg)}
+.tbl{overflow-x:auto;margin-top:40px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-weight:700}td.y{color:var(--ok);font-weight:700}td.n{color:var(--fg2)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+/* closing */
+.close{text-align:center}
+form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+input,select{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:var(--on-dark);font:16px var(--font)}
+input{width:min(320px,100%)}select option{color:var(--ink)}
+.ok{display:none;margin-top:24px;color:var(--mint)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:28px;font-size:13px;color:var(--on-dark-mute);border-top:1px solid rgba(255,255,255,.1)}
+@media(max-width:900px){.links{display:none}.cta{margin-left:auto}.tcopy .wrap,.sgrid{grid-template-columns:minmax(0,1fr)}.sgrid{gap:24px}.scopy{min-height:200px}.screen{aspect-ratio:4/2.6}.nums,.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.nums,.list{grid-template-columns:minmax(0,1fr)}.meter{display:none}.say{max-width:240px;font-size:14px}table{font-size:13px}th,td{padding:10px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="bar">
+  <!-- LOGO: p!nguin wordmark from the brand board (Nunito 900, teal "!" on light, mint on dark) -->
+  <a class="brand" href="#top" aria-label="Pinguin">p<span>!</span>nguin</a>
+  <nav class="links" aria-label="Site"><a href="#night">The night</a><a href="#how">How it works</a><a href="#numbers">Why now</a><a href="#business">Business</a></nav>
+  <a class="cta" href="#pilot">Join the pilot</a>
+</div></header>
+
+<main>
+<section class="ch" id="top" data-g="dark" style="height:260vh" aria-label="Pinguin">
+  <div class="view" style="background:radial-gradient(ellipse at 50% 112%,rgba(36,185,159,.55) 0,transparent 48%),radial-gradient(ellipse at 18% -6%,rgba(39,107,137,.7) 0,transparent 55%),linear-gradient(135deg,var(--sky1),var(--sky2) 56%,var(--deep))">
+    <div class="glow" id="glow"></div>
+    <div class="head" id="head">
+      <p class="eyebrow">Cold chain, covered · Grokathon 2026</p>
+      <h1 class="display" style="margin-top:16px"><span class="line"><span>Your vaccine fridge just failed.</span></span><span class="line"><span>Pinguin already has a plan.</span></span></h1>
+    </div>
+    <div class="pg" id="pg"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="32" cy="67" rx="17" ry="3" fill="#000" opacity=".35"/><ellipse cx="25" cy="63" rx="6" ry="3" fill="var(--beak)"/><ellipse cx="39" cy="63" rx="6" ry="3" fill="var(--beak)"/><ellipse cx="13" cy="42" rx="5" ry="12" transform="rotate(18 13 42)" fill="var(--deep)" stroke="#74c8df" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="51" cy="42" rx="5" ry="12" transform="rotate(-18 51 42)" fill="var(--deep)" stroke="#74c8df" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="32" cy="38" rx="20" ry="24" fill="var(--deep)" stroke="#74c8df" stroke-opacity=".45" stroke-width=".7"/><path d="M32 22c9 0 14 6 14 14v6c0 10-6 17-14 17s-14-7-14-17v-6c0-8 5-14 14-14z" fill="#fff"/><circle cx="26.5" cy="31" r="2.6" fill="var(--ink)"/><circle cx="37.5" cy="31" r="2.6" fill="var(--ink)"/><circle cx="27.3" cy="30.2" r=".9" fill="#fff"/><circle cx="38.3" cy="30.2" r=".9" fill="#fff"/><circle cx="22.5" cy="36" r="2.2" fill="#ffb3ad"/><circle cx="41.5" cy="36" r="2.2" fill="#ffb3ad"/><path d="M28.5 34.5h7L32 39z" fill="var(--beak)"/><g id="bang" opacity="0"><circle cx="56" cy="13" r="9" fill="var(--teal)"/><rect x="54.7" y="7.5" width="2.6" height="7.5" rx="1.3" fill="#fff"/><circle cx="56" cy="18" r="1.6" fill="#fff"/></g></svg></div>
+    <div class="after" id="after">
+      <p class="t3">Pinguin plugs into the fridge monitor a clinic already owns. When a unit fails, it wakes the right person, books a repair tech, moves the doses to a clinic with room, and drafts the report.</p>
+      <div class="row"><a class="pill solid" href="#pilot">Join the pilot</a><a class="pill" href="#night">Watch a rescue</a></div>
+      <p class="eyebrow" style="margin-top:28px">Detect · dispatch · transfer · within 60 minutes</p>
+    </div>
+    <div class="hint" id="hint" aria-hidden="true">⌄</div>
+  </div>
+</section>
+
+<section class="ch" id="night" data-g="dark" style="height:340vh" aria-label="One night, one fridge">
+  <div class="view">
+    <div class="wash" id="wash"></div>
+    <div class="tcopy"><div class="wrap">
+      <div><p class="eyebrow">Friday, 11:40 PM · Riverside Family Clinic · Unit B</p><h2 class="t1" style="margin-top:12px" id="ttl">412 doses. A compressor about to quit.</h2></div>
+      <div class="meter" id="meter" style="color:var(--on-dark)"><p class="eyebrow">Doses out of range</p><b id="mins">0 min</b><span class="trk"><i id="mbar"></i></span><p class="eyebrow" style="margin-top:10px" id="clk">11:40 PM · 4.6°C</p></div>
+    </div></div>
+    <div class="fig" id="fig"><svg id="tr" aria-label="Fridge temperature over two hours against the 2 to 8 °C band"></svg>
+      <div class="say" id="say"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch steps" id="how" data-g="light" style="height:420vh" aria-label="How it works">
+  <div class="view"><div class="wrap" style="width:100%">
+    <p class="eyebrow">How it works</p>
+    <div class="sgrid" style="margin-top:18px">
+      <div>
+        <div class="scopy">
+          <div class="step on"><h2 class="t1">Hear it early</h2><p class="lede">Pinguin reads the logger you already own and flags a rising trend minutes before the fridge leaves 2–8°C, not after.</p></div>
+          <div class="step"><h2 class="t1">Wake a human</h2><p class="lede">It calls the on-call staff in order until someone answers, and books a vetted refrigeration tech nearby.</p></div>
+          <div class="step"><h2 class="t1">Move the doses</h2><p class="lede">It finds a clinic close by with spare cold space, confirms the hand-off and walks staff through packing.</p></div>
+          <div class="step"><h2 class="t1">File the paperwork</h2><p class="lede">Grok drafts the CDC troubleshooting record and state VFC report from the logged data. Staff review and sign.</p></div>
+        </div>
+        <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="card on" style="top:10%"><small>Unit B · 11:52 PM</small><b>Warming 0.4°C a minute</b><span class="chip a">Leaves range in about 8 min</span></div>
+        <div class="card" style="top:34%"><small>Calling · attempt 2</small><b>Nurse M. Ruiz answered</b><span class="chip">Repair tech booked, arriving 1:20 AM</span></div>
+        <div class="card" style="top:58%"><small>Spare space found</small><b>Eastside Pediatrics, 1.2 mi</b><span class="chip">2 shelves free · host accepted</span></div>
+        <div class="card" style="top:10%;left:16%;right:16%"><small>Draft report · ready to sign</small><b>18 min exposure, max 10.9°C</b><span class="chip">412 doses held for manufacturer review</span></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="numbers" data-g="light" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">Why now</p><h2 class="t1" style="margin-top:14px;max-width:20ch">Monitors ring the alarm. Nobody owns the response.</h2></div>
+    <div class="nums rv" id="nums" style="margin-top:56px">
+      <div><b data-n="76" data-f="%">0%</b><span>of VFC providers sampled kept vaccines out of range 5+ hours in two weeks</span></div>
+      <div><b data-n="50" data-f="~%">~0%</b><span>of US children are eligible for VFC vaccines</span></div>
+      <div><b data-n="20" data-f="$k+">$0k+</b><span>of vaccine can sit in one clinic fridge (team estimate)</span></div>
+      <div><b data-n="18" data-f=" min">0 min</b><span>from first warning to doses safe, in the demo</span></div>
+    </div>
+    <p class="cap">76% from an <a href="https://oig.hhs.gov/oei/reports/oei-04-10-00430.asp">HHS OIG audit</a> of 45 providers (2010 data). ~50% is rounded from the <a href="https://www.cdc.gov/vaccines-for-children/about/">CDC VFC program</a>; verify before quoting. $20k+ is unsourced. The 18 minutes is the sample scenario above, not a field result.</p>
+    <div class="tbl rv"><table>
+      <thead><tr><th>At 2 AM a clinic needs</th><th>Data loggers</th><th>Box potency checks</th><th>Pinguin</th></tr></thead>
+      <tbody>
+        <tr><td>Know the fridge is failing</td><td class="y">Yes</td><td class="n">In transit only</td><td class="y">Yes, with your logger</td></tr>
+        <tr><td>A human who acts</td><td class="n">SMS</td><td class="n">No</td><td class="y">Escalating calls</td></tr>
+        <tr><td>Somewhere to put the doses</td><td class="n">No</td><td class="n">No</td><td class="y">Spare-capacity network</td></tr>
+        <tr><td>Paperwork for the state</td><td class="n">Raw export</td><td class="n">Verdict per box</td><td class="y">Draft, ready to sign</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" id="business" data-g="light" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">Business</p><h2 class="t1" style="margin-top:14px;max-width:22ch">Software per fridge, plus a network that grows with every clinic.</h2></div>
+    <div class="list rv">
+      <div><h3>Clinic plan <em>›</em></h3><p class="price">$39<span style="font-size:15px;font-weight:600;color:var(--mute)"> /fridge/mo</span></p><p>Alerts, escalating calls, auto-drafted reports. Price is a placeholder guess.</p></div>
+      <div><h3>Rescue network <em>›</em></h3><p>Clinics share spare 2–8°C space. Hosts get paid per rescue; Pinguin takes a transfer fee.</p></div>
+      <div><h3>Repair marketplace <em>›</em></h3><p>Vetted refrigeration techs get urgent, pre-qualified jobs. Referral fee per dispatch.</p></div>
+      <div><h3>Where it goes <em>›</em></h3><p>US VFC clinics and pharmacies first, then health systems and state programs, then Gavi-supported districts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec close" id="pilot" data-g="dark">
+  <div class="wrap rv">
+    <p class="eyebrow">Pilot</p>
+    <h2 class="t1" style="margin-top:14px">Run a pilot with us this winter.</h2>
+    <p class="lede" style="margin:16px auto 0">Five clinics or pharmacies that store VFC vaccine. About an hour to set up, with the monitor you already have.</p>
+    <form id="f"><label for="org" style="position:absolute;left:-9999px">Clinic or pharmacy</label><input id="org" placeholder="Clinic or pharmacy" required autocomplete="organization"><select id="units" aria-label="Fridges"><option>1 fridge</option><option selected>2 to 3 fridges</option><option>4 or more</option></select><button class="pill alert" type="submit">Request a pilot</button></form>
+    <p class="ok" id="ok">Thanks. This is a demo page, so nothing was sent. Find us at our table.</p>
+  </div>
+</section>
+</main>
+<footer data-g="dark"><div class="wrap"><span>Pinguin · WiCS × Pava Center Grokathon, Dec 2026 · Team: Ye Yint, Samalya, Jillian</span><span>Sample clinic and numbers in the demo · decision support, not a clinical determination</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg=(p,a,b)=>cl((p-a)/(b-a));
+const ease=t=>1-(1-t)**3;
+const prog=el=>{const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return h>0?cl(-r.top/h):0};
+const N=120,FAIL=20,WARN=24,EXC=32,MOVE=50,ARRIVE=70;const T=[],D=[];let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+for(let i=0;i<N;i++){T.push(i<FAIL?4.6+(rnd()-.5)*.5:4.6+9.2*(1-Math.exp(-(i-FAIL)/24))+(rnd()-.5)*.3);D.push(i<MOVE?null:i<ARRIVE?T[MOVE]-(T[MOVE]-6.2)*((i-MOVE)/(ARRIVE-MOVE)):4.8+1.4*Math.exp(-(i-ARRIVE)/6)+(rnd()-.5)*.2)}
+const tm=i=>{const m=40+i,h=(23+Math.floor(m/60))%24;return((h%12)||12)+":"+String(m%60).padStart(2,"0")+(h<12?" AM":" PM")};
+const SAY=[[WARN,"","<b>Unit B is warming.</b> I'm calling Nurse Ruiz now."],[EXC,"","<b>Out of range at 8.0°C.</b> Room found at Eastside, tech booked."],[MOVE,"ok","<b>Doses on the move.</b> Cooler at 6°C, 1.2 mi to go."],[ARRIVE,"ok","<b>Doses safe at Eastside.</b> Report drafted for you to sign."]];
+const TTL=[[0,"412 doses. A compressor about to quit."],[WARN,"Pinguin hears it before it breaks."],[MOVE,"The doses leave before the damage does."],[ARRIVE,"Safe by 1:10 AM. Nobody lost a weekend."]];
+const sv=$("tr");let geo=null,last=-1;
+function layout(){const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;const L=Math.max(24,innerWidth*.04)+28,R=Math.max(24,innerWidth*.04),Tp=10,B=26;
+ const x=i=>L+(W-L-R)*i/(N-1),y=v=>Tp+(H-Tp-B)*(1-v/14);
+ const path=a=>a.map((v,i)=>v==null?"":(a[i-1]==null?"M":"L")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join("");
+ let g=`<rect x="${L}" y="${y(8)}" width="${W-L-R}" height="${y(2)-y(8)}" fill="rgba(116,200,223,.12)"/>`;
+ for(const v of[2,8,12])g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.1)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}°</text>`;
+ g+=`<text x="${L+10}" y="${y(8)+20}">Safe 2–8°C</text>`;
+ const st=W<560?40:20;for(let i=0;i<N;i+=st)g+=`<text x="${x(i)}" y="${H-4}" text-anchor="middle">${tm(i)}</text>`;
+ g+=`<defs><clipPath id="cp"><rect id="wipe" x="0" y="0" width="0" height="${H}"/></clipPath></defs>`;
+ g+=`<g clip-path="url(#cp)"><path d="${path(T)}" fill="none" stroke="var(--on-dark)" stroke-width="2.5" stroke-linejoin="round"/><path d="${path(T.map((v,i)=>i>=EXC&&i<=MOVE?v:null))}" fill="none" stroke="var(--alert-hi)" stroke-width="4"/><path d="${path(D)}" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/></g><circle id="hd" r="6" fill="var(--on-dark)"/>`;
+ sv.innerHTML=g;geo={x,y,W,H};last=-1;}
+const hero=$("top"),night=$("night"),how=$("how"),pg=$("pg"),after=[...$("after").children],head=$("head"),hint=$("hint"),bang=$("bang"),nav=$("nav");
+const steps=[...how.querySelectorAll(".step")],cards=[...how.querySelectorAll(".card")],dots=[...$("dots").children];
+const grounds=[...document.querySelectorAll("main>[data-g],footer")];
+function frame(){
+ const now=performance.now()/1000;
+ const p=RM?1:prog(hero),vh=innerHeight,k=Math.max(0,1-p*4);
+ const sc=1-.42*ease(seg(p,.45,.8)),ty=vh*(.64-.3*ease(seg(p,.45,.8)));
+ const bob=RM?0:Math.sin(now*.8)*6*k,sw=RM?0:Math.sin(now*.35)*4*k;
+ pg.style.transform=`translate(-50%,${(ty-pg.offsetHeight/2+bob).toFixed(1)}px) rotate(${sw.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+ bang.setAttribute("opacity",p>.3?1:0);
+ head.style.opacity=1-seg(p,.26,.48);head.style.transform=`translateY(${-48*seg(p,.26,.48)}px)`;
+ hint.style.opacity=1-seg(p,0,.08);
+ after.forEach((el,i)=>{const q=ease(seg(p,.6+i*.05,.8+i*.05));el.style.opacity=q;el.style.transform=`translateY(${40*(1-q)}px)`});
+ if(geo){const q=RM?1:prog(night),i=Math.min(N-1,Math.floor(seg(q,.05,.92)*(N-1)));
+  if(i!==last){last=i;$("wipe").setAttribute("width",geo.x(i)+3);const hd=$("hd"),v=i>=MOVE?D[i]:T[i];hd.setAttribute("cx",geo.x(i));hd.setAttribute("cy",geo.y(v));hd.setAttribute("fill",i>=MOVE?"var(--ice-hi)":T[i]>8?"var(--alert-hi)":"var(--on-dark)");
+   const ex=i<EXC?0:Math.min(i,MOVE)-EXC;$("mins").textContent=ex+" min";$("mbar").style.transform=`scaleX(${ex/30})`;$("meter").style.color=i>=ARRIVE?"var(--ice-hi)":ex?"var(--alert-hi)":"var(--on-dark)";
+   $("clk").textContent=tm(i)+" · "+(i>=MOVE?"doses "+D[i].toFixed(1):"fridge "+T[i].toFixed(1))+"°C";
+   const heat=i<WARN||i>=ARRIVE?0:i>=MOVE?.5*(1-(i-MOVE)/(ARRIVE-MOVE)):cl((T[i]-5)/6);
+   $("wash").style.background=i>=ARRIVE?"radial-gradient(120% 90% at 50% 85%,rgba(36,185,159,.22),transparent 62%)":`radial-gradient(120% 90% at 50% 85%,rgba(239,125,150,${(.05+.3*heat).toFixed(3)}),transparent 62%)`;
+   let cur=null;for(const x of SAY)if(i>=x[0])cur=x;const say=$("say");
+   if(cur){say.className="say show "+cur[1];say.innerHTML=cur[2];const w=say.offsetWidth||260;say.style.left=Math.max(16,Math.min(geo.x(i)+14,geo.W-w-16))+"px";say.style.top=Math.max(-20,geo.y(v)-74)+"px"}else say.className="say";
+   let tt=TTL[0][1];for(const t of TTL)if(i>=t[0])tt=t[1];if($("ttl").textContent!==tt)$("ttl").textContent=tt;}}
+ const hp=RM?0:prog(how),si=Math.min(3,Math.floor(hp*4));
+ steps.forEach((e,j)=>e.classList.toggle("on",RM?j===0:j===si));dots.forEach((e,j)=>e.classList.toggle("on",j<=si));
+ cards.forEach((e,j)=>e.classList.toggle("on",si===3?j===3:j<=si&&j<3));
+ nav.classList.toggle("on",scrollY>24);
+ for(const sec of grounds){const r=sec.getBoundingClientRect();if(r.top<=40&&r.bottom>40){nav.dataset.n=sec.dataset.g;break}}
+}
+const ro=new ResizeObserver(()=>{layout();frame()});ro.observe(sv);
+addEventListener("scroll",()=>{if(RM)requestAnimationFrame(frame)},{passive:true});
+addEventListener("resize",frame);
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.id==="nums")count()}},{threshold:.2});
+function count(){for(const b of document.querySelectorAll("#nums b")){const n=+b.dataset.n,f=b.dataset.f;const fmt=v=>f==="%"?v+"%":f==="~%"?"~"+v+"%":f==="$k+"?"$"+v+"k+":v+f;
+ if(RM){b.textContent=fmt(n);continue}const st=performance.now();const tick=()=>{const q=ease(cl((performance.now()-st)/1400));b.textContent=fmt(Math.round(n*q));if(q<1)requestAnimationFrame(tick)};tick()}}
+document.querySelectorAll(".rv").forEach(el=>{if(RM)el.classList.add("in");else io.observe(el)});
+if(RM){count();$("say").style.display="none"}
+$("f").addEventListener("submit",e=>{e.preventDefault();$("f").style.display="none";$("ok").style.display="block"});
+layout();
+requestAnimationFrame(()=>document.body.classList.add("ready"));
+const loop=()=>{frame();if(!RM)requestAnimationFrame(loop)};loop();
+}
+</script>
+</body>
+</html>
