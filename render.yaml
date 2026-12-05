@@ -1,0 +1,23 @@
+# One-click deploy on Render (render.com): New > Blueprint > pick this repo.
+# Ask Pinguin chat needs XAI_API_KEY; Render will prompt for it (never commit it).
+services:
+  - type: web
+    name: pinguin
+    runtime: node
+    plan: free
+    healthCheckPath: /api/health
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: NODE_VERSION
+        value: "20"
+      - key: XAI_MODEL
+        value: grok-4.7
+      - key: XAI_REASONING_EFFORT
+        value: low
+      - key: XAI_API_KEY
+        sync: false
