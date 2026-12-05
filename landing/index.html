@@ -41,8 +41,10 @@ a{color:inherit}
 .nav.on .bar{max-width:900px;background:color-mix(in srgb,var(--nb) 72%,transparent);border-color:var(--nh);box-shadow:0 10px 30px rgba(4,16,28,.18);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px)}
 .nav{--nb:var(--night);--nf:var(--on-dark);--nm:var(--on-dark-mute);--nh:rgba(255,255,255,.14)}
 .nav[data-n=light]{--nb:var(--card);--nf:var(--ink);--nm:var(--mute);--nh:var(--line)}
-.brand{font:900 24px/1 var(--brand);letter-spacing:-.04em;text-decoration:none;color:var(--nf)}
-.brand span{color:var(--teal)}.nav:not([data-n=light]) .brand span{color:var(--mint)}
+.wordmark{font-family:var(--brand);font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+.wordmark .wordmark-accent{color:var(--mint)}
+.brand{font-size:24px;line-height:1;text-decoration:none;color:var(--nf)}
+.nav[data-n=light] .brand .wordmark-accent{color:var(--teal)}
 .links{display:flex;gap:2px;margin-left:auto}
 .links a{padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--nm);text-decoration:none}
 .links a:hover{color:var(--nf);background:color-mix(in srgb,var(--nf) 9%,transparent)}
@@ -269,7 +271,7 @@ footer .wrap{padding-right:112px}
 <body>
 <header class="nav" id="nav"><div class="bar">
   <!-- LOGO: p!nguin wordmark from the brand board (Nunito 900, teal "!" on light, mint on dark) -->
-  <a class="brand" href="#top" aria-label="Pinguin">p<span>!</span>nguin</a>
+  <a class="brand wordmark" href="#top" aria-label="Pinguin">p<span class="wordmark-accent">!</span>nguin</a>
   <nav class="links" aria-label="Site"><a href="#top">Home</a><a href="#night">The night</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a></nav>
   <a class="cta" href="#pilot">Join the pilot</a>
 </div></header>
@@ -279,8 +281,8 @@ footer .wrap{padding-right:112px}
   <div class="view" style="background:radial-gradient(ellipse at 50% 112%,rgba(36,185,159,.55) 0,transparent 48%),radial-gradient(ellipse at 18% -6%,rgba(39,107,137,.7) 0,transparent 55%),linear-gradient(135deg,var(--sky1),var(--sky2) 56%,var(--deep))">
     <div class="glow" id="glow"></div>
     <div class="head" id="head">
-      <p class="eyebrow">Cold chain, covered · Grokathon 2026</p>
-      <h1 class="display" style="margin-top:16px"><span class="line"><span>Your vaccine fridge just failed.</span></span><span class="line"><span>Pinguin already has a plan.</span></span></h1>
+      <p class="eyebrow">Grokathon 2026</p>
+      <h1 class="display" style="margin-top:16px"><span class="line"><span>Your vaccine fridge just failed.</span></span><span class="line"><span><span class="wordmark" role="img" aria-label="Pinguin">p<span class="wordmark-accent">!</span>nguin</span> already has a plan.</span></span></h1>
     </div>
     <div class="pg" id="pg"><svg viewBox="-20 -20 552 680" aria-hidden="true"><ellipse cx="256" cy="610" rx="170" ry="18" fill="#000" opacity=".35"/><path d="M256 262.72C183.68 262.72 139.52 245.44 132.48 195.52C125.44 145.6 145.28 97.6 175.36 86.72C208.64 74.56 229.12 105.28 219.52 146.88C237.44 138.56 274.56 138.56 292.48 146.88C282.88 105.28 303.36 74.56 336.64 86.72C366.72 97.6 386.56 145.6 379.52 195.52C372.48 245.44 328.32 262.72 256 262.72Z  M256 282C186 282 137 333 130 411C122 498 173 550 256 550C339 550 390 498 382 411C375 333 326 282 256 282Z" fill="#ffffff"/><g fill="#102B3B"><path fill-rule="evenodd" d="M256 28C164 28 110 83 104 174C101 209 106 239 118 263C84 288 49 327 29 374C16 405 16 429 29 431C48 433 83 404 104 375C92 420 94 475 116 511C126 529 139 541 154 550C137 561 128 578 137 587C148 597 172 589 187 582C198 591 213 591 225 566Q256 572 287 566C299 591 314 591 325 582C340 589 364 597 375 587C384 578 375 561 358 550C373 541 386 529 396 511C418 475 420 420 408 375C412 330 404 290 394 263C406 239 411 209 408 174C402 83 348 28 256 28Z M256 262.72C183.68 262.72 139.52 245.44 132.48 195.52C125.44 145.6 145.28 97.6 175.36 86.72C208.64 74.56 229.12 105.28 219.52 146.88C237.44 138.56 274.56 138.56 292.48 146.88C282.88 105.28 303.36 74.56 336.64 86.72C366.72 97.6 386.56 145.6 379.52 195.52C372.48 245.44 328.32 262.72 256 262.72Z M256 282C186 282 137 333 130 411C122 498 173 550 256 550C339 550 390 498 382 411C375 333 326 282 256 282Z"/><path class="wave" d="M394 263C428 288 463 327 483 374C496 405 496 429 483 431C464 433 429 404 408 375L394 372L386 272L394 263Z"><animate attributeName="d" dur="5.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.55;0.64;0.72;0.80;0.88;1" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1" values="M394 263C428 288 463 327 483 374C496 405 496 429 483 431C464 433 429 404 408 375L394 372L386 272L394 263Z;M394 263C428 288 463 327 483 374C496 405 496 429 483 431C464 433 429 404 408 375L394 372L386 272L394 263Z;M394 263C430 258 466 226 486 198C498 182 514 190 508 210C484 250 438 330 408 375L394 372L386 272L394 263Z;M394 263C432 276 472 286 500 300C516 310 520 330 506 338C476 352 436 366 408 375L394 372L386 272L394 263Z;M394 263C430 258 466 226 486 198C498 182 514 190 508 210C484 250 438 330 408 375L394 372L386 272L394 263Z;M394 263C432 276 472 286 500 300C516 310 520 330 506 338C476 352 436 366 408 375L394 372L386 272L394 263Z;M394 263C428 288 463 327 483 374C496 405 496 429 483 431C464 433 429 404 408 375L394 372L386 272L394 263Z"/></path>
   <path class="blink" d="M164.48 117.44C174.72 104.64 190.08 106.56 198.4 118.72C209.92 135.36 204.8 157.76 191.36 164.16C174.72 172.48 158.08 156.48 158.08 133.44L179.84 127.04Z"/>
