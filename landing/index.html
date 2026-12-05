@@ -93,6 +93,23 @@ tr.us td{background:var(--soft);font-weight:600}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .pq-ask .blink,.pq-h .blink{animation-delay:1.3s}
 @media(prefers-reduced-motion:reduce){.blink{animation:none}#bang{transition:none}}
+
+/* Future directions */
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px;counter-reset:st}
+.stp{position:relative;padding:22px;border-radius:18px;border:1px solid var(--hair);background:rgba(255,255,255,.04)}
+.stp:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:28px;font:600 18px var(--font);color:var(--teal)}
+.stp small{display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.stp h3{font:600 20px/1.2 var(--font);letter-spacing:-.02em;margin-top:10px}
+.stp p{font-size:14px;color:var(--on-dark-mute);margin-top:8px;line-height:1.45}
+.stp.goal{background:rgba(36,185,159,.14);border-color:rgba(36,185,159,.5)}
+.ustats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px}
+.ustats b{display:block;font:500 clamp(30px,3.6vw,44px)/1 var(--mono);letter-spacing:-.04em;color:var(--on-dark)}
+.ustats span{display:block;margin-top:10px;font-size:14px;color:var(--on-dark-mute);line-height:1.4}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px}
+.fcard{padding:24px;border-radius:18px;border:1px solid var(--hair);background:rgba(255,255,255,.04)}
+.fcard h4{font:600 18px/1.3 var(--font)}.fcard p{font-size:15px;color:var(--on-dark-mute);margin-top:8px;line-height:1.5}
+.pbadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pbadges span{font:600 14px var(--font);padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:var(--on-dark)}
+@media(max-width:900px){.path,.ustats{grid-template-columns:repeat(2,minmax(0,1fr))}.stp::after{display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
 /* tabs: one section per page, picked from the nav */
 main>section{display:none}main>section.tab-on{display:block}
 .links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
@@ -268,7 +285,7 @@ footer .wrap{padding-right:112px}
 <header class="nav" id="nav"><div class="bar">
   <!-- LOGO: p!nguin wordmark from the brand board (Nunito 900, teal "!" on light, mint on dark) -->
   <a class="brand wordmark" href="#top" aria-label="Pinguin">p<span class="wordmark-accent">!</span>nguin</a>
-  <nav class="links" aria-label="Site"><a href="#top">Home</a><a href="#night">The night</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a></nav>
+  <nav class="links" aria-label="Site"><a href="#top">Home</a><a href="#night">The night</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a><a href="#future">Future</a></nav>
   <a class="cta" href="#pilot">Join the pilot</a>
 </div></header>
 
@@ -482,6 +499,34 @@ footer .wrap{padding-right:112px}
   </div>
 </section>
 
+<section class="sec" id="future" data-g="dark" aria-label="Future directions">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">Future directions</p><h2 class="t1" style="margin-top:14px;max-width:22ch">From Baltimore to Uganda.</h2>
+    <p class="lede" style="margin-top:14px">Uganda is our first target for real-world implementation. We prove the product and the 60-minute protocol close to home, then take it to the partners already funding cold chain there.</p></div>
+    <div class="path rv">
+      <div class="stp"><small>Step 1 · Prove it</small><h3>Baltimore pilot</h3><p>UMD and VFC clinics test the product and the 60-minute protocol in a low-risk setting.</p></div>
+      <div class="stp"><small>Step 2 · Build it</small><h3>JHU Spark + UMD</h3><p>Spark accelerator next semester. Reconnect with Dr. Justin Ortiz at UMD's Center for Vaccine Development &amp; Global Health for validation, early funding or in-kind access.</p></div>
+      <div class="stp"><small>Step 3 · Open doors</small><h3>Introduction to Gavi</h3><p>Our strongest entry: Karan Sagar, former head of vaccine supply chain at Gavi. A proven pilot plus his introduction.</p></div>
+      <div class="stp goal"><small>Step 4 · Implement</small><h3>Uganda</h3><p>Plug into the fridges and monitors already arriving at Ugandan health facilities.</p></div>
+    </div>
+
+    <h3 class="bh rv" style="color:var(--on-dark)">Why Uganda</h3>
+    <p class="bsub rv">Uganda is part of Gavi's Health Facility Solar Electrification project, so it is receiving large numbers of new fridges and monitors, and Gavi and UNICEF are already focused on cold-chain performance and maintenance there.</p>
+    <div class="ustats rv">
+      <div><b>500</b><span>solar direct-drive fridges delivered to Uganda in 2025</span></div>
+      <div><b>1,746</b><span>remote temperature monitors delivered alongside them</span></div>
+      <div><b>~$4.3M</b><span>from Africa CDC and the Mastercard Foundation, UNICEF-supported</span></div>
+      <div><b>43</b><span>countries where Gavi has rolled out Nexleaf ColdTrace sensors a tool like ours can plug into</span></div>
+    </div>
+
+    <div class="fgrid rv">
+      <div class="fcard"><h4>From local funding to larger partners</h4><p>Local results and our existing network open the path to the organizations that fund and run large-scale vaccine cold-chain programs. Gavi invested nearly $400 million from 2016 to 2025 in its Cold Chain Equipment Optimization Platform and, with UNICEF and country co-investment, keeps funding equipment and monitoring rollouts.</p></div>
+      <div class="fcard"><h4>Organizations already active in Uganda</h4><p>With Sagar's introduction and a proven pilot, these are the partners we aim to engage.</p>
+        <div class="pbadges"><span>Gavi</span><span>Africa CDC + Mastercard Foundation</span><span>UNICEF</span><span>WHO Uganda</span></div>
+        <p style="font-size:13px;margin-top:12px">Organizations we plan to approach. No partnership or endorsement is implied.</p></div>
+    </div>
+  </div>
+</section>
 <section class="sec close" id="pilot" data-g="dark">
   <div class="wrap rv">
     <p class="eyebrow">Pilot</p>
