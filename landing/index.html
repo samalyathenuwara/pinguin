@@ -160,6 +160,12 @@ tr.us td{background:var(--soft);font-weight:600}
 [data-g=light]{background:#0e2a3c;color:var(--on-dark);--fg:var(--on-dark);--fg2:var(--on-dark-mute);--hair:rgba(255,255,255,.13);--ok:var(--ice-hi);--bad:var(--alert-hi);--paper:#0e2a3c;--card:#13344a;--soft:#174058;--line:rgba(255,255,255,.13);--ink:#eef7f6;--mute:#a9bfca;--ice:#74c8df;--ice-soft:#174058;--alert:#ef7d96}
 .nav[data-n=light]{--nb:var(--night);--nf:var(--on-dark);--nm:var(--on-dark-mute);--nh:rgba(255,255,255,.14)}
 .nav[data-n=light] .brand span{color:var(--mint)}
+
+/* Future: globe */
+.fhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:460px;justify-self:end}
+.globe canvas{width:100%;height:100%;display:block}
+@media(max-width:900px){.fhead{grid-template-columns:minmax(0,1fr)}.globe{justify-self:center;max-width:340px}}
 /* tabs: one section per page, picked from the nav */
 main>section{display:none}main>section.tab-on{display:block}main>section.qwall.tab-on{display:flex}
 .links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
@@ -596,8 +602,8 @@ footer .wrap{padding-right:112px}
 
 <section class="sec" id="future" data-g="dark" aria-label="Future directions">
   <div class="wrap">
-    <div class="rv"><p class="eyebrow">Future directions</p><h2 class="t1" style="margin-top:14px;max-width:22ch">From Baltimore to Uganda.</h2>
-    <p class="lede" style="margin-top:14px">Uganda is our first target for real-world implementation. We prove the product and the 60-minute protocol close to home, then take it to the partners already funding cold chain there.</p></div>
+    <div class="fhead"><div class="rv"><p class="eyebrow">Future directions</p><h2 class="t1" style="margin-top:14px;max-width:22ch">From Baltimore to Uganda.</h2>
+    <p class="lede" style="margin-top:14px">Uganda is our first target for real-world implementation. We prove the product and the 60-minute protocol close to home, then take it to the partners already funding cold chain there.</p></div><div class="globe rv" aria-label="Globe with a route from Baltimore to Uganda" role="img"><canvas id="globe"></canvas></div></div>
     <div class="path rv">
       <div class="stp"><small>Step 1 · Prove it</small><h3>Baltimore pilot</h3><p>UMD and VFC clinics test the product and the 60-minute protocol in a low-risk setting.</p></div>
       <div class="stp"><small>Step 2 · Build it</small><h3>JHU Spark + UMD</h3><p>Spark accelerator next semester. Reconnect with Dr. Justin Ortiz at UMD's Center for Vaccine Development &amp; Global Health for validation, early funding or in-kind access.</p></div>
@@ -663,6 +669,62 @@ footer .wrap{padding-right:112px}
   </form>
 </div>
 
+<script>
+{const start=()=>{if(window._globeOn||!document.getElementById("future").classList.contains("tab-on"))return;window._globeOn=1;(()=>{
+const cv=document.getElementById("globe");if(!cv)return;
+const RMg=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const load=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const BAL=[-76.61,39.29],KLA=[32.58,0.35];
+(async()=>{
+ if(!window.d3)await load("https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js");
+ if(!window.topojson)await load("https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js");
+ const world=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json").then(r=>r.json());
+ const land=topojson.feature(world,world.objects.land),grat=d3.geoGraticule10();
+ const ctx=cv.getContext("2d"),interp=d3.geoInterpolate(BAL,KLA);
+ const proj=d3.geoOrthographic().clipAngle(90).precision(.4),path=d3.geoPath(proj,ctx);
+ let W,R,dpr;
+ function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;cv.width=cv.height=W*dpr;R=W/2*.86;proj.scale(R).translate([W/2,W/2])}
+ size();new ResizeObserver(size).observe(cv);
+ const t0=performance.now();
+ function draw(now){
+  if(!cv.offsetParent||!W){if(!RMg)requestAnimationFrame(draw);else setTimeout(()=>requestAnimationFrame(draw),500);return}
+  const t=(now-t0)/1000;
+  const lam=RMg?22:22-((t*9)%360);           // ~40 s per turn
+  proj.rotate([lam,-18]);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
+  // glow
+  const g=ctx.createRadialGradient(W/2,W/2,R*.95,W/2,W/2,R*1.16);g.addColorStop(0,"rgba(116,200,223,.28)");g.addColorStop(1,"rgba(116,200,223,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(W/2,W/2,R*1.16,0,7);ctx.fill();
+  // ocean
+  const o=ctx.createRadialGradient(W*.4,W*.36,R*.1,W/2,W/2,R);o.addColorStop(0,"#16405a");o.addColorStop(1,"#0a1f33");
+  ctx.fillStyle=o;ctx.beginPath();path({type:"Sphere"});ctx.fill();
+  ctx.strokeStyle="rgba(116,200,223,.09)";ctx.lineWidth=.6;ctx.beginPath();path(grat);ctx.stroke();
+  ctx.fillStyle="#1f5470";ctx.strokeStyle="rgba(116,200,223,.45)";ctx.lineWidth=.6;ctx.beginPath();path(land);ctx.fill();ctx.stroke();
+  // arc: draw 0..1 over 4 s, hold 3 s, fade 1 s
+  const cyc=RMg?5:(t%8),pr=Math.min(1,cyc/4),fade=cyc>7?1-(cyc-7):1;
+  const e=pr<.5?2*pr*pr:1-Math.pow(-2*pr+2,2)/2,N=80,pts=[];
+  for(let i=0;i<=N*e;i++)pts.push(interp(i/N));if(e<1)pts.push(interp(e));
+  // lift the arc off the surface: draw in screen space with altitude
+  const P=pts.map((p,i)=>{const k=i/(pts.length-1||1)*e,alt=1+.22*Math.sin(Math.PI*k);const r=proj.rotate(),c=d3.geoRotation(r)(p);
+   const lam=c[0]*Math.PI/180,phi=c[1]*Math.PI/180,x=Math.cos(phi)*Math.sin(lam),y=-Math.sin(phi),z=Math.cos(phi)*Math.cos(lam);
+   return {x:W/2+R*alt*x,y:W/2+R*alt*y,vis:z>-.25/alt}});
+  ctx.globalAlpha=fade;ctx.lineCap="round";
+  for(const [w,c] of [[7,"rgba(36,185,159,.18)"],[2.4,"#24b99f"]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();let d=false;
+   for(const q of P){if(q.vis){d?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);d=true}else d=false}ctx.stroke()}
+  const head=P[P.length-1];if(head&&head.vis&&e<1){ctx.fillStyle="#9bf0d0";ctx.beginPath();ctx.arc(head.x,head.y,4,0,7);ctx.fill()}
+  ctx.globalAlpha=1;
+  // pins
+  for(const [ll,name] of [[BAL,"Baltimore"],[KLA,"Uganda"]]){const c=proj(ll),vis=d3.geoDistance(ll,[-proj.rotate()[0],-proj.rotate()[1]])<Math.PI/2;
+   if(!vis)continue;ctx.fillStyle="#ffbd73";ctx.beginPath();ctx.arc(c[0],c[1],4.5,0,7);ctx.fill();
+   ctx.strokeStyle="rgba(255,189,115,.5)";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(c[0],c[1],8+3*Math.sin(t*3),0,7);ctx.stroke();
+   ctx.font="600 13px Instrument Sans, system-ui, sans-serif";ctx.fillStyle="#fff";ctx.fillText(name,c[0]+10,c[1]-8)}
+  if(!RMg)requestAnimationFrame(draw);
+ }
+ requestAnimationFrame(draw);
+})().catch(()=>{cv.closest(".globe")?.remove()});
+})();
+};addEventListener("hashchange",()=>setTimeout(start,50));addEventListener("load",start);setTimeout(start,300);}
+</script>
 <script>
 {const im=[...document.querySelectorAll("#car img")];let k=0;
 if(im.length>1)setInterval(()=>{const a=im[k];k=(k+1)%im.length;const b=im[k];b.classList.remove("on");void b.offsetWidth;b.classList.add("on");setTimeout(()=>a.classList.remove("on"),1800)},6500);}
