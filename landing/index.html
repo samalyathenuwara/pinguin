@@ -167,9 +167,29 @@ main>section{display:none}main>section.tab-on{display:block}
 .chip.a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--alert)}
 /* numbers, lists */
 .sec{padding:clamp(72px,10vw,120px) 0}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px;text-align:center}
-.nums b{display:block;font:500 clamp(40px,5vw,58px)/1 var(--mono);letter-spacing:-.05em}
-.nums span{display:block;margin-top:12px;font-size:15px;color:var(--mute)}
+#global-heading{margin-top:12px}
+.global-intro{margin-top:18px;max-width:74ch;color:var(--ink)}
+.kindling-quote{margin:22px 0 0;padding-left:16px;border-left:3px solid var(--teal);max-width:70ch}
+.kindling-quote p{font-size:clamp(18px,2vw,22px);line-height:1.4}
+.kindling-quote cite{display:block;margin-top:6px;color:var(--ice);font-size:14px;font-style:normal}
+.cold-journey{margin:32px 0 0}
+.cold-journey ol{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:36px;margin:0;padding:0;list-style:none}
+.cold-journey li{position:relative;display:grid;align-content:center;justify-items:center;gap:8px;padding:20px 12px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.cold-journey li:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 8px);top:50%;width:21px;height:12px;background:var(--ice);clip-path:polygon(0 40%,60% 40%,60% 0,100% 50%,60% 100%,60% 60%,0 60%)}
+.cold-journey svg{width:52px;height:52px;fill:none;stroke:var(--ice);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cold-journey strong{font-size:20px;line-height:1.2}
+.cold-journey .clinic-stage{background:var(--night);border-color:var(--night);color:var(--on-dark)}
+.clinic-stage svg{stroke:var(--mint)}
+.clinic-stage span{max-width:28ch;font-size:15px;line-height:1.4}
+@media(max-width:640px){
+  .cold-journey ol{grid-template-columns:1fr;gap:28px}
+  .cold-journey li{grid-template-columns:48px 1fr;justify-items:start;align-items:center;gap:4px 14px;padding:14px 18px;text-align:left}
+  .cold-journey svg{width:44px;height:44px;grid-column:1;grid-row:1 / span 2}
+  .cold-journey strong{grid-column:2}
+  .cold-journey li:not(.clinic-stage) strong{grid-row:1 / span 2}
+  .clinic-stage span{grid-column:2;max-width:none}
+  .cold-journey li:not(:last-child)::after{left:50%;top:calc(100% + 8px);transform:translateX(-50%) rotate(90deg)}
+}
 .cap{font-size:13px;color:var(--fg2);text-align:center;max-width:62ch;margin:44px auto 0}
 .list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px;margin-top:48px}
 .list div{border-top:1px solid var(--hair);padding:22px 0}
@@ -245,8 +265,8 @@ input,select{min-height:46px;padding:0 18px;border-radius:10px;border:1px solid 
 input{width:min(320px,100%)}select option{color:var(--ink)}
 .ok{display:none;margin-top:24px;color:var(--mint)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:28px;font-size:13px;color:var(--on-dark-mute);border-top:1px solid rgba(255,255,255,.1)}
-@media(max-width:900px){.links{display:none}.cta{margin-left:auto}.tcopy .wrap,.sgrid{grid-template-columns:minmax(0,1fr)}.sgrid{gap:24px}.scopy{min-height:200px}.screen{aspect-ratio:4/2.6}.nums,.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.nums,.list{grid-template-columns:minmax(0,1fr)}.meter{display:none}.say{max-width:240px;font-size:14px}table{font-size:13px}th,td{padding:10px 4px}}
+@media(max-width:900px){.links{display:none}.cta{margin-left:auto}.tcopy .wrap,.sgrid{grid-template-columns:minmax(0,1fr)}.sgrid{gap:24px}.scopy{min-height:200px}.screen{aspect-ratio:4/2.6}.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.list{grid-template-columns:minmax(0,1fr)}.meter{display:none}.say{max-width:240px;font-size:14px}table{font-size:13px}th,td{padding:10px 4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 /* assistant: floating chat, same palette and type as the page */
 .pq-ask{position:fixed;z-index:40;right:max(16px,2vw);bottom:max(16px,2vw);display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(4,16,28,.28);font:800 15px var(--font);cursor:pointer}
@@ -295,7 +315,7 @@ footer .wrap{padding-right:112px}
 <header class="nav" id="nav"><div class="bar">
   <!-- LOGO: p!nguin wordmark from the brand board (Nunito 900, teal "!" on light, mint on dark) -->
   <a class="brand wordmark" href="#top" aria-label="Pinguin">p<span class="wordmark-accent">!</span>nguin</a>
-  <nav class="links" aria-label="Site"><a href="#top">Home</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a><a href="#future">Future</a></nav>
+  <nav class="links" aria-label="Site"><a href="#top">Home</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">The global problem</a><a href="#business">Business</a><a href="#future">Future</a></nav>
   <a class="cta" href="#pilot">Join the pilot</a>
 </div></header>
 
@@ -432,25 +452,32 @@ footer .wrap{padding-right:112px}
   </div>
 </section>
 
-<section class="sec" id="numbers" data-g="light" style="border-top:1px solid var(--line)">
+<section class="sec" id="numbers" data-g="light" aria-labelledby="global-heading" style="border-top:1px solid var(--line)">
   <div class="wrap">
-    <div class="rv"><p class="eyebrow">Why now</p><h2 class="t1" style="margin-top:14px;max-width:20ch">Monitors ring the alarm. Nobody owns the response.</h2></div>
-    <div class="nums rv" id="nums" style="margin-top:56px">
-      <div><b data-n="76" data-f="%">0%</b><span>of VFC providers sampled kept vaccines out of range 5+ hours in two weeks</span></div>
-      <div><b data-n="50" data-f="~%">~0%</b><span>of US children are eligible for VFC vaccines</span></div>
-      <div><b data-n="16508" data-f="$">$0</b><span>lost in one bad night at a pediatric clinic (worked example)</span></div>
-      <div><b data-n="18" data-f=" min">0 min</b><span>from first warning to doses safe, in the demo</span></div>
-    </div>
-    <p class="cap">76% from an <a href="https://oig.hhs.gov/oei/reports/oei-04-10-00430.asp">HHS OIG audit</a> of 45 providers (2010 data). ~50% is rounded from the <a href="https://www.cdc.gov/vaccines-for-children/about/">CDC VFC program</a>; verify before quoting. $16,508 is our worked example at <a href="https://www.cdc.gov/vaccines-for-children/media/pdfs/2026/09/Pediatric-VFC-Vaccine-Price-List-10-01-26.pdf">CDC private prices</a> (see Business). The 18 minutes is the sample scenario above, not a field result.</p>
-    <div class="tbl rv"><table>
-      <thead><tr><th>At 2 AM a clinic needs</th><th>Data loggers</th><th>Box potency checks</th><th>Pinguin</th></tr></thead>
-      <tbody>
-        <tr><td>Know the fridge is failing</td><td class="y">Yes</td><td class="n">In transit only</td><td class="y">Yes, with your logger</td></tr>
-        <tr><td>A human who acts</td><td class="n">SMS</td><td class="n">No</td><td class="y">Escalating calls</td></tr>
-        <tr><td>Somewhere to put the doses</td><td class="n">No</td><td class="n">No</td><td class="y">Backup site confirmed</td></tr>
-        <tr><td>Paperwork for the state</td><td class="n">Raw export</td><td class="n">Verdict per box</td><td class="y">Draft, ready to sign</td></tr>
-      </tbody>
-    </table></div>
+    <p class="eyebrow">The global problem</p>
+    <h2 class="t1" id="global-heading">When a vaccine fridge breaks</h2>
+    <p class="lede global-intro">Vaccines move through a chain of cold rooms, transport boxes, and clinic fridges. More countries are using digital tools to track that journey. When a fridge breaks, clinic staff need somewhere to keep the vaccines cold and someone who can fix the unit.</p>
+    <blockquote class="kindling-quote">
+      <p>“Lots of investment in new cold chain equipment, but less focus on maintenance.”</p>
+      <cite>— Wendy Prossner, John Snow Initiative, Kindling interview.</cite>
+    </blockquote>
+    <figure class="cold-journey" aria-label="The vaccine cold chain">
+      <ol role="list">
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 64 64"><path d="M7 53V31l14-9v9l14-9v9h7l2-20h8l3 42H7Z"/><path d="M14 41h5m7 0h5m7 0h5"/></svg>
+          <strong>Factory</strong>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 64 64"><path d="M5 27 32 11l27 16M10 25v28h44V25M19 53V32h26v21m-26-14h26m-26 7h26"/></svg>
+          <strong>Regional storage</strong>
+        </li>
+        <li class="clinic-stage">
+          <svg aria-hidden="true" viewBox="0 0 64 64"><rect x="16" y="6" width="32" height="50" rx="4"/><path d="M16 26h32M22 16v5m0 12v8m-3 15v3m26-3v3"/><path class="fridge-cross" d="M35 12v9m-4.5-4.5h9"/></svg>
+          <strong>Clinic</strong>
+          <span>Pinguin helps clinic staff find backup cold storage and book a repair.</span>
+        </li>
+      </ol>
+    </figure>
   </div>
 </section>
 
@@ -676,11 +703,9 @@ function frame(){
 const ro=new ResizeObserver(()=>{layout();frame()});ro.observe(sv);
 addEventListener("scroll",()=>{if(RM)requestAnimationFrame(frame)},{passive:true});
 addEventListener("resize",frame);
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.id==="nums")count()}},{threshold:.2});
-function count(){for(const b of document.querySelectorAll("#nums b")){const n=+b.dataset.n,f=b.dataset.f;const fmt=v=>f==="$"?"$"+v.toLocaleString("en-US"):f==="%"?v+"%":f==="~%"?"~"+v+"%":f==="$k+"?"$"+v+"k+":v+f;
- if(RM){b.textContent=fmt(n);continue}const st=performance.now();const tick=()=>{const q=ease(cl((performance.now()-st)/1400));b.textContent=fmt(Math.round(n*q));if(q<1)requestAnimationFrame(tick)};tick()}}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}},{threshold:.2});
 document.querySelectorAll(".rv").forEach(el=>{if(RM)el.classList.add("in");else io.observe(el)});
-if(RM){document.querySelectorAll("#pg animate").forEach(x=>x.remove());count();$("say").style.display="none"}
+if(RM){document.querySelectorAll("#pg animate").forEach(x=>x.remove());$("say").style.display="none"}
 $("f").addEventListener("submit",e=>{e.preventDefault();$("f").style.display="none";$("ok").style.display="block"});
 layout();
 requestAnimationFrame(()=>document.body.classList.add("ready"));
