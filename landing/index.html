@@ -113,6 +113,54 @@ th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--hair);vert
 th{font-weight:700}td.y{color:var(--ok);font-weight:700}td.n{color:var(--fg2)}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
+/* playbook */
+.pb-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.promise{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.promise b{display:block;font-size:19px;line-height:1.35;letter-spacing:-.01em}
+.promise p{margin-top:8px;font-size:15px;color:var(--mute)}
+.tl{margin-top:48px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px clamp(16px,3vw,32px) 8px}
+.tl-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.tl-top h3{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.axis,.trow{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:16px;align-items:center}
+.axis{margin-top:20px}
+.ticks{position:relative;height:20px;font:500 11px var(--mono);color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.trow{padding:18px 0;border-top:1px solid var(--line)}
+.stg b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.stg small{font:500 12px var(--mono);color:var(--mute)}
+.track{position:relative;height:30px;border-radius:999px;background:repeating-linear-gradient(90deg,var(--soft) 0 calc(16.666% - 1px),var(--line) calc(16.666% - 1px) 16.666%)}
+.span{position:absolute;top:0;bottom:0;border-radius:999px;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.in .span{transform:none}
+.trow:nth-of-type(4) .span{transition-delay:.15s}.trow:nth-of-type(5) .span{transition-delay:.3s}.trow:nth-of-type(6) .span{transition-delay:.45s}
+.span.dot{width:30px;border-radius:50%}
+.who{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:2px}
+.who div{font-size:15px;line-height:1.45}
+.who small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.trk3{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.trk3 i{display:block;width:36px;height:6px;border-radius:9px;margin-bottom:14px}
+.trk3 h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.trk3 p{margin-top:6px;font-size:15px;color:var(--mute)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.flow span{font:500 12px var(--mono);padding:5px 9px;border-radius:8px;background:var(--soft);color:var(--ice)}
+.pb2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.golive{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.golive ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.golive li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45}
+.golive li::before{content:"";width:18px;height:18px;border-radius:6px;border:2px solid var(--teal);margin-top:2px}
+.golive li b{display:block}
+.proof{background:var(--night);color:var(--on-dark);border-radius:18px;padding:24px;background-image:radial-gradient(ellipse at 80% 120%,rgba(36,185,159,.35),transparent 55%)}
+.proof h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.proof p{color:var(--on-dark-mute);font-size:15px;margin-top:8px}
+.measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.measures div{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:14px}
+.measures small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice-hi)}
+.caveats{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+.caveats div{border-top:1px solid var(--line);padding:18px 0;font-size:15px;color:var(--mute)}
+.caveats b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+@media(max-width:900px){.pb-head,.pb2{grid-template-columns:minmax(0,1fr)}.tracks,.caveats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.axis,.trow{grid-template-columns:minmax(0,1fr);gap:10px}.axis>span{display:none}.who{grid-column:1;grid-template-columns:minmax(0,1fr)}.measures{grid-template-columns:minmax(0,1fr)}}
 /* closing */
 .close{text-align:center}
 form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
@@ -129,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <header class="nav" id="nav"><div class="bar">
   <!-- LOGO: p!nguin wordmark from the brand board (Nunito 900, teal "!" on light, mint on dark) -->
   <a class="brand" href="#top" aria-label="Pinguin">p<span>!</span>nguin</a>
-  <nav class="links" aria-label="Site"><a href="#night">The night</a><a href="#how">How it works</a><a href="#numbers">Why now</a><a href="#business">Business</a></nav>
+  <nav class="links" aria-label="Site"><a href="#night">The night</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a></nav>
   <a class="cta" href="#pilot">Join the pilot</a>
 </div></header>
 
@@ -143,7 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
     </div>
     <div class="pg" id="pg"><svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="32" cy="67" rx="17" ry="3" fill="#000" opacity=".35"/><ellipse cx="25" cy="63" rx="6" ry="3" fill="var(--beak)"/><ellipse cx="39" cy="63" rx="6" ry="3" fill="var(--beak)"/><ellipse cx="13" cy="42" rx="5" ry="12" transform="rotate(18 13 42)" fill="var(--deep)" stroke="#74c8df" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="51" cy="42" rx="5" ry="12" transform="rotate(-18 51 42)" fill="var(--deep)" stroke="#74c8df" stroke-opacity=".35" stroke-width=".6"/><ellipse cx="32" cy="38" rx="20" ry="24" fill="var(--deep)" stroke="#74c8df" stroke-opacity=".45" stroke-width=".7"/><path d="M32 22c9 0 14 6 14 14v6c0 10-6 17-14 17s-14-7-14-17v-6c0-8 5-14 14-14z" fill="#fff"/><circle cx="26.5" cy="31" r="2.6" fill="var(--ink)"/><circle cx="37.5" cy="31" r="2.6" fill="var(--ink)"/><circle cx="27.3" cy="30.2" r=".9" fill="#fff"/><circle cx="38.3" cy="30.2" r=".9" fill="#fff"/><circle cx="22.5" cy="36" r="2.2" fill="#ffb3ad"/><circle cx="41.5" cy="36" r="2.2" fill="#ffb3ad"/><path d="M28.5 34.5h7L32 39z" fill="var(--beak)"/><g id="bang" opacity="0"><circle cx="56" cy="13" r="9" fill="var(--teal)"/><rect x="54.7" y="7.5" width="2.6" height="7.5" rx="1.3" fill="#fff"/><circle cx="56" cy="18" r="1.6" fill="#fff"/></g></svg></div>
     <div class="after" id="after">
-      <p class="t3">Pinguin plugs into the fridge monitor a clinic already owns. When a unit fails, it wakes the right person, books a repair tech, moves the doses to a clinic with room, and drafts the report.</p>
+      <p class="t3">Pinguin plugs into the fridge monitor a clinic already owns. When a unit fails, it finds a named owner, books a repair tech, lines up backup cold storage for staff to move the doses, and drafts the report.</p>
       <div class="row"><a class="pill solid" href="#pilot">Join the pilot</a><a class="pill" href="#night">Watch a rescue</a></div>
       <p class="eyebrow" style="margin-top:28px">Detect · dispatch · transfer · within 60 minutes</p>
     </div>
@@ -171,8 +219,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <div>
         <div class="scopy">
           <div class="step on"><h2 class="t1">Hear it early</h2><p class="lede">Pinguin reads the logger you already own and flags a rising trend minutes before the fridge leaves 2–8°C, not after.</p></div>
-          <div class="step"><h2 class="t1">Wake a human</h2><p class="lede">It calls the on-call staff in order until someone answers, and books a vetted refrigeration tech nearby.</p></div>
-          <div class="step"><h2 class="t1">Move the doses</h2><p class="lede">It finds a clinic close by with spare cold space, confirms the hand-off and walks staff through packing.</p></div>
+          <div class="step"><h2 class="t1">Wake a human</h2><p class="lede">It works down the clinic's people ladder until one named person owns the event, and books the clinic's preferred repair vendor, with a contracted backup.</p></div>
+          <div class="step"><h2 class="t1">Protect the doses</h2><p class="lede">It reserves on-site backup or a partner site that has said yes, then gives staff a checklist and a pick list by lot. Staff move the doses; we never touch them.</p></div>
           <div class="step"><h2 class="t1">File the paperwork</h2><p class="lede">Grok drafts the CDC troubleshooting record and state VFC report from the logged data. Staff review and sign.</p></div>
         </div>
         <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
@@ -185,6 +233,53 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       </div>
     </div>
   </div></div>
+</section>
+
+<section class="sec" id="playbook" data-g="light" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="pb-head rv">
+      <div><p class="eyebrow">60-minute rescue playbook · pilot</p><h2 class="t1" style="margin-top:14px">One hour, three tracks, one named owner for every job.</h2></div>
+      <div class="promise"><p class="eyebrow">Our promise</p><b>We coordinate after-hours response and confirm who accepted each job. We do not touch doses; clinic staff do.</b><p>Pilot shape: a human dispatcher in one metro, the clinic's existing fridge vendors plus a contracted backup, and two tracks in parallel: protect the doses and get a tech.</p></div>
+    </div>
+
+    <div class="tl rv" aria-label="First hour timeline">
+      <div class="tl-top"><h3>The first hour</h3><p class="eyebrow">Targets to drill, not CDC-mandated minutes</p></div>
+      <div class="axis"><span></span><div class="ticks"><span style="left:0">T+0</span><span style="left:16.67%">10</span><span style="left:33.33%">20</span><span style="left:50%">30</span><span style="left:66.67%">40</span><span style="left:83.33%">50</span><span style="left:100%">60 min</span></div></div>
+      <div class="trow"><div class="stg"><b>Alert</b><small>T+0</small></div><div class="track"><span class="span dot" style="left:0;background:var(--alert)"></span></div>
+        <div class="who"><div><small>Product / dispatcher</small>Fire on out-of-range, trend-to-breach, silence, or logger alarm</div><div><small>People</small>Nothing yet</div></div></div>
+      <div class="trow"><div class="stg"><b>Reach + Dispatch</b><small>T+0–10</small></div><div class="track"><span class="span" style="left:0.000%;width:16.667%;background:var(--ice)"></span></div>
+        <div class="who"><div><small>Product / dispatcher</small>Escalate the ladder until someone owns it; open repair ticket; reserve backup or call partner site</div><div><small>People</small>Reply "on it"; head in; approve an over-cap repair</div></div></div>
+      <div class="trow"><div class="stg"><b>Rescue</b><small>T+10–40</small></div><div class="track"><span class="span" style="left:16.667%;width:50.000%;background:var(--teal)"></span></div>
+        <div class="who"><div><small>Product / dispatcher</small>Checklist, pick list by lot, timestamps</div><div><small>People</small>Stop vaccinating from the unit; label DO NOT USE; pack and move; confirm backup is in range</div></div></div>
+      <div class="trow"><div class="stg"><b>File</b><small>T+25–60</small></div><div class="track"><span class="span" style="left:41.667%;width:58.333%;background:var(--ice-hi)"></span></div>
+        <div class="who"><div><small>Product / dispatcher</small>Draft CDC worksheet, manufacturer packets and state notice</div><div><small>People</small>Sign; call manufacturers; submit to state</div></div></div>
+    </div>
+
+    <div class="rv"><h3 class="t3" style="margin-top:56px">Dispatch runs three tracks at once.</h3>
+    <div class="tracks" style="margin-top:20px">
+      <div class="trk3"><i style="background:var(--ice)"></i><h3>People</h3><p>Escalate until there is one named owner.</p><div class="flow"><span>Coordinator</span><span>Backup</span><span>On-call manager</span><span>Medical director</span></div></div>
+      <div class="trk3"><i style="background:var(--teal)"></i><h3>Repair</h3><p>Book the preferred vendor. If the timer runs out, go to the backup vendor and cancel duplicates.</p><div class="flow"><span>Preferred vendor</span><span>Timer</span><span>Backup vendor</span></div></div>
+      <div class="trk3"><i style="background:var(--ice-hi)"></i><h3>Cold storage</h3><p>Show the state's rules before anything moves.</p><div class="flow"><span>On-site backup</span><span>Partner says YES</span><span>Portable hold</span></div></div>
+    </div></div>
+
+    <div class="pb2 rv">
+      <div class="golive"><p class="eyebrow">Before go-live, per clinic</p><ul>
+        <li><span><b>People ladder</b>Primary and backup vaccine coordinator, on-call manager, medical director, with mobiles</span></li>
+        <li><span><b>Backup storage</b>On-site unit and/or a partner site with a 24-hour contact and capacity confirmation</span></li>
+        <li><span><b>Repair</b>Preferred vendor and backup: hours, fees, cost cap, and how they confirm jobs</span></li>
+        <li><span><b>Alarm path</b>Monitor reaches us; emergency plan and VFC reporting channel on file; offline paper copy</span></li>
+      </ul></div>
+      <div class="proof"><p class="eyebrow" style="color:var(--on-dark-mute)">Pilot proof</p><h3>A Friday-night drill with 5 clinics.</h3><p>The happy path, plus failures: an unreachable coordinator, a vendor who declines, a receiving site that is full.</p>
+        <div class="measures"><div><small>Measure</small>Time to owner</div><div><small>Measure</small>Receiving site YES</div><div><small>Measure</small>Accepted repair ETA</div><div><small>Measure</small>Dispatcher minutes</div></div></div>
+    </div>
+
+    <div class="caveats rv">
+      <div><b>Live Alert needs a connected logger</b>USB-only loggers mean we File after the fact.</div>
+      <div><b>State channels differ</b>We fill in your state's format.</div>
+      <div><b>Clinic pays the repair firm</b>We measure whether ~$79/mo covers dispatch staffing.</div>
+    </div>
+    <p class="cap" style="text-align:left;margin:20px 0 0">Sources: CDC Vaccine Storage &amp; Handling Toolkit; Michigan and Massachusetts vaccine emergency plans; team draft, Dec 5 2026.</p>
+  </div>
 </section>
 
 <section class="sec" id="numbers" data-g="light" style="border-top:1px solid var(--line)">
@@ -202,7 +297,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
       <tbody>
         <tr><td>Know the fridge is failing</td><td class="y">Yes</td><td class="n">In transit only</td><td class="y">Yes, with your logger</td></tr>
         <tr><td>A human who acts</td><td class="n">SMS</td><td class="n">No</td><td class="y">Escalating calls</td></tr>
-        <tr><td>Somewhere to put the doses</td><td class="n">No</td><td class="n">No</td><td class="y">Spare-capacity network</td></tr>
+        <tr><td>Somewhere to put the doses</td><td class="n">No</td><td class="n">No</td><td class="y">Backup site confirmed</td></tr>
         <tr><td>Paperwork for the state</td><td class="n">Raw export</td><td class="n">Verdict per box</td><td class="y">Draft, ready to sign</td></tr>
       </tbody>
     </table></div>
@@ -213,10 +308,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <div class="wrap">
     <div class="rv"><p class="eyebrow">Business</p><h2 class="t1" style="margin-top:14px;max-width:22ch">Software per fridge, plus a network that grows with every clinic.</h2></div>
     <div class="list rv">
-      <div><h3>Clinic plan <em>›</em></h3><p class="price">$39<span style="font-size:15px;font-weight:600;color:var(--mute)"> /fridge/mo</span></p><p>Alerts, escalating calls, auto-drafted reports. Price is a placeholder guess.</p></div>
-      <div><h3>Rescue network <em>›</em></h3><p>Clinics share spare 2–8°C space. Hosts get paid per rescue; Pinguin takes a transfer fee.</p></div>
-      <div><h3>Repair marketplace <em>›</em></h3><p>Vetted refrigeration techs get urgent, pre-qualified jobs. Referral fee per dispatch.</p></div>
-      <div><h3>Where it goes <em>›</em></h3><p>US VFC clinics and pharmacies first, then health systems and state programs, then Gavi-supported districts.</p></div>
+      <div><h3>Clinic plan <em>›</em></h3><p class="price">~$79<span style="font-size:15px;font-weight:600;color:var(--mute)"> /mo</span></p><p>After-hours dispatch, alerts, escalation and drafted reports. The pilot tests whether this covers dispatch staffing.</p></div>
+      <div><h3>Partner sites <em>›</em></h3><p>Nearby clinics with a 24-hour contact confirm spare 2–8°C space before go-live, so a YES is one call away.</p></div>
+      <div><h3>Repair, your vendors <em>›</em></h3><p>We book the clinic's preferred vendor and a contracted backup. The clinic pays the repair firm directly.</p></div>
+      <div><h3>Where it goes <em>›</em></h3><p>One metro with a human dispatcher first, then more US VFC clinics and pharmacies, then health systems and state programs, then Gavi-supported districts.</p></div>
     </div>
   </div>
 </section>
@@ -225,7 +320,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
   <div class="wrap rv">
     <p class="eyebrow">Pilot</p>
     <h2 class="t1" style="margin-top:14px">Run a pilot with us this winter.</h2>
-    <p class="lede" style="margin:16px auto 0">Five clinics or pharmacies that store VFC vaccine. About an hour to set up, with the monitor you already have.</p>
+    <p class="lede" style="margin:16px auto 0">Five clinics that store VFC vaccine, one metro, and a Friday-night drill. We set up your people ladder, backup storage and repair vendors with the monitor you already have.</p>
     <form id="f"><label for="org" style="position:absolute;left:-9999px">Clinic or pharmacy</label><input id="org" placeholder="Clinic or pharmacy" required autocomplete="organization"><select id="units" aria-label="Fridges"><option>1 fridge</option><option selected>2 to 3 fridges</option><option>4 or more</option></select><button class="pill alert" type="submit">Request a pilot</button></form>
     <p class="ok" id="ok">Thanks. This is a demo page, so nothing was sent. Find us at our table.</p>
   </div>
