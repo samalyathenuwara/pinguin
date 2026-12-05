@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pinguin Vaccine Rescue</title>
+<link rel="icon" href="../design-system/assets/Mascot/pinguin-calm.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -123,6 +124,47 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 @media(max-width:900px){.links{display:none}.cta{margin-left:auto}.tcopy .wrap,.sgrid{grid-template-columns:minmax(0,1fr)}.sgrid{gap:24px}.scopy{min-height:200px}.screen{aspect-ratio:4/2.6}.nums,.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.nums,.list{grid-template-columns:minmax(0,1fr)}.meter{display:none}.say{max-width:240px;font-size:14px}table{font-size:13px}th,td{padding:10px 4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* assistant: floating chat, same palette and type as the page */
+.pq-ask{position:fixed;z-index:40;right:max(16px,2vw);bottom:max(16px,2vw);display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(4,16,28,.28);font:800 15px var(--font);cursor:pointer}
+.pq-ask svg,.pq-h svg{width:40px;height:40px;display:block;flex:none}
+.pq-ask:hover{background:var(--soft)}
+.pq-ask:focus-visible,.pq-x:focus-visible,.pq-new:focus-visible,.pq-send:focus-visible,.pq-chip:focus-visible,.pq-in:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pq-panel{position:fixed;z-index:40;right:max(16px,2vw);bottom:calc(max(16px,2vw) + 68px);width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 168px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 64px rgba(4,16,28,.38);overflow:hidden}
+.pq-panel[hidden]{display:none}
+.pq-h{display:flex;align-items:center;gap:12px;padding:14px 12px 12px 14px;background:radial-gradient(120% 140% at 80% 120%,rgba(36,185,159,.45),transparent 50%),linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--on-dark)}
+.pq-h .eyebrow{color:var(--mint)}
+.pq-h h2{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.pq-new{margin-left:auto;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:700 13px var(--font);cursor:pointer}
+.pq-new:hover,.pq-x:hover{background:rgba(255,255,255,.1)}
+.pq-x{width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:700 22px/1 var(--font);cursor:pointer}
+.pq-note,.pq-banner{margin:0;padding:8px 14px;font-size:13px;line-height:1.45}
+.pq-note{background:var(--soft);color:var(--ink);font-size:14px;border-bottom:1px solid var(--line)}
+.pq-banner{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line);border-left:3px solid var(--beak)}
+.pq-banner[hidden]{display:none}
+.pq-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pq-msg{max-width:88%;padding:10px 12px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.pq-msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink)}
+.pq-msg.me{align-self:flex-end;background:var(--ice);color:#fff;border-bottom-right-radius:6px}
+.pq-msg strong{font-weight:800}
+.pq-msg.err{align-self:stretch;max-width:none;background:var(--card);border:1px solid var(--line);color:var(--alert);font-size:14px}
+.pq-chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pq-chip{max-width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 12px;font:700 13px/1.35 var(--font);cursor:pointer;text-align:left}
+.pq-chip:hover{background:var(--soft)}
+.pq-f{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-end;gap:8px;margin:0;padding:10px 12px 12px;border-top:1px solid var(--line);background:var(--card)}
+.pq-in{flex:1;resize:none;min-height:46px;max-height:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:16px/1.4 var(--font)}
+.pq-in::placeholder{color:var(--mute)}
+.pq-send{min-height:46px;padding:0 14px;border:0;border-radius:10px;background:var(--ice);color:#fff;font:800 14px var(--font);cursor:pointer}
+.pq-send:disabled{opacity:.45;cursor:default}
+.pq-wait{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+.pq-dots{display:inline-flex;gap:4px}
+.pq-dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:pq 1s infinite}
+.pq-dots i:nth-child(2){animation-delay:.15s}
+.pq-dots i:nth-child(3){animation-delay:.3s}
+@keyframes pq{50%{opacity:.25;transform:translateY(2px)}}
+.pq-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+footer .wrap{padding-right:112px}
+#pilot{padding-bottom:140px}
+@media(max-width:560px){.pq-ask span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.pq-ask{width:56px;padding:0;justify-content:center}}
 </style>
 </head>
 <body>
@@ -233,6 +275,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 </main>
 <footer data-g="dark"><div class="wrap"><span>Pinguin · WiCS × Pava Center Grokathon, Dec 2026 · Team: Ye Yint, Samalya, Jillian</span><span>Sample clinic and numbers in the demo · decision support, not a clinical determination</span></div></footer>
 
+<button type="button" class="pq-ask" id="pq-ask" aria-expanded="false" aria-controls="pq-panel" aria-haspopup="dialog" aria-label="Ask Pinguin">
+  <svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="32" cy="67" rx="17" ry="3" fill="#000" opacity=".25"/><ellipse cx="25" cy="63" rx="6" ry="3" fill="#ffbd73"/><ellipse cx="39" cy="63" rx="6" ry="3" fill="#ffbd73"/><ellipse cx="13" cy="42" rx="5" ry="12" transform="rotate(18 13 42)" fill="#102b3b"/><ellipse cx="51" cy="42" rx="5" ry="12" transform="rotate(-18 51 42)" fill="#102b3b"/><ellipse cx="32" cy="38" rx="20" ry="24" fill="#102b3b"/><path d="M32 22c9 0 14 6 14 14v6c0 10-6 17-14 17s-14-7-14-17v-6c0-8 5-14 14-14z" fill="#fff"/><circle cx="26.5" cy="31" r="2.6" fill="#102b3b"/><circle cx="37.5" cy="31" r="2.6" fill="#102b3b"/><circle cx="27.3" cy="30.2" r=".9" fill="#fff"/><circle cx="38.3" cy="30.2" r=".9" fill="#fff"/><circle cx="22.5" cy="36" r="2.2" fill="#ffb3ad"/><circle cx="41.5" cy="36" r="2.2" fill="#ffb3ad"/><path d="M28.5 34.5h7L32 39z" fill="#ffbd73"/></svg>
+  <span>Ask Pinguin</span>
+</button>
+<div class="pq-panel" id="pq-panel" hidden role="dialog" aria-labelledby="pq-title" aria-modal="false">
+  <div class="pq-h">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="32" cy="67" rx="17" ry="3" fill="#000" opacity=".25"/><ellipse cx="25" cy="63" rx="6" ry="3" fill="#ffbd73"/><ellipse cx="39" cy="63" rx="6" ry="3" fill="#ffbd73"/><ellipse cx="13" cy="42" rx="5" ry="12" transform="rotate(18 13 42)" fill="#102b3b"/><ellipse cx="51" cy="42" rx="5" ry="12" transform="rotate(-18 51 42)" fill="#102b3b"/><ellipse cx="32" cy="38" rx="20" ry="24" fill="#102b3b"/><path d="M32 22c9 0 14 6 14 14v6c0 10-6 17-14 17s-14-7-14-17v-6c0-8 5-14 14-14z" fill="#fff"/><circle cx="26.5" cy="31" r="2.6" fill="#102b3b"/><circle cx="37.5" cy="31" r="2.6" fill="#102b3b"/><circle cx="27.3" cy="30.2" r=".9" fill="#fff"/><circle cx="38.3" cy="30.2" r=".9" fill="#fff"/><circle cx="22.5" cy="36" r="2.2" fill="#ffb3ad"/><circle cx="41.5" cy="36" r="2.2" fill="#ffb3ad"/><path d="M28.5 34.5h7L32 39z" fill="#ffbd73"/></svg>
+    <div><p class="eyebrow">Cold-chain assistant</p><h2 id="pq-title">Pinguin</h2></div>
+    <button type="button" class="pq-new" id="pq-new">New</button>
+    <button type="button" class="pq-x" id="pq-x" aria-label="Close chat">×</button>
+  </div>
+  <p class="pq-note">Decision support for storage and rescue. Not a clinical determination.</p>
+  <p class="pq-banner" id="pq-banner" hidden></p>
+  <div class="pq-log" id="pq-log"></div>
+  <p class="pq-sr" id="pq-status" role="status"></p>
+  <form class="pq-f" id="pq-form">
+    <label class="pq-sr" for="pq-in">Message</label>
+    <textarea id="pq-in" class="pq-in" rows="1" maxlength="2000" placeholder="What's the logger showing?" autocomplete="off" enterkeyhint="send"></textarea>
+    <button type="submit" class="pq-send" id="pq-send" disabled>Send</button>
+  </form>
+</div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -297,6 +361,152 @@ $("f").addEventListener("submit",e=>{e.preventDefault();$("f").style.display="no
 layout();
 requestAnimationFrame(()=>document.body.classList.add("ready"));
 const loop=()=>{frame();if(!RM)requestAnimationFrame(loop)};loop();
+}
+</script>
+<script>
+{
+const ask=document.getElementById("pq-ask"),panel=document.getElementById("pq-panel"),log=document.getElementById("pq-log"),form=document.getElementById("pq-form"),input=document.getElementById("pq-in"),sendBtn=document.getElementById("pq-send"),banner=document.getElementById("pq-banner"),status=document.getElementById("pq-status");
+const WELCOME="Tell me what the logger is doing. I'll give you the next step: who to call, what to write down, and how to keep the doses cold. I can't say whether a dose is still good.";
+const STARTERS=["Our fridge just left 2–8°C. What should we do first?","What should we write down for the excursion report?","How does Pinguin move doses to another clinic?"];
+const history=[];
+let busy=false,abort=null,generation=0;
+const format=text=>text.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).replace(/^[ \t]*#{1,3}[ \t]+/gm,"").replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+const pin=()=>{log.scrollTop=log.scrollHeight};
+function bubble(kind,text){const el=document.createElement("div");el.className="pq-msg "+kind;el.textContent=text;log.appendChild(el);pin();return el}
+function setStatus(text){status.textContent=text||""}
+function sync(){sendBtn.textContent=busy?"Stop":"Send";sendBtn.disabled=busy?false:input.value.trim().length===0;sendBtn.setAttribute("aria-label",busy?"Stop reply":"Send message")}
+function showWelcome(){
+  log.replaceChildren();
+  bubble("bot",WELCOME);
+  const chips=document.createElement("div");chips.className="pq-chips";
+  for(const text of STARTERS){const b=document.createElement("button");b.type="button";b.className="pq-chip";b.textContent=text;b.addEventListener("click",()=>send(text));chips.appendChild(b)}
+  log.appendChild(chips);
+}
+function showError(text){const el=document.createElement("div");el.className="pq-msg err";el.textContent=text;log.appendChild(el);pin();setStatus(text)}
+function friendly(body){
+  const code=body&&body.code;
+  if(code==="not_configured")return "The assistant isn't connected on this server yet.";
+  if(code==="rate_limited")return "Too many messages. Wait a moment and try again.";
+  if(code==="too_many"||code==="too_long"&&/chat is too long|chat is full/.test(body.error||""))return "This chat is full. Start a new one.";
+  if(code==="upstream_auth")return "The assistant isn't available right now.";
+  if(code==="timeout")return "The reply took too long. Try again.";
+  const text=String(body&&body.error||"").replace(/\s+/g," ").trim();
+  return text.slice(0,300)||"Pinguin couldn't answer. Try again.";
+}
+async function refresh(){
+  try{
+    const res=await fetch("/api/health",{headers:{Accept:"application/json"}});
+    if(!res.ok)throw new Error("status");
+    const body=await res.json();
+    banner.hidden=!!body.configured;
+    banner.textContent=body.configured?"":"The assistant isn't connected on this server yet. You can still read the page.";
+  }catch{
+    banner.hidden=false;
+    banner.textContent="Chat needs the Pinguin server. From the project folder, run npm start and open the address it prints.";
+  }
+}
+function reset(){
+  generation++;
+  abort?.abort();
+  abort=null;busy=false;history.length=0;
+  input.value="";input.style.height="auto";
+  showWelcome();setStatus("");sync();
+}
+async function send(raw){
+  const text=String(raw??"").trim();
+  if(!text||busy)return;
+  if(history.length>=20){showError("This chat is full. Start a new one.");return}
+  const gen=++generation;
+  log.querySelector(".pq-chips")?.remove();
+  const mine=bubble("me",text);
+  input.value="";input.style.height="auto";
+  history.push({role:"user",content:text});
+  const pending=bubble("bot","");
+  pending.innerHTML='<span class="pq-wait">Working out the next step<span class="pq-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
+  busy=true;sync();setStatus("Pinguin is answering.");
+  abort=new AbortController();
+  let reply="";
+  const rollback=()=>{history.pop();mine.remove();pending.remove();input.value=text;input.dispatchEvent(new Event("input"))};
+  try{
+    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json",Accept:"text/event-stream"},body:JSON.stringify({messages:history}),signal:abort.signal});
+    if(gen!==generation)return;
+    const type=res.headers.get("content-type")||"";
+    if(!res.ok||type.includes("application/json")){
+      const body=await res.json().catch(()=>({}));
+      throw Object.assign(new Error(friendly(body)),{friendly:true});
+    }
+    const reader=res.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer="";
+    while(true){
+      const {done,value}=await reader.read();
+      if(done||gen!==generation)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split(/\r?\n/);
+      buffer=lines.pop()??"";
+      for(const line of lines){
+        const trimmed=line.trim();
+        if(!trimmed.startsWith("data:"))continue;
+        const data=trimmed.slice(5).trim();
+        if(!data)continue;
+        let msg;try{msg=JSON.parse(data)}catch{continue}
+        if(msg.error)throw Object.assign(new Error(String(msg.error).slice(0,300)),{friendly:true});
+        if(msg.delta){
+          reply+=msg.delta;
+          if(reply.length>20000){abort.abort();break}
+          pending.innerHTML=format(reply);pin();
+        }
+      }
+    }
+    if(gen!==generation)return;
+    if(!reply.trim())throw Object.assign(new Error("Pinguin didn't send a reply. Try again."),{friendly:true});
+    history.push({role:"assistant",content:reply});
+    setStatus("Pinguin replied.");
+  }catch(err){
+    if(gen!==generation)return;
+    if(err.name==="AbortError"){
+      if(reply.trim()){history.push({role:"assistant",content:reply});setStatus("Reply stopped.")}
+      else{rollback();setStatus("")}
+    }else{
+      const message=err.friendly?err.message:"Can't reach the Pinguin server. Run npm start and open the address it prints.";
+      if(reply.trim()){history.push({role:"assistant",content:reply});showError(message)}
+      else{rollback();showError(message)}
+    }
+  }finally{
+    if(gen!==generation)return;
+    busy=false;abort=null;sync();
+    if(!panel.hidden)input.focus();
+  }
+}
+function open(){panel.hidden=false;ask.setAttribute("aria-expanded","true");refresh();input.focus()}
+function close(){panel.hidden=true;ask.setAttribute("aria-expanded","false");ask.focus()}
+ask.addEventListener("click",()=>panel.hidden?open():close());
+document.getElementById("pq-x").addEventListener("click",close);
+document.getElementById("pq-new").addEventListener("click",()=>{reset();input.focus()});
+form.addEventListener("submit",e=>{e.preventDefault();if(busy){abort?.abort();return}send(input.value)});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}});
+input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(120,input.scrollHeight)+"px";sync()});
+panel.addEventListener("keydown",e=>{
+  if(e.key!=="Tab")return;
+  const list=[...panel.querySelectorAll("button,textarea")].filter(el=>!el.disabled&&el.offsetParent!==null);
+  if(!list.length)return;
+  const first=list[0],last=list.at(-1);
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();close()}});
+if(window.visualViewport){
+  const lift=()=>{
+    const vv=window.visualViewport;
+    const overlap=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
+    ask.style.bottom=`calc(max(16px, 2vw) + ${overlap}px)`;
+    panel.style.bottom=`calc(max(16px, 2vw) + 68px + ${overlap}px)`;
+    panel.style.height=`min(640px, ${Math.max(240,vv.height-168)}px)`;
+  };
+  visualViewport.addEventListener("resize",lift);
+  visualViewport.addEventListener("scroll",lift);
+}
+showWelcome();sync();refresh();
 }
 </script>
 </body>
