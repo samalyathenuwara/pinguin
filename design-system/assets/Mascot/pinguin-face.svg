@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="464" viewBox="0 0 512 464" fill="#102B3B" role="img" aria-labelledby="title desc">
+  <title id="title">Monochromatic penguin face</title>
+  <desc id="desc">A deep navy penguin face with a lighter blue-gray beak and transparent cheek cutouts.</desc>
+  <path fill-rule="evenodd" d="M256 24C117 24 52 86 35 216C16 361 87 430 256 430S496 361 477 216C460 86 395 24 256 24Z M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z"/>
+  <path d="M113 171C129 151 153 154 166 173C184 199 176 234 155 244C129 257 103 232 103 196L137 186Z"/>
+  <path d="M347 171C363 151 387 154 400 173C418 199 410 234 389 244C363 257 337 232 337 196L371 186Z"/>
+  <path fill="#607B88" d="M183 231Q256 165 329 231L256 302Z"/>
+</svg>
