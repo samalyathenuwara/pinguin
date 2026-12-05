@@ -1,5 +1,7 @@
 # Pinguin
 
+**[View the landing page →](https://samalyathenuwara.github.io/pinguin/)** (GitHub Pages, from `landing/index.html`)
+
 **Your monitor tells you the fridge died. Pinguin tells you what to do in the next 60 minutes.**
 
 Grokathon 2026 · Vaccine cold chain
