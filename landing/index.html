@@ -204,13 +204,23 @@ th{font-weight:700}td.y{color:var(--ok);font-weight:700}td.n{color:var(--fg2)}
 .who{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:2px}
 .who div{font-size:15px;line-height:1.45}
 .who small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
-.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
-.trk3{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.trk3 i{display:block;width:36px;height:6px;border-radius:9px;margin-bottom:14px}
-.trk3 h3{font:600 21px/1.2 var(--serif);letter-spacing:-.02em}
-.trk3 p{margin-top:6px;font-size:15px;color:var(--mute)}
-.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.flow span{font:500 12px var(--mono);padding:5px 9px;border-radius:8px;background:var(--soft);color:var(--ice)}
+.dispatch-tracks{grid-column:1/-1;margin:4px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px clamp(12px,2vw,24px) 4px}
+.dispatch-tracks figcaption{font:600 20px/1.25 var(--serif);letter-spacing:-.02em;margin-bottom:12px}
+.dispatch-lane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);align-items:center;gap:clamp(14px,3vw,40px);padding:16px 0;border-top:1px solid var(--line)}
+.dispatch-lane h4{margin:0;font:600 17px/1.25 var(--font)}
+.dispatch-lane p{margin-top:4px;font-size:14px;line-height:1.45;color:var(--mute)}
+.dispatch-lane ol{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);list-style:none;margin:0;padding:0}
+.dispatch-lane li{position:relative;padding:18px 6px 0 0;font:500 13px/1.35 var(--font);color:var(--ink);overflow-wrap:break-word}
+.dispatch-lane li::before{content:"";position:absolute;top:0;left:0;width:10px;height:10px;background:var(--lane-color);border-radius:50%}
+.dispatch-lane li:not(:last-child)::after{content:"";position:absolute;top:4px;left:10px;right:0;height:2px;background:var(--lane-color)}
+@media(max-width:640px){
+  .dispatch-lane{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .dispatch-lane ol{display:block}
+  .dispatch-lane li{padding:0 0 10px 17px}
+  .dispatch-lane li:last-child{padding-bottom:0}
+  .dispatch-lane li::before{top:4px}
+  .dispatch-lane li:not(:last-child)::after{top:14px;bottom:-4px;left:4px;width:2px;height:auto}
+}
 .pb2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
 .golive{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
 .golive ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
@@ -226,7 +236,7 @@ th{font-weight:700}td.y{color:var(--ok);font-weight:700}td.n{color:var(--fg2)}
 .caveats{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
 .caveats div{border-top:1px solid var(--line);padding:18px 0;font-size:15px;color:var(--mute)}
 .caveats b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
-@media(max-width:900px){.pb2{grid-template-columns:minmax(0,1fr)}.tracks,.caveats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.pb2{grid-template-columns:minmax(0,1fr)}.caveats{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.axis,.trow{grid-template-columns:minmax(0,1fr);gap:10px}.axis>span{display:none}.who{grid-column:1;grid-template-columns:minmax(0,1fr)}.measures{grid-template-columns:minmax(0,1fr)}}
 /* closing */
 .close{text-align:center}
@@ -366,19 +376,41 @@ footer .wrap{padding-right:112px}
       <div class="trow"><div class="stg"><b>Alert</b><small>T+0</small></div><div class="track"><span class="span dot" style="left:0;background:var(--alert)"></span></div>
         <div class="who"><div><small>Product / dispatcher</small>Fire on out-of-range, trend-to-breach, silence, or logger alarm</div><div><small>People</small>Nothing yet</div></div></div>
       <div class="trow"><div class="stg"><b>Reach + Dispatch</b><small>T+0–10</small></div><div class="track"><span class="span" style="left:0.000%;width:16.667%;background:var(--ice)"></span></div>
-        <div class="who"><div><small>Product / dispatcher</small>Escalate the ladder until someone owns it; open repair ticket; reserve backup or call partner site</div><div><small>People</small>Reply "on it"; head in; approve an over-cap repair</div></div></div>
+        <div class="who"><div><small>Product / dispatcher</small>Escalate the ladder until someone owns it; open repair ticket; reserve backup or call partner site</div><div><small>People</small>Reply "on it"; head in; approve an over-cap repair</div></div>
+        <figure class="dispatch-tracks" aria-labelledby="dispatch-caption">
+          <figcaption id="dispatch-caption">Dispatch runs three tracks at once.</figcaption>
+          <div class="dispatch-lane" style="--lane-color:var(--ice)">
+            <div><h4>People</h4><p>Escalate until there is one named owner.</p></div>
+            <ol aria-label="People steps" role="list">
+              <li>Coordinator</li>
+              <li>Backup</li>
+              <li>On-call manager</li>
+              <li>Medical director</li>
+            </ol>
+          </div>
+          <div class="dispatch-lane" style="--lane-color:var(--teal)">
+            <div><h4>Repair</h4><p>Book the preferred vendor. If the timer runs out, go to the backup vendor and cancel duplicates.</p></div>
+            <ol aria-label="Repair steps" role="list">
+              <li>Preferred vendor</li>
+              <li>Timer</li>
+              <li>Backup vendor</li>
+            </ol>
+          </div>
+          <div class="dispatch-lane" style="--lane-color:var(--ice-hi)">
+            <div><h4>Cold storage</h4><p>Show the state's rules before anything moves.</p></div>
+            <ol aria-label="Cold storage steps" role="list">
+              <li>On-site backup</li>
+              <li>Partner says YES</li>
+              <li>Portable hold</li>
+            </ol>
+          </div>
+        </figure>
+      </div>
       <div class="trow"><div class="stg"><b>Rescue</b><small>T+10–40</small></div><div class="track"><span class="span" style="left:16.667%;width:50.000%;background:var(--teal)"></span></div>
         <div class="who"><div><small>Product / dispatcher</small>Checklist, pick list by lot, timestamps</div><div><small>People</small>Stop vaccinating from the unit; label DO NOT USE; pack and move; confirm backup is in range</div></div></div>
       <div class="trow"><div class="stg"><b>File</b><small>T+25–60</small></div><div class="track"><span class="span" style="left:41.667%;width:58.333%;background:var(--ice-hi)"></span></div>
         <div class="who"><div><small>Product / dispatcher</small>Draft CDC worksheet, manufacturer packets and state notice</div><div><small>People</small>Sign; call manufacturers; submit to state</div></div></div>
     </div>
-
-    <div class="rv"><h3 class="t3" style="margin-top:56px">Dispatch runs three tracks at once.</h3>
-    <div class="tracks" style="margin-top:20px">
-      <div class="trk3"><i style="background:var(--ice)"></i><h3>People</h3><p>Escalate until there is one named owner.</p><div class="flow"><span>Coordinator</span><span>Backup</span><span>On-call manager</span><span>Medical director</span></div></div>
-      <div class="trk3"><i style="background:var(--teal)"></i><h3>Repair</h3><p>Book the preferred vendor. If the timer runs out, go to the backup vendor and cancel duplicates.</p><div class="flow"><span>Preferred vendor</span><span>Timer</span><span>Backup vendor</span></div></div>
-      <div class="trk3"><i style="background:var(--ice-hi)"></i><h3>Cold storage</h3><p>Show the state's rules before anything moves.</p><div class="flow"><span>On-site backup</span><span>Partner says YES</span><span>Portable hold</span></div></div>
-    </div></div>
 
     <div class="pb2 rv">
       <div class="golive"><p class="eyebrow">Before go-live, per clinic</p><ul>
