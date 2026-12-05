@@ -116,6 +116,30 @@ tr.us td{background:var(--soft);font-weight:600}
 .fcard h4{font:600 18px/1.3 var(--font)}.fcard p{font-size:15px;color:var(--on-dark-mute);margin-top:8px;line-height:1.5}
 .pbadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pbadges span{font:600 14px var(--font);padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:var(--on-dark)}
 @media(max-width:900px){.path,.ustats{grid-template-columns:repeat(2,minmax(0,1fr))}.stp::after{display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* quote wall */
+.qwall{position:relative;overflow:hidden;min-height:min(86svh,760px);display:flex;flex-direction:column;background:#071b30;color:#fff;isolation:isolate}
+.aur{position:absolute;inset:-20%;z-index:-1;filter:blur(60px) saturate(130%);opacity:.9}
+.aur i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:aur 22s ease-in-out infinite alternate}
+.aur i:nth-child(1){left:5%;top:30%;width:70%;height:28%;background:radial-gradient(closest-side,rgba(36,185,159,.85),transparent);transform:rotate(-12deg)}
+.aur i:nth-child(2){left:30%;top:18%;width:65%;height:24%;background:radial-gradient(closest-side,rgba(143,228,189,.6),transparent);animation-duration:28s;animation-delay:-8s}
+.aur i:nth-child(3){left:-10%;top:52%;width:60%;height:22%;background:radial-gradient(closest-side,rgba(116,200,223,.6),transparent);animation-duration:34s;animation-delay:-4s}
+.aur i:nth-child(4){left:45%;top:48%;width:55%;height:26%;background:radial-gradient(closest-side,rgba(39,107,137,.9),transparent);animation-duration:26s;animation-delay:-14s}
+@keyframes aur{0%{transform:translate(-6%,4%) rotate(-14deg) scaleX(1)}50%{transform:translate(5%,-6%) rotate(-4deg) scaleX(1.25)}100%{transform:translate(-2%,6%) rotate(-18deg) scaleX(.9)}}
+.qhead{padding-top:clamp(96px,10vw,120px)}
+@media(max-width:900px){.qhead{padding-top:132px}}
+.qstage{position:relative;flex:1;min-height:440px;margin-top:12px}
+.qslot{position:absolute;left:0;right:0;height:50%;display:flex;align-items:center;padding:0 max(24px,6vw)}
+.qslot.a{top:0;justify-content:flex-start}.qslot.b{top:50%;justify-content:flex-end}
+.qt{max-width:min(52ch,62vw);margin:0;opacity:0;filter:blur(10px);transform:translate3d(0,14px,0);will-change:transform,opacity,filter}
+.qt p{font:500 clamp(20px,2.3vw,30px)/1.35 var(--font);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 24px rgba(4,16,28,.5)}
+.qt cite{display:block;margin-top:14px;font:500 13px/1.4 var(--mono);font-style:normal;letter-spacing:.04em;color:rgba(255,255,255,.8)}
+.qt cite::before{content:"— "}
+.qt.show{animation:qlife var(--life,10s) linear forwards}
+@keyframes qlife{0%{opacity:0;filter:blur(10px);transform:translate3d(-14px,14px,0)}12%{opacity:1;filter:blur(0)}82%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(12px);transform:translate3d(22px,-18px,0)}}
+.qnote{position:relative;padding:0 max(24px,6vw) 28px;font-size:12px;color:rgba(255,255,255,.65)}
+@media(max-width:700px){.qstage{min-height:600px}.qt p{font-size:19px}.qt{max-width:100%}.qslot.b{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.aur i{animation:none}.qt.show{animation:none;opacity:1;filter:none;transform:none}}
 /* tabs: one section per page, picked from the nav */
 main>section{display:none}main>section.tab-on{display:block}
 .links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
@@ -435,6 +459,12 @@ footer .wrap{padding-right:112px}
   </div>
 </section>
 
+<section class="qwall" id="quotes" data-tab="numbers" data-g="dark" aria-label="What cold-chain experts told us">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap qhead"><p class="eyebrow" style="color:rgba(255,255,255,.75)">In their words</p><h2 class="t1" style="margin-top:14px;max-width:24ch">We buy fridges. Nobody keeps them running.</h2></div>
+  <div class="qstage" aria-live="off"><div class="qslot a"><figure class="qt"></figure></div><div class="qslot b"><figure class="qt"></figure></div></div>
+  <p class="qnote">From our expert interviews. † Some quotes condensed from interview notes.</p>
+</section>
 <section class="sec" id="numbers" data-g="light" aria-labelledby="global-heading" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <p class="eyebrow">The global problem</p>
@@ -616,6 +646,19 @@ footer .wrap{padding-right:112px}
   </form>
 </div>
 
+<script>
+{
+const Q=[["We are upgrading this cold chain. But the cold chain is not being maintained properly.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0], ["Lots of investment in new cold chain equipment, but less focus on maintenance.", "Wendy Prossner, JSI", 1], ["Freezer failures… losing a product or specimen upends an entire trial.", "Trevor Crowell, Military HIV Research Program", 1], ["Once it breaks down, there are very few mechanisms in terms of on time repair… so that the equipment can be maintained.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0], ["Money to have maintenance guys travel and fix cold chain equipment — rarely included as a line item.", "Wendy Prossner, JSI", 1], ["If vaccine exits the range, it must be thrown away.", "Dr. Yuka Manabe", 1], ["They get our money, they will buy the equipment, they don't maintain it, and then they will say, okay, we do not have cold chain… and Gavi would be forced to either replace.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0], ["Most common issues: freezer malfunctions at site.", "Trevor Crowell, MHRP", 1], ["Even in cold chain, you need to have visibility… whether your equipment is functioning or not.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0], ["Every country should have: maintenance and inventory tracking system.", "Wendy Prossner, JSI", 1], ["Some partners don't want to think about maintenance.", "Thierry Copois", 1], ["You don't really need to put in a lot of new cold chain. It is maintaining, properly maintaining and keeping this cold chain running.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0]];
+const figs=[...document.querySelectorAll(".qt")],RMq=matchMedia("(prefers-reduced-motion: reduce)").matches,LIFE=11000;
+let n=0;const esc=t=>t.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function fill(f){const q=Q[n++%Q.length];f.innerHTML=`<p>“${esc(q[0])}”${q[2]?"†":""}</p><cite>${esc(q[1])}</cite>`;f.classList.remove("show");void f.offsetWidth;f.style.setProperty("--life",LIFE+"ms");f.classList.add("show")}
+function slot(i){fill(figs[i]);setTimeout(()=>slot(i),LIFE+600)}
+// full list for screen readers
+const sr=document.createElement("ul");sr.style.cssText="position:absolute;left:-9999px";sr.innerHTML=Q.map(q=>`<li>“${esc(q[0])}” ${esc(q[1])}</li>`).join("");document.querySelector(".qstage").after(sr);
+figs.forEach(f=>f.setAttribute("aria-hidden","true"));
+slot(0);setTimeout(()=>slot(1),RMq?0:LIFE/2);
+}
+</script>
 <script>
 {
 const all=[...document.querySelectorAll("main>section")],secs=all.filter(s=>!s.dataset.tab),ids=secs.map(s=>s.id),links=[...document.querySelectorAll(".links a")],pager=document.getElementById("pager");
