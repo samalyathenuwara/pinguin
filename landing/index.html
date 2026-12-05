@@ -497,83 +497,79 @@ footer .wrap{padding-right:112px}
 <section class="sec" id="business" data-g="light" style="border-top:1px solid var(--line)">
   <div class="wrap">
     <p class="eyebrow">Business</p>
-    <section class="business-pilot" aria-labelledby="business-pilot-title">
-      <h2 class="t1" id="business-pilot-title">Pilot: 3–5 Baltimore clinics over 90 days</h2>
-      <p>We’ll test whether Pinguin helps staff respond faster to an after-hours alarm.</p>
-      <div class="chips"><span>Alarm to "on it": under 10 min</span><span>Alarm to doses safe: under 60 min</span><span>Reports complete and on time: 100%</span><span>Staff minutes: half the baseline</span><span>No new hardware</span><span>3+ sites agree to the $79 plan</span></div>
-    </section>
-    <h2 class="bh" id="who-buys-pinguin">Who buys Pinguin</h2>
-    <p class="bsub">We’re starting with independent pediatric practices and community health centers. The practice manager or operations lead would buy Pinguin. The vaccine coordinator would use it when a fridge alarm goes off.</p>
+    <h2 class="t1" id="who-buys-pinguin" style="margin-top:14px">Who buys Pinguin</h2>
+    <p class="lede" style="margin-top:14px">We’re starting with independent pediatric practices and community health centers. The clinic pays for the subscription, the practice manager or operations lead approves it, and the vaccine coordinator uses it when a fridge alarm goes off.</p>
 
-    <div class="rv"><h3 class="bh">One bad night costs a clinic $16,508. Pinguin costs $948 a year.</h3>
-    <p class="lede" style="margin-top:14px">When a loss is the clinic's fault, state VFC rules make it replace every dose with vaccine it buys itself. We sell a flat plan per site, then license whole states once clinics prove it.</p></div>
-    <div class="bstats rv">
-      <div><b>$16,508</b><span>cost of one bad night at a pediatric clinic (worked example)</span></div>
-      <div><b>$948</b><span>a year: $79 per site per month, up to four storage units</span></div>
-      <div><b>17.4</b><span>years of service paid for by one saved night</span></div>
-      <div><b>$36M</b><span>a year, US VFC market (38,000 sites × $948)</span></div>
-      <div><b>7.1×</b><span>lifetime value to acquisition cost (assumption)</span></div>
-    </div>
-
-    <h3 class="bh rv">The ROI, worked through</h3>
-    <p class="bsub rv">A pediatric fridge fails at 11 p.m. Friday and is found at 8 a.m. Monday. Illustrative stock: one box of each routine vaccine plus a 5-pack of RSV antibody, 95 doses.</p>
-    <div class="bgrid rv">
-      <div class="bcard"><h4>One bad night</h4><table class="roi"><tbody>
+    <h3 class="bh">Why we charge per site</h3>
+    <p class="bsub">The Baltimore pilot has no subscription fee. Afterward, we’ll test <strong>$79 per clinic site per month ($948 per year)</strong> for up to four storage units. One on-call team covers the site, whether it has one fridge or four. A U.S. state immunization program could later cover multiple clinics under one contract.</p>
+    <div class="bgrid">
+      <div class="bcard"><h4>Pricing comparison</h4>
+        <table class="roi"><tbody>
+          <tr><td><b>Per site.</b> One subscription covers the clinic’s response team and backup units.</td><td class="ck">Proposed</td></tr>
+          <tr><td>Per fridge. Adding a backup unit raises the bill.</td><td class="no">Rejected</td></tr>
+          <tr><td>Share of losses avoided. Both sides would have to agree on what the clinic would have lost.</td><td class="no">Rejected</td></tr>
+        </tbody></table>
+      </div>
+      <div class="bcard"><h4>Worked example · about $16,500 for one weekend</h4>
+        <p class="bsub">Suppose a fridge fails on Friday night and the clinic owes replacement for all 95 doses on Monday.</p>
+        <table class="roi"><tbody>
         <tr><td>95 doses replaced at <a href="https://www.cdc.gov/vaccines-for-children/media/pdfs/2026/09/Pediatric-VFC-Vaccine-Price-List-10-01-26.pdf">CDC private prices</a> (Oct 2026)</td><td>≈ $16,215</td></tr>
         <tr><td>Nurse time, 6 h × $48.76 (<a href="https://www.bls.gov/oes/2025/may/largest2.htm">BLS</a> mean RN wage; hours are our assumption)</td><td>≈ $293</td></tr>
         <tr class="tot"><td>Total</td><td>$16,508</td></tr></tbody></table>
-        <p class="bsub" style="margin-top:10px;font-size:13px">Not counted, so the real number is higher: held vaccine orders, required retraining, calling families back.</p></div>
-      <div class="bcard"><h4>Why it pays back</h4><table class="roi"><tbody>
-        <tr><td>Pinguin clinic plan</td><td>$948 / yr</td></tr>
-        <tr><td>Revenue per clinic, incl. dispatch fees</td><td>$998 / yr</td></tr>
-        <tr><td>Gross margin</td><td>85.6%</td></tr>
-        <tr><td>CAC (partner-led sales)</td><td>$600</td></tr>
-        <tr><td>Lifetime value (5 yrs)</td><td>$4,270</td></tr>
-        <tr class="tot"><td>CAC payback</td><td>8.4 months</td></tr></tbody></table>
-        <p class="bsub" style="margin-top:10px;font-size:13px">Unit economics are assumptions. The pilot replaces them with measured numbers.</p></div>
+      </div>
     </div>
 
-    <h3 class="bh rv">Every competitor stops at the alert</h3>
-    <p class="bsub rv">Pinguin works on top of them, not instead of them.</p>
+    <h3 class="bh">What it costs</h3>
+    <p class="bsub">Pinguin pays to run the software. Clinics pay the repair vendor directly when a fridge needs service.</p>
+    <div class="tbl" style="margin-top:14px"><table>
+      <thead><tr><th scope="col">Cost</th><th scope="col">Who covers it</th><th scope="col">Planning estimate</th></tr></thead>
+      <tbody>
+        <tr><td>Hosting, alert messages, and routine support</td><td>Pinguin</td><td>About <strong>$12 per site per month</strong>, to test in Baltimore</td></tr>
+        <tr><td>Clinic setup and monitor integrations</td><td>Pinguin</td><td>Tracked separately during the pilot</td></tr>
+        <tr><td>Refrigeration repair</td><td>Clinic</td><td>Billed directly by the repair vendor</td></tr>
+        <tr><td>Replacement doses</td><td>Clinic, if its program requires replacement</td><td>Depends on which doses were lost</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="bh">How Pinguin fits with existing monitors</h3>
+    <p class="bsub">The monitor detects the fridge failure. Pinguin alerts the on-call team, tracks repair requests, helps staff coordinate backup storage and drafts the incident report. Clinic staff lead the response, arrange the repair, confirm storage, move the doses and review and submit the report.</p>
     <div class="tbl rv" style="margin-top:18px"><table>
-      <thead><tr><th>Product</th><th>Alerts</th><th>Books the repair</th><th>Moves the doses</th><th>Files the report</th></tr></thead>
+      <thead><tr><th>Product</th><th>Alerts</th><th>Repair requests</th><th>Backup storage</th><th>Prepares an incident report</th></tr></thead>
       <tbody>
         <tr><td><a href="https://www.carrier.com/us/en/news/corporate/2024/sensitechto-strengthen-life-sciences-cold-chain-solutions-with-acquisition-of-berlinger-co-monitoring-solutions/">Berlinger Fridge-tag</a> (Sensitech)</td><td>On-device; cloud extra</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
         <tr><td><a href="https://www.sonicu.com/solutions/regulatory-compliance-reporting/cdc-vaccine-for-children">Sonicu</a></td><td class="ck">Escalates</td><td class="no">No</td><td class="no">No</td><td>Logs only</td></tr>
         <tr><td><a href="https://www.sensoscientific.com/applications/vaccine-temperature-monitoring/">SensoScientific</a></td><td class="ck">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
         <tr><td><a href="https://www.technet-21.org/fr/tableau-de-bord/blogs/a-history-of-coldtrace">Nexleaf ColdTrace</a></td><td class="ck">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
         <tr><td>Status quo: binder and phone tree</td><td>Someone notices</td><td>Manager calls around</td><td>Staff improvise</td><td>Typed up later</td></tr>
-        <tr class="us"><td>Pinguin</td><td class="ck">To whoever is on call</td><td class="ck">Yes</td><td class="ck">Yes</td><td class="ck">Pre-filled</td></tr>
+        <tr class="us"><td>Pinguin</td><td class="ck">Alerts on-call staff</td><td class="ck">Tracks staff requests</td><td class="ck">Tracks staff confirmation</td><td class="ck">Drafts it for clinic review and submission</td></tr>
       </tbody></table></div>
 
-    <div class="bgrid rv" style="margin-top:56px">
-      <div class="bcard"><h4>Pricing: per site, not per fridge</h4><table class="roi"><tbody>
-        <tr><td><b>Per site, $79/mo</b> (up to 4 units). Matches how managers budget; under $1,000 a year fits their own sign-off.</td><td class="ck">Chosen</td></tr>
-        <tr><td>Per fridge. Penalizes clinics for adding backup units.</td><td class="no">Rejected</td></tr>
-        <tr><td>Share of losses avoided. A saved night is invisible and disputed.</td><td class="no">Rejected</td></tr></tbody></table>
-        <p class="bsub" style="margin-top:10px;font-size:13px">Later: state license ~$500 per site per year, and 10% of each emergency repair booked through our tech network. All prices are assumptions to test in the pilot.</p></div>
-      <div class="bcard"><h4>Market size</h4>
-        <div class="fun">
-          <div><b>TAM</b><i style="width:100%">$36.0M · 38,000 sites</i></div>
-          <div><b>SAM</b><i style="width:77%">$27.6M · 29,100 sites</i></div>
-          <div><b>SOM</b><i style="width:30%">$5.3M · 2031</i></div>
-        </div>
-        <p class="bsub" style="margin-top:12px;font-size:13px">Sites from the <a href="https://cdc.gov/vaccines-for-children/media/pdfs/2025/07/vfc-ops-guide-508.pdf">CDC VFC guide</a>; segment shares from <a href="https://immunize.utah.gov/wp-content/uploads/VFC-report_Mar2026_ADA-Compliant.pdf">Utah DHHS</a> applied nationally (an estimate). SOM is our projection: 3,500 clinic plans + 4,000 state-licensed sites. Non-VFC and Gavi markets are upside, not counted.</p></div>
-    </div>
+    <h3 class="bh">Market size</h3>
+    <p class="bsub"><strong>Global opportunity.</strong> Vaccine programs need help responding when cold-chain equipment fails. Uganda is the first international market we’d explore after Baltimore. We’d work with a local immunization partner to identify eligible facilities, who would pay and what the service would cost to run. Global pricing and market size are open.</p>
+    <div class="tbl" style="margin-top:14px"><table>
+      <thead><tr><th scope="col">U.S. market</th><th scope="col">Annual subscriptions</th><th scope="col">Basis</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">TAM · U.S. VFC ceiling</th><td><strong>$35.1M</strong></td><td>About 37,000 U.S. Vaccines for Children (VFC) sites × $948 per year. <a href="https://www.cdc.gov/vaccines-for-children/media/pdfs/2026/07/vfc-ops-guide-508.pdf#page=18">CDC site count</a></td></tr>
+        <tr><th scope="row">SAM · First U.S. segments (estimate)</th><td><strong>$26.9M</strong></td><td>About 28,400 sites at $948 per year if the U.S. matches Utah’s mix. Private providers and health centers account for 266 of Utah’s 347 VFC sites. <a href="https://immunize.utah.gov/wp-content/uploads/VFC-report_Mar2026_ADA-Compliant.pdf">Utah provider mix</a></td></tr>
+        <tr><th scope="row">SOM · Modeled U.S. year-end 2031 target</th><td><strong>$5.32M</strong></td><td>Annual subscription run rate across distinct sites: 3,500 clinic sites × $948 plus 4,000 U.S. state-licensed sites × an assumed $500 per year.</td></tr>
+      </tbody>
+    </table></div>
 
-    <h3 class="bh rv">Five-year projection</h3>
-    <p class="bsub rv">Projection from our assumptions, not a forecast from data. First profitable year 2031; cumulative loss peaks near $1.5M, our funding need.</p>
-    <div class="bcard rv" style="margin-top:18px"><svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Five-year projection: revenue grows from $12k in 2027 to $4.8M in 2031; EBITDA turns positive in 2031"><line x1="56" x2="634" y1="16.0" y2="16.0" stroke="var(--line)" /><text x="48" y="20.0" text-anchor="end">$5M</text><line x1="56" x2="634" y1="57.7" y2="57.7" stroke="var(--line)" /><text x="48" y="61.7" text-anchor="end">$4M</text><line x1="56" x2="634" y1="99.3" y2="99.3" stroke="var(--line)" /><text x="48" y="103.3" text-anchor="end">$3M</text><line x1="56" x2="634" y1="141.0" y2="141.0" stroke="var(--line)" /><text x="48" y="145.0" text-anchor="end">$2M</text><line x1="56" x2="634" y1="182.7" y2="182.7" stroke="var(--line)" /><text x="48" y="186.7" text-anchor="end">$1M</text><line x1="56" x2="634" y1="224.3" y2="224.3" stroke="var(--line)" stroke-width="1.5" stroke="var(--mute)"/><text x="48" y="228.3" text-anchor="end">$0M</text><line x1="56" x2="634" y1="266.0" y2="266.0" stroke="var(--line)" /><text x="48" y="270.0" text-anchor="end">−$1M</text><rect x="76.7" y="223.8" width="34.4" height="0.5" rx="3" fill="var(--teal)"><title>2027 revenue $12,475</title></rect><rect x="115.1" y="224.3" width="34.4" height="10.0" rx="3" fill="var(--alert)"><title>2027 EBITDA −$239,325</title></rect><text x="113.1" y="288" text-anchor="middle">2027</text><rect x="191.5" y="217.6" width="34.4" height="6.8" rx="3" fill="var(--teal)"><title>2028 revenue $162,175</title></rect><rect x="229.9" y="224.3" width="34.4" height="23.4" rx="3" fill="var(--alert)"><title>2028 EBITDA −$561,225</title></rect><text x="227.9" y="288" text-anchor="middle">2028</text><rect x="306.3" y="180.6" width="34.4" height="43.7" rx="3" fill="var(--teal)"><title>2029 revenue $1,048,700</title></rect><rect x="344.7" y="224.3" width="34.4" height="23.3" rx="3" fill="var(--alert)"><title>2029 EBITDA −$560,100</title></rect><text x="342.7" y="288" text-anchor="middle">2029</text><rect x="421.1" y="116.1" width="34.4" height="108.2" rx="3" fill="var(--teal)"><title>2030 revenue $2,596,800</title></rect><rect x="459.5" y="224.3" width="34.4" height="5.1" rx="3" fill="var(--alert)"><title>2030 EBITDA −$121,600</title></rect><text x="457.5" y="288" text-anchor="middle">2030</text><rect x="535.9" y="22.5" width="34.4" height="201.8" rx="3" fill="var(--teal)"><title>2031 revenue $4,844,300</title></rect><rect x="574.3" y="180.3" width="34.4" height="44.1" rx="3" fill="var(--night)"><title>2031 EBITDA $1,057,900</title></rect><text x="572.3" y="288" text-anchor="middle">2031</text><text x="535.9" y="14.5" style="fill:var(--ink);font-weight:600">$4.8M</text></svg>
+    <h3 class="bh">Five-year U.S. projection</h3>
+    <p class="bsub">We project <strong>$4.84M in 2031 revenue</strong>. With 4,000 state-licensed sites, projected 2031 EBITDA is <strong>+$1.06M</strong>. With no state-licensed sites, it falls to <strong>−$366k</strong>, holding all other assumptions fixed.</p>
+    <div class="bcard rv" style="margin-top:18px"><svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Five-year U.S. projection with state licenses. Revenue reaches $4.84M and EBITDA reaches positive $1.06M in 2031."><line x1="56" x2="634" y1="16.0" y2="16.0" stroke="var(--line)" /><text x="48" y="20.0" text-anchor="end">$5M</text><line x1="56" x2="634" y1="57.7" y2="57.7" stroke="var(--line)" /><text x="48" y="61.7" text-anchor="end">$4M</text><line x1="56" x2="634" y1="99.3" y2="99.3" stroke="var(--line)" /><text x="48" y="103.3" text-anchor="end">$3M</text><line x1="56" x2="634" y1="141.0" y2="141.0" stroke="var(--line)" /><text x="48" y="145.0" text-anchor="end">$2M</text><line x1="56" x2="634" y1="182.7" y2="182.7" stroke="var(--line)" /><text x="48" y="186.7" text-anchor="end">$1M</text><line x1="56" x2="634" y1="224.3" y2="224.3" stroke="var(--line)" stroke-width="1.5" stroke="var(--mute)"/><text x="48" y="228.3" text-anchor="end">$0M</text><line x1="56" x2="634" y1="266.0" y2="266.0" stroke="var(--line)" /><text x="48" y="270.0" text-anchor="end">−$1M</text><rect x="76.7" y="223.8" width="34.4" height="0.5" rx="3" fill="var(--teal)"><title>2027 revenue $12,475</title></rect><rect x="115.1" y="224.3" width="34.4" height="10.0" rx="3" fill="var(--alert)"><title>2027 EBITDA −$239,325</title></rect><text x="113.1" y="288" text-anchor="middle">2027</text><rect x="191.5" y="217.6" width="34.4" height="6.8" rx="3" fill="var(--teal)"><title>2028 revenue $162,175</title></rect><rect x="229.9" y="224.3" width="34.4" height="23.4" rx="3" fill="var(--alert)"><title>2028 EBITDA −$561,225</title></rect><text x="227.9" y="288" text-anchor="middle">2028</text><rect x="306.3" y="180.6" width="34.4" height="43.7" rx="3" fill="var(--teal)"><title>2029 revenue $1,048,700</title></rect><rect x="344.7" y="224.3" width="34.4" height="23.3" rx="3" fill="var(--alert)"><title>2029 EBITDA −$560,100</title></rect><text x="342.7" y="288" text-anchor="middle">2029</text><rect x="421.1" y="116.1" width="34.4" height="108.2" rx="3" fill="var(--teal)"><title>2030 revenue $2,596,800</title></rect><rect x="459.5" y="224.3" width="34.4" height="5.1" rx="3" fill="var(--alert)"><title>2030 EBITDA −$121,600</title></rect><text x="457.5" y="288" text-anchor="middle">2030</text><rect x="535.9" y="22.5" width="34.4" height="201.8" rx="3" fill="var(--teal)"><title>2031 revenue $4,844,300</title></rect><rect x="574.3" y="180.3" width="34.4" height="44.1" rx="3" fill="var(--night)"><title>2031 EBITDA $1,057,900</title></rect><text x="572.3" y="288" text-anchor="middle">2031</text><text x="535.9" y="14.5" style="fill:var(--ink);font-weight:600">$4.84M</text></svg>
       <div class="legend"><span><i style="background:var(--teal)"></i>Revenue</span><span><i style="background:var(--alert)"></i>EBITDA (loss)</span><span><i style="background:var(--night)"></i>EBITDA (profit)</span></div>
-      <div class="tbl" style="margin-top:12px"><table><thead><tr><th></th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead><tbody>
+      <div class="tbl" style="margin-top:12px"><table><thead><tr><th scope="col">U.S. model</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead><tbody>
         <tr><td>Clinic plans</td><td>25</td><td>300</td><td>1,000</td><td>2,200</td><td>3,500</td></tr>
         <tr><td>State-licensed sites</td><td>0</td><td>0</td><td>800</td><td>2,000</td><td>4,000</td></tr>
-        <tr><td>Revenue</td><td>$12k</td><td>$162k</td><td>$1.05M</td><td>$2.60M</td><td>$4.84M</td></tr>
-        <tr><td>EBITDA</td><td>−$239k</td><td>−$561k</td><td>−$560k</td><td>−$122k</td><td>$1.06M</td></tr></tbody></table></div>
+        <tr><td>Projected revenue</td><td>$12k</td><td>$162k</td><td>$1.05M</td><td>$2.60M</td><td>$4.84M</td></tr>
+        <tr><td>Projected EBITDA</td><td>−$239k</td><td>−$561k</td><td>−$560k</td><td>−$122k</td><td>+$1.06M</td></tr></tbody></table></div>
     </div>
 
-
-    <p class="src">Sources: <a href="https://cdc.gov/vaccines-for-children/media/pdfs/2025/07/vfc-ops-guide-508.pdf">CDC VFC Operations Guide</a> · <a href="https://www.cdc.gov/vaccines-for-children/media/pdfs/2026/09/Pediatric-VFC-Vaccine-Price-List-10-01-26.pdf">CDC price list, Oct 2026</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8022346">Leidner et al. 2020</a> · <a href="https://immunize.utah.gov/wp-content/uploads/VFC-report_Mar2026_ADA-Compliant.pdf">Utah DHHS</a> · <a href="https://www.bls.gov/oes/2025/may/largest2.htm">BLS May 2025</a> · VFC loss policies: <a href="https://www.mass.gov/doc/vaccine-restitution-policy-2026/download">Massachusetts</a>, <a href="https://www.michigan.gov/documents/mdhhs/1_VFC_Vaccine_Loss_Policy_600478_7.pdf">Michigan</a>, <a href="https://secure.in.gov/health/immunization/files/Policy-16-2026.pdf">Indiana</a>. Projections, prices and unit economics are our assumptions.</p>
+    <div class="business-pilot" style="margin-top:48px">
+      <h3 class="t3" id="business-pilot-title">Where we start</h3>
+      <p>Pilot: 3–5 Baltimore clinics over 90 days. <a href="#pilot">Join the pilot</a></p>
+    </div>
   </div>
 </section>
 
