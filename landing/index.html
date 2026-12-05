@@ -47,6 +47,13 @@ a{color:inherit}
 .links a{padding:8px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--nm);text-decoration:none}
 .links a:hover{color:var(--nf);background:color-mix(in srgb,var(--nf) 9%,transparent)}
 .cta{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:var(--teal);color:var(--night);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+/* tabs: one section per page, picked from the nav */
+main>section{display:none}main>section.tab-on{display:block}
+.links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:28px max(24px,calc((100% - 1180px)/2 + 24px)) 96px;background:var(--paper)}.pager[data-g=dark]{background:var(--night)}.pager[data-g=dark] a{background:transparent;color:var(--on-dark);border-color:rgba(255,255,255,.22)}.pager[data-g=dark] a.next{background:var(--teal);color:var(--night);border-color:var(--teal)}
+.pager a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.pager a:hover{border-color:var(--teal)}.pager a.next{margin-left:auto;background:var(--night);color:var(--on-dark);border-color:var(--night)}
+@media(max-width:900px){.bar{flex-wrap:wrap;height:auto;row-gap:6px;padding:8px 8px 8px 18px;border-radius:24px;background:color-mix(in srgb,var(--nb) 82%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.bar .links{display:flex;order:3;width:100%;margin-left:0;overflow-x:auto;scrollbar-width:none}.bar .links a{flex:none;white-space:nowrap;padding:6px 10px;font-size:13px}}
 /* chapters: tall sections whose inner view sticks while their timeline plays */
 .ch{position:relative}
 .view{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -219,7 +226,7 @@ footer .wrap{padding-right:112px}
 <header class="nav" id="nav"><div class="bar">
   <!-- LOGO: p!nguin wordmark from the brand board (Nunito 900, teal "!" on light, mint on dark) -->
   <a class="brand" href="#top" aria-label="Pinguin">p<span>!</span>nguin</a>
-  <nav class="links" aria-label="Site"><a href="#night">The night</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a></nav>
+  <nav class="links" aria-label="Site"><a href="#top">Home</a><a href="#night">The night</a><a href="#how">How it works</a><a href="#playbook">Playbook</a><a href="#numbers">Why now</a><a href="#business">Business</a></nav>
   <a class="cta" href="#pilot">Join the pilot</a>
 </div></header>
 
@@ -368,6 +375,7 @@ footer .wrap{padding-right:112px}
   </div>
 </section>
 </main>
+<nav class="pager" id="pager" aria-label="Next page"></nav>
 <footer data-g="dark"><div class="wrap"><span>Pinguin · WiCS × Pava Center Grokathon, Dec 2026 · Team: Ye Yint, Samalya, Jillian</span><span>Sample clinic and numbers in the demo · decision support, not a clinical determination</span></div></footer>
 
 <button type="button" class="pq-ask" id="pq-ask" aria-expanded="false" aria-controls="pq-panel" aria-haspopup="dialog" aria-label="Ask Pinguin">
@@ -392,6 +400,26 @@ footer .wrap{padding-right:112px}
   </form>
 </div>
 
+<script>
+{
+const secs=[...document.querySelectorAll("main>section")],ids=secs.map(s=>s.id),links=[...document.querySelectorAll(".links a")],pager=document.getElementById("pager");
+const label=id=>id==="top"?"Home":id==="pilot"?"Join the pilot":(links.find(a=>a.getAttribute("href")==="#"+id)||{}).textContent||id;
+function show(){
+  const h=decodeURIComponent(location.hash.slice(1));let id=ids.includes(h)?h:null,inner=null;
+  if(!id&&h){const el=document.getElementById(h);const sec=el&&el.closest("main>section");if(sec){id=sec.id;inner=el}}
+  id=id||"top";
+  secs.forEach(s=>s.classList.toggle("tab-on",s.id===id));
+  links.forEach(a=>a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  const i=ids.indexOf(id);
+  pager.dataset.g=secs[i].dataset.g||"light";
+  pager.innerHTML=(i>0?`<a href="#${ids[i-1]}">← ${label(ids[i-1])}</a>`:"")+(i<ids.length-1?`<a class="next" href="#${ids[i+1]}">${label(ids[i+1])} →</a>`:"");
+  document.title=(id==="top"?"":label(id)+" · ")+"Pinguin Vaccine Rescue";
+  if(inner)inner.scrollIntoView();else scrollTo(0,0);
+  dispatchEvent(new Event("resize"));
+}
+addEventListener("hashchange",show);show();
+}
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
