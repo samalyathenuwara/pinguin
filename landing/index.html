@@ -560,72 +560,25 @@ footer .wrap{padding-right:112px}
 
     <div class="tbl" style="margin-top:24px">
       <table aria-label="Baltimore pilot and Uganda exploration">
-        <thead><tr><td></td><th scope="col">Baltimore pilot</th><th scope="col">Uganda exploration</th></tr></thead>
+        <thead><tr><td></td><th scope="col">Baltimore pilot
+              <div class="chips" style="margin:8px 0 0"><span>3–5 clinics</span><span>90 days</span><span>Free pilot</span></div>
+            </th><th scope="col">Uganda exploration</th></tr></thead>
         <tbody>
           <tr>
             <th scope="row">What we’ll test</th>
-            <td>Can staff at 3–5 clinics respond faster to an after-hours alarm over 90 days?</td>
+            <td>Can clinic staff respond faster to an after-hours fridge alarm?</td>
             <td>Can the workflow fit how local health facilities arrange backup storage and repairs?</td>
           </tr>
           <tr>
             <th scope="row">Who would pay</th>
-            <td>The pilot has no subscription fee. Afterward, we’ll test $79 per site per month with clinics that want to keep using it. Clinics pay the repair vendor directly.</td>
+            <td>Participating clinics can choose whether to subscribe after the pilot.</td>
             <td>We’ll work with a local immunization partner to find out who would pay and what the service would cost to run.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3 class="bh">Baltimore pricing and a weekend loss example</h3>
-    <div class="bgrid">
-      <div class="bcard"><h4>Pricing comparison</h4>
-        <table class="roi"><tbody>
-          <tr><td><b>Per site.</b> One subscription covers the clinic’s response team and backup units.</td><td class="ck">Proposed</td></tr>
-          <tr><td>Per fridge. Adding a backup unit raises the bill.</td><td class="no">Rejected</td></tr>
-          <tr><td>Share of losses avoided. Both sides would have to agree on what the clinic would have lost.</td><td class="no">Rejected</td></tr>
-        </tbody></table>
-      </div>
-      <div class="bcard"><h4>Worked example · about $16,500 for one weekend</h4>
-        <p class="bsub">Suppose a fridge fails on Friday night and the clinic owes replacement for all 95 doses on Monday.</p>
-        <table class="roi"><tbody>
-        <tr><td>95 doses replaced at <a href="https://www.cdc.gov/vaccines-for-children/media/pdfs/2026/09/Pediatric-VFC-Vaccine-Price-List-10-01-26.pdf">CDC private prices</a> (Oct 2026)</td><td>≈ $16,215</td></tr>
-        <tr><td>Nurse time, 6 h × $48.76 (<a href="https://www.bls.gov/oes/2025/may/largest2.htm">BLS</a> mean RN wage; hours are our assumption)</td><td>≈ $293</td></tr>
-        <tr class="tot"><td>Total</td><td>$16,508</td></tr></tbody></table>
-      </div>
-    </div>
-
-    <h3 class="bh">What it costs</h3>
-    <p class="bsub">Pinguin pays to run the software. Clinics pay the repair vendor directly when a fridge needs service.</p>
-    <div class="tbl" style="margin-top:14px"><table>
-      <thead><tr><th scope="col">Cost</th><th scope="col">Who covers it</th><th scope="col">Planning estimate</th></tr></thead>
-      <tbody>
-        <tr><td>Hosting, alert messages, and routine support</td><td>Pinguin</td><td>About <strong>$12 per site per month</strong>, to test in Baltimore</td></tr>
-        <tr><td>Clinic setup and monitor integrations</td><td>Pinguin</td><td>Tracked separately during the pilot</td></tr>
-        <tr><td>Refrigeration repair</td><td>Clinic</td><td>Billed directly by the repair vendor</td></tr>
-        <tr><td>Replacement doses</td><td>Clinic, if its program requires replacement</td><td>Depends on which doses were lost</td></tr>
-      </tbody>
-    </table></div>
-
-    <h3 class="bh">How Pinguin fits with existing monitors</h3>
-    <p class="bsub">The monitor detects the fridge failure. Pinguin alerts the on-call team, tracks repair requests, helps staff coordinate backup storage and drafts the incident report. Clinic staff lead the response, arrange the repair, confirm storage, move the doses and review and submit the report.</p>
-    <div class="tbl rv" style="margin-top:18px"><table>
-      <thead><tr><th>Product</th><th>Alerts</th><th>Repair requests</th><th>Backup storage</th><th>Prepares an incident report</th></tr></thead>
-      <tbody>
-        <tr><td><a href="https://www.carrier.com/us/en/news/corporate/2024/sensitechto-strengthen-life-sciences-cold-chain-solutions-with-acquisition-of-berlinger-co-monitoring-solutions/">Berlinger Fridge-tag</a> (Sensitech)</td><td>On-device; cloud extra</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
-        <tr><td><a href="https://www.sonicu.com/solutions/regulatory-compliance-reporting/cdc-vaccine-for-children">Sonicu</a></td><td class="ck">Escalates</td><td class="no">No</td><td class="no">No</td><td>Logs only</td></tr>
-        <tr><td><a href="https://www.sensoscientific.com/applications/vaccine-temperature-monitoring/">SensoScientific</a></td><td class="ck">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
-        <tr><td><a href="https://www.technet-21.org/fr/tableau-de-bord/blogs/a-history-of-coldtrace">Nexleaf ColdTrace</a></td><td class="ck">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
-        <tr><td>Status quo: binder and phone tree</td><td>Someone notices</td><td>Manager calls around</td><td>Staff improvise</td><td>Typed up later</td></tr>
-        <tr class="us"><td>Pinguin</td><td class="ck">Alerts on-call staff</td><td class="ck">Tracks staff requests</td><td class="ck">Tracks staff confirmation</td><td class="ck">Drafts it for clinic review and submission</td></tr>
-      </tbody></table></div>
-
     <h3 class="bh" id="market-opportunity">Market opportunity</h3>
-    <p class="lede">Pinguin is for immunization programs that need a reliable way to respond when vaccine storage fails. From 2016 to 2025, a global cold-chain program supported 55 countries and territories and delivered 12,000 remote temperature-monitoring devices.</p>
-    <p class="bsub" style="margin-top:6px"><a href="https://www.unicef.org/supply/media/25326/file/UNICEF-Supply-Annual-Report-2025.pdf#page=17">UNICEF Supply Annual Report 2025, p. 17</a></p>
-    <p class="lede" style="margin-top:18px">Uganda is the first expansion market we’d explore after our Baltimore pilot. A 2025 equipment donation to Uganda included 500 solar-powered vaccine refrigerators and 1,746 remote temperature monitors. The rollout gives us a starting point for identifying facilities that could use Pinguin.</p>
-    <p class="bsub" style="margin-top:6px"><a href="https://africacdc.org/news-item/solar-powered-refrigerators-keep-vaccines-safe-in-rural-uganda/">Africa CDC, Uganda cold-chain equipment rollout</a></p>
-    <p class="lede" style="margin-top:18px">Baltimore will test how clinics respond to an alarm. In Uganda, we’d work with local immunization partners to confirm which facilities we can serve, who would pay, and what it would cost to run.</p>
-
     <div class="bcard" style="margin-top:24px">
       <h4>How we’ll size the market</h4>
       <dl style="display:grid;gap:4px;margin:16px 0">
@@ -644,6 +597,47 @@ footer .wrap{padding-right:112px}
       </dl>
       <p class="bsub">The equipment figures show the scale of the rollout. The buyer, eligible facility count, and annual contract value are still open.</p>
     </div>
+
+    <p class="lede" style="margin-top:18px">Pinguin is for immunization programs that need a reliable way to respond when vaccine storage fails. From 2016 to 2025, a global cold-chain program supported 55 countries and territories and delivered 12,000 remote temperature-monitoring devices.</p>
+    <p class="bsub" style="margin-top:6px"><a href="https://www.unicef.org/supply/media/25326/file/UNICEF-Supply-Annual-Report-2025.pdf#page=17">UNICEF Supply Annual Report 2025, p. 17</a></p>
+    <p class="lede" style="margin-top:18px">Uganda is the first expansion market we’d explore after our Baltimore pilot. A 2025 equipment donation to Uganda included 500 solar-powered vaccine refrigerators and 1,746 remote temperature monitors. The rollout gives us a starting point for identifying facilities that could use Pinguin.</p>
+    <p class="bsub" style="margin-top:6px"><a href="https://africacdc.org/news-item/solar-powered-refrigerators-keep-vaccines-safe-in-rural-uganda/">Africa CDC, Uganda cold-chain equipment rollout</a></p>
+    <p class="lede" style="margin-top:18px">Baltimore will test how clinics respond to an alarm. In Uganda, we’d work with local immunization partners to confirm which facilities we can serve, who would pay, and what it would cost to run.</p>
+
+    <h3 class="bh">Who pays and what it costs</h3>
+    <p class="lede"><strong>Baltimore.</strong> After the pilot, we’ll test <strong>$79 per site per month</strong>. A site subscription covers the clinic’s response team and backup units. Clinics pay repair vendors directly.</p>
+    <p class="lede" style="margin-top:12px"><strong>Uganda.</strong> We’ll work with local immunization partners to identify the buyer and set a price.</p>
+    <div class="tbl" style="margin-top:14px"><table>
+      <thead><tr><th scope="col">Cost</th><th scope="col">Who covers it</th><th scope="col">Planning estimate</th></tr></thead>
+      <tbody>
+        <tr><td>Hosting, alert messages, and routine support</td><td>Pinguin</td><td>About <strong>$12 per site per month</strong>, to test in Baltimore</td></tr>
+        <tr><td>Clinic setup and monitor integrations</td><td>Pinguin</td><td>Tracked separately during the pilot</td></tr>
+        <tr><td>Refrigeration repair</td><td>Clinic</td><td>Billed directly by the repair vendor</td></tr>
+        <tr><td>Replacement doses</td><td>Clinic, if its program requires replacement</td><td>Depends on which doses were lost</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="bh">Supporting details</h3>
+    <div class="bcard" style="margin-top:14px"><h4>Worked example · about $16,500 for one weekend</h4>
+      <p class="bsub">Suppose a fridge fails on Friday night and the clinic owes replacement for all 95 doses on Monday.</p>
+      <table class="roi"><tbody>
+      <tr><td>95 doses replaced at <a href="https://www.cdc.gov/vaccines-for-children/media/pdfs/2026/09/Pediatric-VFC-Vaccine-Price-List-10-01-26.pdf">CDC private prices</a> (Oct 2026)</td><td>≈ $16,215</td></tr>
+      <tr><td>Nurse time, 6 h × $48.76 (<a href="https://www.bls.gov/oes/2025/may/largest2.htm">BLS</a> mean RN wage; hours are our assumption)</td><td>≈ $293</td></tr>
+      <tr class="tot"><td>Total</td><td>$16,508</td></tr></tbody></table>
+    </div>
+
+    <h4 class="t3" style="margin:28px 0 6px">How Pinguin fits with existing monitors</h4>
+    <p class="bsub">The monitor detects the fridge failure. Pinguin alerts the on-call team, tracks repair requests, helps staff coordinate backup storage and drafts the incident report. Clinic staff lead the response, arrange the repair, confirm storage, move the doses and review and submit the report.</p>
+    <div class="tbl rv" style="margin-top:18px"><table>
+      <thead><tr><th>Product</th><th>Alerts</th><th>Repair requests</th><th>Backup storage</th><th>Prepares an incident report</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.carrier.com/us/en/news/corporate/2024/sensitechto-strengthen-life-sciences-cold-chain-solutions-with-acquisition-of-berlinger-co-monitoring-solutions/">Berlinger Fridge-tag</a> (Sensitech)</td><td>On-device; cloud extra</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><td><a href="https://www.sonicu.com/solutions/regulatory-compliance-reporting/cdc-vaccine-for-children">Sonicu</a></td><td class="ck">Escalates</td><td class="no">No</td><td class="no">No</td><td>Logs only</td></tr>
+        <tr><td><a href="https://www.sensoscientific.com/applications/vaccine-temperature-monitoring/">SensoScientific</a></td><td class="ck">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><td><a href="https://www.technet-21.org/fr/tableau-de-bord/blogs/a-history-of-coldtrace">Nexleaf ColdTrace</a></td><td class="ck">Yes</td><td class="no">No</td><td class="no">No</td><td class="no">No</td></tr>
+        <tr><td>Status quo: binder and phone tree</td><td>Someone notices</td><td>Manager calls around</td><td>Staff improvise</td><td>Typed up later</td></tr>
+        <tr class="us"><td>Pinguin</td><td class="ck">Alerts on-call staff</td><td class="ck">Tracks staff requests</td><td class="ck">Tracks staff confirmation</td><td class="ck">Drafts it for clinic review and submission</td></tr>
+      </tbody></table></div>
 
     <div style="margin-top:48px">
       <a class="cta" id="business-pilot-title" href="#pilot">Join the Baltimore pilot</a>
