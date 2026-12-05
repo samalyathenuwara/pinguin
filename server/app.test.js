@@ -41,6 +41,9 @@ test("system prompt is a cold-chain assistant with guardrails", () => {
   assert.match(SYSTEM_PROMPT, /2°C to 8°C/);
   assert.match(SYSTEM_PROMPT, /Vaccines for Children \(VFC\)/);
   assert.match(SYSTEM_PROMPT, /Be concise/);
+  assert.match(SYSTEM_PROMPT, /exactly one clear question/);
+  assert.match(SYSTEM_PROMPT, /fridge company and model/);
+  assert.match(SYSTEM_PROMPT, /Do not repeat earlier instructions/);
   assert.match(SYSTEM_PROMPT, /falsify a temperature log/);
 });
 
@@ -143,6 +146,8 @@ test("site loads, chat fails clearly without a key, and the key stays off the pa
     assert.equal(page.status, 200);
     assert.match(html, /Your vaccine fridge just failed/);
     assert.match(html, /id="pq-ask"/);
+    assert.match(html, /id="pq-mic"/);
+    assert.match(html, /id="pq-speak"/);
     assert.match(html, /id="f"/);
     assert.match(html, /Join the pilot/);
     assert.doesNotMatch(html, /api\.x\.ai/);
@@ -435,6 +440,8 @@ test("oversized and non-json bodies are rejected", async () => {
 test("landing source does not embed the assistant prompt", async () => {
   const html = await readFile(path.join(ROOT, "landing/index.html"), "utf8");
   assert.match(html, /id="pq-ask"/);
+  assert.match(html, /id="pq-mic"/);
+  assert.match(html, /id="pq-speak"/);
   assert.match(html, /id="night"/);
   assert.match(html, /Request a pilot/);
   assert.doesNotMatch(html, /api\.x\.ai/);
