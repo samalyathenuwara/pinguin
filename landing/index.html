@@ -140,6 +140,26 @@ tr.us td{background:var(--soft);font-weight:600}
 .qnote{position:relative;padding:0 max(24px,6vw) 28px;font-size:12px;color:rgba(255,255,255,.65)}
 @media(max-width:700px){.qstage{min-height:600px}.qt p{font-size:19px}.qt{max-width:100%}.qslot.b{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.aur i{animation:none}.qt.show{animation:none;opacity:1;filter:none;transform:none}}
+
+/* hero: left column + image carousel */
+#top .head{inset:calc(54px + 8vh) auto auto max(24px,6vw);width:min(48%,680px);text-align:left;padding:0}#top .head,#top .head *{text-align:left}#top .head .display{font-size:clamp(40px,5vw,68px)}
+#top .pg{left:calc(max(24px,6vw) + 15vh);width:min(30vh,44vw);z-index:2}
+#top .glow{left:22%}
+#top .after{inset:auto auto max(8vh,40px) max(24px,6vw);text-align:left;padding:0;max-width:min(46%,600px);margin:0;z-index:2}
+#top .after .row{justify-content:flex-start}
+#top .head{z-index:2}
+.car{position:absolute;top:0;right:0;bottom:0;width:56%;z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 18%,#000 42%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 18%,#000 42%)}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);filter:brightness(.72) saturate(.9);transition:opacity 1.8s ease}
+.car img.on{opacity:1;animation:kb 8s linear forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.16)}}
+.car::before{content:"";position:absolute;inset:0;z-index:1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(90deg,#000 0,transparent 34%);mask-image:linear-gradient(90deg,#000 0,transparent 34%)}
+.car::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(7,27,48,.55),transparent 35%),linear-gradient(180deg,rgba(7,27,48,.45),transparent 25%)}
+@media(max-width:900px){#top .head{width:auto;right:24px}#top .after{max-width:none;right:24px}#top .pg{left:50%}.car{width:100%;opacity:.35;-webkit-mask-image:none;mask-image:none}.car::before{display:none}}
+@media(prefers-reduced-motion:reduce){.car img.on{animation:none}.car img{transition:none}}
+/* site-wide dark mode: former light sections use a deep teal-navy ground */
+[data-g=light]{background:#0e2a3c;color:var(--on-dark);--fg:var(--on-dark);--fg2:var(--on-dark-mute);--hair:rgba(255,255,255,.13);--ok:var(--ice-hi);--bad:var(--alert-hi);--paper:#0e2a3c;--card:#13344a;--soft:#174058;--line:rgba(255,255,255,.13);--ink:#eef7f6;--mute:#a9bfca;--ice:#74c8df;--ice-soft:#174058;--alert:#ef7d96}
+.nav[data-n=light]{--nb:var(--night);--nf:var(--on-dark);--nm:var(--on-dark-mute);--nh:rgba(255,255,255,.14)}
+.nav[data-n=light] .brand span{color:var(--mint)}
 /* tabs: one section per page, picked from the nav */
 main>section{display:none}main>section.tab-on{display:block}main>section.qwall.tab-on{display:flex}
 .links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
@@ -340,6 +360,7 @@ footer .wrap{padding-right:112px}
 <main>
 <section class="ch" id="top" data-g="dark" style="height:260vh" aria-label="Pinguin">
   <div class="view" style="background:radial-gradient(ellipse at 50% 112%,rgba(36,185,159,.55) 0,transparent 48%),radial-gradient(ellipse at 18% -6%,rgba(39,107,137,.7) 0,transparent 55%),linear-gradient(135deg,var(--sky1),var(--sky2) 56%,var(--deep))">
+    <div class="car" id="car" aria-hidden="true"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/120107-F-ZF730-0059.jpg/1280px-120107-F-ZF730-0059.jpg" alt="Vaccine doses being stocked in a medical refrigerator" loading="eager" decoding="async" class="on"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/USAID_carriers_for_COVID-19_vaccines_%2851631454220%29.jpg/1280px-USAID_carriers_for_COVID-19_vaccines_%2851631454220%29.jpg" alt="Insulated vaccine cold boxes" loading="lazy" decoding="async"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/BioFarma_vaccine_vials_Bandung.jpg" alt="Rows of vaccine vials" loading="lazy" decoding="async"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/COVID-19_vaccine_arrives_at_Aviano_%286475805%29.jpg/1280px-COVID-19_vaccine_arrives_at_Aviano_%286475805%29.jpg" alt="Boxes of vaccine arriving at a clinic" loading="lazy" decoding="async"></div>
     <div class="glow" id="glow"></div>
     <div class="head" id="head">
       <p class="eyebrow">Grokathon 2026</p>
@@ -612,7 +633,7 @@ footer .wrap{padding-right:112px}
 </section>
 </main>
 <nav class="pager" id="pager" aria-label="Next page"></nav>
-<footer data-g="dark"><div class="wrap"><span>Pinguin · WiCS × Pava Center Grokathon, Dec 2026 · Team: Ye Yint, Samalya, Jillian</span><span>Sample clinic and numbers in the demo · decision support, not a clinical determination</span></div></footer>
+<footer data-g="dark"><div class="wrap"><span>Pinguin · WiCS × Pava Center Grokathon, Dec 2026 · Team: Ye Yint, Samalya, Jillian</span><span>Sample clinic and numbers in the demo · decision support, not a clinical determination · Photos: <a href="https://commons.wikimedia.org/wiki/File:120107-F-ZF730-0059.jpg" style="color:inherit">Staff Sgt. Joshua Magbanua, U.S. Air Force</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:USAID_carriers_for_COVID-19_vaccines_(51631454220).jpg" style="color:inherit">UNICEF Ukraine</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:BioFarma_vaccine_vials_Bandung.jpg" style="color:inherit">Ümit Kartoğlu for VOA</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_arrives_at_Aviano_(6475805).jpg" style="color:inherit">Staff Sgt. Kelsey Owen, U.S. Air Force</a> (Public domain) via Wikimedia Commons</span></div></footer>
 
 <button type="button" class="pq-ask" id="pq-ask" aria-expanded="false" aria-controls="pq-panel" aria-haspopup="dialog" aria-label="Ask Pinguin">
   <svg viewBox="0 0 512 464" aria-hidden="true"><path d="M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z" fill="#ffffff"/><g fill="#102B3B"><path fill-rule="evenodd" d="M256 24C117 24 52 86 35 216C16 361 87 430 256 430S496 361 477 216C460 86 395 24 256 24Z M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z"/>
@@ -642,6 +663,10 @@ footer .wrap{padding-right:112px}
   </form>
 </div>
 
+<script>
+{const im=[...document.querySelectorAll("#car img")];let k=0;
+if(im.length>1)setInterval(()=>{const a=im[k];k=(k+1)%im.length;const b=im[k];b.classList.remove("on");void b.offsetWidth;b.classList.add("on");setTimeout(()=>a.classList.remove("on"),1800)},6500);}
+</script>
 <script>
 {
 const Q=[["We are upgrading this cold chain. But the cold chain is not being maintained properly.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0], ["Lots of investment in new cold chain equipment, but less focus on maintenance.", "Wendy Prossner, JSI", 1], ["Freezer failures… losing a product or specimen upends an entire trial.", "Trevor Crowell, Military HIV Research Program", 1], ["Once it breaks down, there are very few mechanisms in terms of on time repair… so that the equipment can be maintained.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0], ["Money to have maintenance guys travel and fix cold chain equipment — rarely included as a line item.", "Wendy Prossner, JSI", 1], ["If vaccine exits the range, it must be thrown away.", "Dr. Yuka Manabe", 1], ["They get our money, they will buy the equipment, they don't maintain it, and then they will say, okay, we do not have cold chain… and Gavi would be forced to either replace.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0], ["Most common issues: freezer malfunctions at site.", "Trevor Crowell, MHRP", 1], ["Even in cold chain, you need to have visibility… whether your equipment is functioning or not.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0], ["Every country should have: maintenance and inventory tracking system.", "Wendy Prossner, JSI", 1], ["Some partners don't want to think about maintenance.", "Thierry Copois", 1], ["You don't really need to put in a lot of new cold chain. It is maintaining, properly maintaining and keeping this cold chain running.", "Karan Sagar, former head of vaccine supply chain, Gavi", 0]];
@@ -706,7 +731,7 @@ const grounds=[...document.querySelectorAll("main>[data-g],footer")];
 function frame(){
  const now=performance.now()/1000;
  const p=RM?1:prog(hero),vh=innerHeight,k=Math.max(0,1-p*4);
- const sc=1-.42*ease(seg(p,.45,.8)),ty=vh*(.64-.3*ease(seg(p,.45,.8)));
+ const sc=1-.42*ease(seg(p,.45,.8)),ty=vh*(.71-.3*ease(seg(p,.45,.8)));
  const bob=RM?0:Math.sin(now*.8)*6*k,sw=RM?0:Math.sin(now*.35)*4*k;
  pg.style.transform=`translate(-50%,${(ty-pg.offsetHeight/2+bob).toFixed(1)}px) rotate(${sw.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
  bang.classList.toggle("on",p>.3);
