@@ -35,9 +35,82 @@ U.S. clinics enrolled in Vaccines for Children: about 38,000 sites, each require
 
 ## In this repo
 
-- [`landing/`](landing/): the landing page (single `index.html`, open in a browser)
+- [`landing/`](landing/): the landing page, including the Ask Pinguin chat
+- [`server/`](server/): the Node server that serves the site and calls xAI
 - [`design-system/`](design-system/): tokens, components and brand assets
 - [`brand/`](brand/): the brand board, design tokens and p!nguin wordmark
+
+## Chat with Pinguin
+
+Health workers can open **Ask Pinguin** on the landing page and talk through the next step of a cold-chain event. The widget posts to `POST /api/chat` on this server. The server calls the xAI Chat Completions API and streams the reply back. The API key stays in the server environment.
+
+Pinguin in this chat is decision support. It is not a clinician, and it does not decide whether a dose is still usable.
+
+### Setup
+
+Node.js 20 or newer.
+
+```bash
+cp .env.example .env
+# set XAI_API_KEY in .env
+npm start
+```
+
+Open the URL it prints, usually http://localhost:3000. `npm start` reads `.env` from the project root. A variable that is already set in the environment wins over the file.
+
+Without `XAI_API_KEY`, the page still loads. Health check reports `"configured": false`, and a chat message returns HTTP 503 with `code: "not_configured"`. The widget says the assistant is not connected.
+
+Check the wiring:
+
+```bash
+npm run lint
+npm test
+```
+
+`npm test` covers validation, streaming, the missing-key path, and the static pages. It does not call xAI. To try a live reply, set a real key and ask in the widget.
+
+### Environment
+
+| Variable | Required | Default | Purpose |
+| --- | --- | --- | --- |
+| `XAI_API_KEY` | for chat | empty | Server-side key from the [xAI console](https://console.x.ai). Never put this in client code or commit it. |
+| `XAI_MODEL` | no | `grok-4.7` | Chat Completions model id. `grok-4.7` is the current flagship for chat (xAI docs, November 2026). |
+| `XAI_REASONING_EFFORT` | no | `low` | `low`, `medium`, `high`, or `xhigh`. grok-4.7 always reasons; `low` keeps a rescue chat responsive. |
+| `XAI_API_BASE` | no | `https://api.x.ai/v1` | Override only for an OpenAI-compatible Chat Completions endpoint. |
+| `PORT` | no | `3000` | |
+| `HOST` | no | `127.0.0.1` | Set to `0.0.0.0` when the process must listen beyond localhost. |
+| `TRUST_PROXY` | no | unset | Set to `1` so rate limits use the first `X-Forwarded-For` hop. Leave unset to use the socket address. |
+| `CHAT_RATE_LIMIT` | no | `20` | Messages allowed per IP per window. |
+| `CHAT_RATE_WINDOW_SEC` | no | `600` | Length of that window. |
+| `CHAT_MAX_CONCURRENT` | no | `2` | In-flight replies per IP. |
+
+### Deployment
+
+Run `npm start` on a host that can keep a Node process up and can reach `api.x.ai`. Put `XAI_API_KEY` in the host's secret store. Static hosting (GitHub Pages, an S3 website) can still serve `landing/index.html`, but chat will say the server is unavailable.
+
+The rate limit is in memory. It resets on restart and is not shared across processes.
+
+xAI documents Chat Completions as a legacy endpoint and recommends the Responses API for new work. This server uses Chat Completions, which is what the widget was built against: `POST https://api.x.ai/v1/chat/completions` with `stream: true`. Change `XAI_MODEL` if you pin a different id.
+
+Behind a reverse proxy, turn buffering off for `/api/chat` so tokens arrive as they are generated, and allow the reply a couple of minutes (the model thinks before the first word):
+
+```nginx
+location /api/chat {
+  proxy_buffering off;
+  proxy_read_timeout 150s;
+}
+```
+
+Set `TRUST_PROXY=1` when that proxy sends `X-Forwarded-For`.
+
+### What the server refuses
+
+- A message over 2,000 characters, more than 20 turns, or 12,000 characters of history
+- A body over 48 KB, or anything that is not JSON
+- A client-supplied `system` message (the server sets the only system prompt)
+- More than 20 chats per 10 minutes per IP, or more than 2 at once
+
+Replies are capped at 700 completion tokens. The browser renders assistant text as text, with only `**bold**` turned into emphasis.
 
 ## License
 
