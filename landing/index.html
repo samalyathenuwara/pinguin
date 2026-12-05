@@ -84,6 +84,16 @@ tr.us td{background:var(--soft);font-weight:600}
 .src{font-size:13px;color:var(--fg2);margin-top:40px;line-height:1.7}.src a{color:inherit}
 .tbl{overflow-x:auto}
 @media(max-width:900px){.bstats{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* penguin motion: badge pop, blink, wave */
+#bang{transform-box:fill-box;transform-origin:30% 70%;transform:scale(0) rotate(-25deg);opacity:0;transition:transform .55s cubic-bezier(.34,1.8,.5,1),opacity .15s}
+#bang.on{transform:scale(1) rotate(0);opacity:1}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.pq-ask .blink,.pq-h .blink{animation-delay:1.3s}
+.wave{transform-box:fill-box;transform-origin:8% 6%;animation:wave 5.2s ease-in-out infinite}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(-58deg)}69%{transform:rotate(-30deg)}76%{transform:rotate(-58deg)}83%{transform:rotate(-30deg)}90%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.blink,.wave{animation:none}#bang{transition:none}}
 /* tabs: one section per page, picked from the nav */
 main>section{display:none}main>section.tab-on{display:block}
 .links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
@@ -275,10 +285,10 @@ footer .wrap{padding-right:112px}
       <p class="eyebrow">Cold chain, covered · Grokathon 2026</p>
       <h1 class="display" style="margin-top:16px"><span class="line"><span>Your vaccine fridge just failed.</span></span><span class="line"><span>Pinguin already has a plan.</span></span></h1>
     </div>
-    <div class="pg" id="pg"><svg viewBox="-20 -20 552 680" aria-hidden="true"><ellipse cx="256" cy="610" rx="170" ry="18" fill="#000" opacity=".35"/><path d="M256 262.72C183.68 262.72 139.52 245.44 132.48 195.52C125.44 145.6 145.28 97.6 175.36 86.72C208.64 74.56 229.12 105.28 219.52 146.88C237.44 138.56 274.56 138.56 292.48 146.88C282.88 105.28 303.36 74.56 336.64 86.72C366.72 97.6 386.56 145.6 379.52 195.52C372.48 245.44 328.32 262.72 256 262.72Z  M256 282C186 282 137 333 130 411C122 498 173 550 256 550C339 550 390 498 382 411C375 333 326 282 256 282Z" fill="#ffffff"/><g fill="#102B3B"><path fill-rule="evenodd" d="M256 28C164 28 110 83 104 174C101 209 106 239 118 263C84 288 49 327 29 374C16 405 16 429 29 431C48 433 83 404 104 375C92 420 94 475 116 511C126 529 139 541 154 550C137 561 128 578 137 587C148 597 172 589 187 582C198 591 213 591 225 566Q256 572 287 566C299 591 314 591 325 582C340 589 364 597 375 587C384 578 375 561 358 550C373 541 386 529 396 511C418 475 420 420 408 375C429 404 464 433 483 431C496 429 496 405 483 374C463 327 428 288 394 263C406 239 411 209 408 174C402 83 348 28 256 28Z M256 262.72C183.68 262.72 139.52 245.44 132.48 195.52C125.44 145.6 145.28 97.6 175.36 86.72C208.64 74.56 229.12 105.28 219.52 146.88C237.44 138.56 274.56 138.56 292.48 146.88C282.88 105.28 303.36 74.56 336.64 86.72C366.72 97.6 386.56 145.6 379.52 195.52C372.48 245.44 328.32 262.72 256 262.72Z M256 282C186 282 137 333 130 411C122 498 173 550 256 550C339 550 390 498 382 411C375 333 326 282 256 282Z"/>
-  <path d="M164.48 117.44C174.72 104.64 190.08 106.56 198.4 118.72C209.92 135.36 204.8 157.76 191.36 164.16C174.72 172.48 158.08 156.48 158.08 133.44L179.84 127.04Z"/>
-  <path d="M314.24 117.44C324.48 104.64 339.84 106.56 348.16 118.72C359.68 135.36 354.56 157.76 341.12 164.16C324.48 172.48 307.84 156.48 307.84 133.44L329.6 127.04Z"/>
-  <path fill="#607B88" d="M209.28 155.84Q256 113.6 302.72 155.84L256 201.28Z"/></g><g id="bang" opacity="0"><circle cx="450" cy="70" r="64" fill="#24b99f"/><rect x="440.1" y="26.4" width="19.8" height="53.5" rx="9.9" fill="#fff"/><circle cx="450" cy="103.7" r="11.1" fill="#fff"/></g></svg></div>
+    <div class="pg" id="pg"><svg viewBox="-20 -20 552 680" aria-hidden="true"><ellipse cx="256" cy="610" rx="170" ry="18" fill="#000" opacity=".35"/><path d="M256 262.72C183.68 262.72 139.52 245.44 132.48 195.52C125.44 145.6 145.28 97.6 175.36 86.72C208.64 74.56 229.12 105.28 219.52 146.88C237.44 138.56 274.56 138.56 292.48 146.88C282.88 105.28 303.36 74.56 336.64 86.72C366.72 97.6 386.56 145.6 379.52 195.52C372.48 245.44 328.32 262.72 256 262.72Z  M256 282C186 282 137 333 130 411C122 498 173 550 256 550C339 550 390 498 382 411C375 333 326 282 256 282Z" fill="#ffffff"/><g fill="#102B3B"><path fill-rule="evenodd" d="M256 28C164 28 110 83 104 174C101 209 106 239 118 263C84 288 49 327 29 374C16 405 16 429 29 431C48 433 83 404 104 375C92 420 94 475 116 511C126 529 139 541 154 550C137 561 128 578 137 587C148 597 172 589 187 582C198 591 213 591 225 566Q256 572 287 566C299 591 314 591 325 582C340 589 364 597 375 587C384 578 375 561 358 550C373 541 386 529 396 511C418 475 420 420 408 375C412 330 404 290 394 263C406 239 411 209 408 174C402 83 348 28 256 28Z M256 262.72C183.68 262.72 139.52 245.44 132.48 195.52C125.44 145.6 145.28 97.6 175.36 86.72C208.64 74.56 229.12 105.28 219.52 146.88C237.44 138.56 274.56 138.56 292.48 146.88C282.88 105.28 303.36 74.56 336.64 86.72C366.72 97.6 386.56 145.6 379.52 195.52C372.48 245.44 328.32 262.72 256 262.72Z M256 282C186 282 137 333 130 411C122 498 173 550 256 550C339 550 390 498 382 411C375 333 326 282 256 282Z"/><path class="wave" d="M394 263C428 288 463 327 483 374C496 405 496 429 483 431C464 433 429 404 408 375C412 330 404 290 394 263Z"/>
+  <path class="blink" d="M164.48 117.44C174.72 104.64 190.08 106.56 198.4 118.72C209.92 135.36 204.8 157.76 191.36 164.16C174.72 172.48 158.08 156.48 158.08 133.44L179.84 127.04Z"/>
+  <path class="blink" d="M314.24 117.44C324.48 104.64 339.84 106.56 348.16 118.72C359.68 135.36 354.56 157.76 341.12 164.16C324.48 172.48 307.84 156.48 307.84 133.44L329.6 127.04Z"/>
+  <path fill="#607B88" d="M209.28 155.84Q256 113.6 302.72 155.84L256 201.28Z"/></g><g id="bang"><circle cx="450" cy="70" r="64" fill="#24b99f"/><rect x="440.1" y="26.4" width="19.8" height="53.5" rx="9.9" fill="#fff"/><circle cx="450" cy="103.7" r="11.1" fill="#fff"/></g></svg></div>
     <div class="after" id="after">
       <p class="t3">Pinguin plugs into the fridge monitor a clinic already owns. When a unit fails, it finds a named owner, books a repair tech, lines up backup cold storage for staff to move the doses, and drafts the report.</p>
       <div class="row"><a class="pill solid" href="#pilot">Join the pilot</a><a class="pill" href="#night">Watch a rescue</a></div>
@@ -495,16 +505,16 @@ footer .wrap{padding-right:112px}
 
 <button type="button" class="pq-ask" id="pq-ask" aria-expanded="false" aria-controls="pq-panel" aria-haspopup="dialog" aria-label="Ask Pinguin">
   <svg viewBox="0 0 512 464" aria-hidden="true"><path d="M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z" fill="#ffffff"/><g fill="#102B3B"><path fill-rule="evenodd" d="M256 24C117 24 52 86 35 216C16 361 87 430 256 430S496 361 477 216C460 86 395 24 256 24Z M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z"/>
-  <path d="M113 171C129 151 153 154 166 173C184 199 176 234 155 244C129 257 103 232 103 196L137 186Z"/>
-  <path d="M347 171C363 151 387 154 400 173C418 199 410 234 389 244C363 257 337 232 337 196L371 186Z"/>
+  <path class="blink" d="M113 171C129 151 153 154 166 173C184 199 176 234 155 244C129 257 103 232 103 196L137 186Z"/>
+  <path class="blink" d="M347 171C363 151 387 154 400 173C418 199 410 234 389 244C363 257 337 232 337 196L371 186Z"/>
   <path fill="#607B88" d="M183 231Q256 165 329 231L256 302Z"/></g></svg>
   <span>Ask Pinguin</span>
 </button>
 <div class="pq-panel" id="pq-panel" hidden role="dialog" aria-labelledby="pq-title" aria-modal="false">
   <div class="pq-h">
     <svg viewBox="0 0 512 464" aria-hidden="true"><path d="M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z" fill="#ffffff"/><g fill="#102B3B"><path fill-rule="evenodd" d="M256 24C117 24 52 86 35 216C16 361 87 430 256 430S496 361 477 216C460 86 395 24 256 24Z M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z"/>
-  <path d="M113 171C129 151 153 154 166 173C184 199 176 234 155 244C129 257 103 232 103 196L137 186Z"/>
-  <path d="M347 171C363 151 387 154 400 173C418 199 410 234 389 244C363 257 337 232 337 196L371 186Z"/>
+  <path class="blink" d="M113 171C129 151 153 154 166 173C184 199 176 234 155 244C129 257 103 232 103 196L137 186Z"/>
+  <path class="blink" d="M347 171C363 151 387 154 400 173C418 199 410 234 389 244C363 257 337 232 337 196L371 186Z"/>
   <path fill="#607B88" d="M183 231Q256 165 329 231L256 302Z"/></g></svg>
     <div><p class="eyebrow">Cold-chain assistant</p><h2 id="pq-title">Pinguin</h2></div>
     <button type="button" class="pq-new" id="pq-new">New</button>
@@ -574,7 +584,7 @@ function frame(){
  const sc=1-.42*ease(seg(p,.45,.8)),ty=vh*(.64-.3*ease(seg(p,.45,.8)));
  const bob=RM?0:Math.sin(now*.8)*6*k,sw=RM?0:Math.sin(now*.35)*4*k;
  pg.style.transform=`translate(-50%,${(ty-pg.offsetHeight/2+bob).toFixed(1)}px) rotate(${sw.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
- bang.setAttribute("opacity",p>.3?1:0);
+ bang.classList.toggle("on",p>.3);
  head.style.opacity=1-seg(p,.26,.48);head.style.transform=`translateY(${-48*seg(p,.26,.48)}px)`;
  hint.style.opacity=1-seg(p,0,.08);
  after.forEach((el,i)=>{const q=ease(seg(p,.6+i*.05,.8+i*.05));el.style.opacity=q;el.style.transform=`translateY(${40*(1-q)}px)`});
