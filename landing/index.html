@@ -118,7 +118,7 @@ tr.us td{background:var(--soft);font-weight:600}
 @media(max-width:900px){.path,.ustats{grid-template-columns:repeat(2,minmax(0,1fr))}.stp::after{display:none}.fgrid{grid-template-columns:minmax(0,1fr)}}
 
 /* quote wall */
-.qwall{position:relative;overflow:hidden;min-height:min(86svh,760px);display:flex;flex-direction:column;background:#071b30;color:#fff;isolation:isolate}
+.qwall{position:relative;overflow:hidden;min-height:min(86svh,760px);flex-direction:column;background:#071b30;color:#fff;isolation:isolate}
 .aur{position:absolute;inset:-20%;z-index:-1;filter:blur(60px) saturate(130%);opacity:.9}
 .aur i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:aur 22s ease-in-out infinite alternate}
 .aur i:nth-child(1){left:5%;top:30%;width:70%;height:28%;background:radial-gradient(closest-side,rgba(36,185,159,.85),transparent);transform:rotate(-12deg)}
@@ -141,7 +141,7 @@ tr.us td{background:var(--soft);font-weight:600}
 @media(max-width:700px){.qstage{min-height:600px}.qt p{font-size:19px}.qt{max-width:100%}.qslot.b{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){.aur i{animation:none}.qt.show{animation:none;opacity:1;filter:none;transform:none}}
 /* tabs: one section per page, picked from the nav */
-main>section{display:none}main>section.tab-on{display:block}
+main>section{display:none}main>section.tab-on{display:block}main>section.qwall.tab-on{display:flex}
 .links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
 .pager{display:flex;justify-content:space-between;gap:12px;padding:28px max(24px,calc((100% - 1180px)/2 + 24px)) 96px;background:var(--paper)}.pager[data-g=dark]{background:var(--night)}.pager[data-g=dark] a{background:transparent;color:var(--on-dark);border-color:rgba(255,255,255,.22)}.pager[data-g=dark] a.next{background:var(--teal);color:var(--night);border-color:var(--teal)}
 .pager a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
