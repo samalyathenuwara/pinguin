@@ -180,6 +180,23 @@ tr.us td{background:var(--soft);font-weight:600}
 .fhead .stp{background:rgba(11,34,53,.58);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .6s,background .6s,transform .6s}
 .fhead .stp.goal:not(.on){border-color:var(--hair)}
 .fhead .stp.on{border-color:rgba(36,185,159,.75);background:rgba(20,70,80,.72);transform:translateY(-4px)}
+.nmedia{position:relative;height:min(27vh,250px);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0b2235;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.nm{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.1);filter:blur(8px);transition:opacity .9s,transform 2.4s cubic-bezier(.2,.7,.2,1),filter .9s}
+.nm.on{opacity:1;transform:scale(1);filter:none}
+.nm img{width:100%;height:100%;object-fit:cover;display:block}
+.nm::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,34,53,.85),rgba(11,34,53,.1) 55%,rgba(11,34,53,.25))}
+.nm figcaption{position:absolute;left:14px;bottom:12px;z-index:1;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#e1f5f1}
+.nm-pg{background:radial-gradient(70% 80% at 50% 60%,rgba(36,185,159,.35),transparent 70%),#0b2235}
+.nm-pg::after{background:linear-gradient(to top,rgba(11,34,53,.7),transparent 40%)}
+.nm-pgart{position:absolute;inset:8% 0 14%;display:flex;justify-content:center}
+.nm-pgart svg{height:100%;width:auto;overflow:visible}
+.nm-pgart .mbang{transform-box:fill-box;transform-origin:30% 70%;transform:scale(0) rotate(-25deg);opacity:0}
+.nm-pg.on .mbang{animation:mbang 1.8s cubic-bezier(.34,1.8,.5,1) .25s infinite}
+@keyframes mbang{0%{transform:scale(0) rotate(-25deg);opacity:0}22%{transform:scale(1.12) rotate(4deg);opacity:1}32%,62%{transform:scale(1) rotate(0);opacity:1}72%{transform:scale(1.14)}82%,100%{transform:scale(1);opacity:1}}
+#ttl .wordmark{font-size:1.04em}
+@media(max-width:900px){.nmedia{height:min(24vh,200px)}}
+@media(max-width:560px){.nmedia{display:none}}
+@media(prefers-reduced-motion:reduce){.nm{transition:opacity .3s;transform:none;filter:none}.nm-pg.on .mbang{animation:none;transform:none;opacity:1}}
 /* tabs: one section per page, picked from the nav */
 main>section{display:none}main>section.tab-on{display:block}main>section.qwall.tab-on{display:flex}
 .links a[aria-current=page]{color:var(--nf);background:color-mix(in srgb,var(--nf) 14%,transparent)}
@@ -207,7 +224,7 @@ main>section{display:none}main>section.tab-on{display:block}main>section.qwall.t
 /* trace chapter */
 .wash{position:absolute;inset:0;pointer-events:none}
 .tcopy{position:absolute;top:calc(54px + 6vh);left:0;right:0}
-.tcopy .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 40px;align-items:end}
+.tcopy .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.7fr) minmax(0,.95fr);gap:20px 40px;align-items:end}
 .fig{position:absolute;left:0;right:0;bottom:7vh;height:min(48vh,440px)}
 .fig svg{width:100%;height:100%;display:block}
 .fig text{font:12px var(--mono);fill:var(--on-dark-mute)}
@@ -414,7 +431,7 @@ footer .wrap{padding-right:112px}
     <div class="wash" id="wash"></div>
     <div class="tcopy"><div class="wrap">
       <div><p class="eyebrow">Friday, 11:40 PM · Riverside Family Clinic · Unit B</p><h2 class="t1" style="margin-top:12px" id="ttl">412 doses. A compressor about to quit.</h2></div>
-      <div class="meter" id="meter" style="color:var(--on-dark)"><p class="eyebrow">Doses out of range</p><b id="mins">0 min</b><span class="trk"><i id="mbar"></i></span><p class="eyebrow" style="margin-top:10px" id="clk">11:40 PM · 4.6°C</p></div>
+      <div class="meter" id="meter" style="color:var(--on-dark)"><p class="eyebrow">Doses out of range</p><b id="mins">0 min</b><span class="trk"><i id="mbar"></i></span><p class="eyebrow" style="margin-top:10px" id="clk">11:40 PM · 4.6°C</p></div><div class="nmedia" id="nmedia" aria-hidden="true"><figure class="nm on"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Comirnaty_Omicron_XBB.1.5_vials_2023.jpg/1280px-Comirnaty_Omicron_XBB.1.5_vials_2023.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="object-position:center"><figcaption>412 doses on the shelf</figcaption></figure><figure class="nm nm-pg"><div class="nm-pgart" id="nmpg"></div><figcaption>Pinguin heard it first</figcaption></figure><figure class="nm"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Moderna_COVID-19_vaccine_to_Naval_Support_Activity_Souda_Bay%2C_Greece_%286476790%29.jpg/1280px-Moderna_COVID-19_vaccine_to_Naval_Support_Activity_Souda_Bay%2C_Greece_%286476790%29.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="object-position:center 40%"><figcaption>Doses on the move</figcaption></figure><figure class="nm"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Vaccine%3B_Temperature%3B_Refrigerator_%285941076542%29.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="object-position:center 30%"><figcaption>Safe in a working fridge</figcaption></figure></div>
     </div></div>
     <div class="fig" id="fig"><svg id="tr" aria-label="Fridge temperature over two hours against the 2 to 8 °C band"></svg>
       <div class="say" id="say"></div>
@@ -673,7 +690,7 @@ footer .wrap{padding-right:112px}
 </section>
 </main>
 <nav class="pager" id="pager" aria-label="Next page"></nav>
-<footer data-g="dark"><div class="wrap"><span>Pinguin · WiCS × Pava Center Grokathon, Dec 2026 · Team: Ye Yint, Samalya, Jillian</span><span>Sample clinic and numbers in the demo · decision support, not a clinical determination · Photos: <a href="https://commons.wikimedia.org/wiki/File:120107-F-ZF730-0059.jpg" style="color:inherit">Staff Sgt. Joshua Magbanua, U.S. Air Force</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:USAID_carriers_for_COVID-19_vaccines_(51631454220).jpg" style="color:inherit">UNICEF Ukraine</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:BioFarma_vaccine_vials_Bandung.jpg" style="color:inherit">Ümit Kartoğlu for VOA</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_arrives_at_Aviano_(6475805).jpg" style="color:inherit">Staff Sgt. Kelsey Owen, U.S. Air Force</a> (Public domain) via Wikimedia Commons</span></div></footer>
+<footer data-g="dark"><div class="wrap"><span>Pinguin · WiCS × Pava Center Grokathon, Dec 2026 · Team: Ye Yint, Samalya, Jillian</span><span>Sample clinic and numbers in the demo · decision support, not a clinical determination · Photos: <a href="https://commons.wikimedia.org/wiki/File:120107-F-ZF730-0059.jpg" style="color:inherit">Staff Sgt. Joshua Magbanua, U.S. Air Force</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:USAID_carriers_for_COVID-19_vaccines_(51631454220).jpg" style="color:inherit">UNICEF Ukraine</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:BioFarma_vaccine_vials_Bandung.jpg" style="color:inherit">Ümit Kartoğlu for VOA</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:COVID-19_vaccine_arrives_at_Aviano_(6475805).jpg" style="color:inherit">Staff Sgt. Kelsey Owen, U.S. Air Force</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Comirnaty_Omicron_XBB.1.5_vials_2023.jpg" style="color:inherit">Whispyhistory</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Moderna_COVID-19_vaccine_to_Naval_Support_Activity_Souda_Bay,_Greece_(6476790).jpg" style="color:inherit">PO1 Kegan Kay, U.S. Navy</a> (Public domain), <a href="https://commons.wikimedia.org/wiki/File:Vaccine;_Temperature;_Refrigerator_(5941076542).jpg" style="color:inherit">NIST</a> (Public domain) via Wikimedia Commons</span></div></footer>
 
 <button type="button" class="pq-ask" id="pq-ask" aria-expanded="false" aria-controls="pq-panel" aria-haspopup="dialog" aria-label="Ask Pinguin">
   <svg viewBox="0 0 512 464" aria-hidden="true"><path d="M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z" fill="#ffffff"/><g fill="#102B3B"><path fill-rule="evenodd" d="M256 24C117 24 52 86 35 216C16 361 87 430 256 430S496 361 477 216C460 86 395 24 256 24Z M256 398C143 398 74 371 63 293C52 215 83 140 130 123C182 104 214 152 199 217C227 204 285 204 313 217C298 152 330 104 382 123C429 140 460 215 449 293C438 371 369 398 256 398Z"/>
@@ -813,7 +830,7 @@ const N=120,FAIL=20,WARN=24,EXC=32,MOVE=50,ARRIVE=70;const T=[],D=[];let s=7;con
 for(let i=0;i<N;i++){T.push(i<FAIL?4.6+(rnd()-.5)*.5:4.6+9.2*(1-Math.exp(-(i-FAIL)/24))+(rnd()-.5)*.3);D.push(i<MOVE?null:i<ARRIVE?T[MOVE]-(T[MOVE]-6.2)*((i-MOVE)/(ARRIVE-MOVE)):4.8+1.4*Math.exp(-(i-ARRIVE)/6)+(rnd()-.5)*.2)}
 const tm=i=>{const m=40+i,h=(23+Math.floor(m/60))%24;return((h%12)||12)+":"+String(m%60).padStart(2,"0")+(h<12?" AM":" PM")};
 const SAY=[[WARN,"","<b>Unit B is warming.</b> I'm calling Nurse Ruiz now."],[EXC,"","<b>Out of range at 8.0°C.</b> Room found at Eastside, tech booked."],[MOVE,"ok","<b>Doses on the move.</b> Cooler at 6°C, 1.2 mi to go."],[ARRIVE,"ok","<b>Doses safe at Eastside.</b> Report drafted for you to sign."]];
-const TTL=[[0,"412 doses. A compressor about to quit."],[WARN,"Pinguin hears it before it breaks."],[MOVE,"The doses leave before the damage does."],[ARRIVE,"Safe by 1:10 AM. Nobody lost a weekend."]];
+const TTL=[[0,"412 doses. A compressor about to quit."],[WARN,'<span class="wordmark" role="img" aria-label="Pinguin">p<span class="wordmark-accent">!</span>nguin</span> hears it before it breaks.'],[MOVE,"The doses leave before the damage does."],[ARRIVE,"Safe by 1:10 AM. Nobody lost a weekend."]];
 const sv=$("tr");let geo=null,last=-1;
 function layout(){const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;const L=Math.max(24,innerWidth*.04)+28,R=Math.max(24,innerWidth*.04),Tp=10,B=26;
  const x=i=>L+(W-L-R)*i/(N-1),y=v=>Tp+(H-Tp-B)*(1-v/14);
@@ -828,6 +845,7 @@ function layout(){const W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return;cons
 const hero=$("top"),night=$("night"),how=$("how"),pg=$("pg"),after=[...$("after").children],head=$("head"),hint=$("hint"),bang=$("bang"),nav=$("nav");
 const steps=[...how.querySelectorAll(".step")],cards=[...how.querySelectorAll(".card")],dots=[...$("dots").children];
 const grounds=[...document.querySelectorAll("main>[data-g],footer")];
+const nms=[...document.querySelectorAll("#nmedia .nm")];{const c=pg.querySelector("svg").cloneNode(true),b=c.querySelector("#bang");if(b){b.removeAttribute("id");b.setAttribute("class","mbang")}$("nmpg").append(c)}
 function frame(){
  const now=performance.now()/1000;
  const p=RM?1:prog(hero),vh=innerHeight,k=Math.max(0,1-p*4);
@@ -846,7 +864,8 @@ function frame(){
    $("wash").style.background=i>=ARRIVE?"radial-gradient(120% 90% at 50% 85%,rgba(36,185,159,.22),transparent 62%)":`radial-gradient(120% 90% at 50% 85%,rgba(239,125,150,${(.05+.3*heat).toFixed(3)}),transparent 62%)`;
    let cur=null;for(const x of SAY)if(i>=x[0])cur=x;const say=$("say");
    if(cur){say.className="say show "+cur[1];say.innerHTML=cur[2];const w=say.offsetWidth||260;say.style.left=Math.max(16,Math.min(geo.x(i)+14,geo.W-w-16))+"px";say.style.top=Math.max(-20,geo.y(v)-74)+"px"}else say.className="say";
-   let tt=TTL[0][1];for(const t of TTL)if(i>=t[0])tt=t[1];if($("ttl").textContent!==tt)$("ttl").textContent=tt;}}
+   let tt=TTL[0][1];for(const t of TTL)if(i>=t[0])tt=t[1];if($("ttl").innerHTML!==tt)$("ttl").innerHTML=tt;
+   const mk=i<WARN?0:i<MOVE?1:i<ARRIVE?2:3;nms.forEach((e,j)=>e.classList.toggle("on",j===mk));}}
  const hp=RM?0:prog(how),si=Math.min(3,Math.floor(hp*4));
  steps.forEach((e,j)=>e.classList.toggle("on",RM?j===0:j===si));dots.forEach((e,j)=>e.classList.toggle("on",j<=si));
  cards.forEach((e,j)=>e.classList.toggle("on",si===3?j===3:j<=si&&j<3));
