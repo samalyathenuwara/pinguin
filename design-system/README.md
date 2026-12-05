@@ -37,10 +37,7 @@ Aurora gradient: polar sky `#071b30 → #153b52 → #102b3b`, with soft bands of
 
 ## Type
 
-The interface follows the feel of outdoorvoices.com (an oldstyle serif for headlines over a Futura-like geometric sans), using free Google Fonts:
-
-- **Newsreader** (500, tight tracking) for display headlines, section titles and card titles: the stand-in for Outdoor Voices' Merlo.
-- **Jost** for interface and body text, buttons and labels: a free Futura-style geometric sans, the stand-in for OV Gothic.
+- **Instrument Sans** for everything in the interface: display headlines (600, tight tracking), titles, body, buttons and labels. No serif.
 - **DM Mono** for operational data: times, countdowns, temperatures, route IDs and small uppercase system labels.
 - **Nunito 900 is for the p!nguin wordmark only.** Never use it for UI text.
 
