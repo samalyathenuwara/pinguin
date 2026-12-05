@@ -10,7 +10,7 @@ export const DEFAULT_LIMITS = {
   windowMs: 10 * 60 * 1000,
   maxPerWindow: 20,
   maxConcurrent: 2,
-  maxTokens: 700,
+  maxTokens: 90,
   upstreamTimeoutMs: 120_000,
 };
 

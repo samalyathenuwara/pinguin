@@ -347,13 +347,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .pq-ask{position:fixed;z-index:40;right:max(16px,2vw);bottom:max(16px,2vw);display:flex;align-items:center;gap:8px;height:56px;padding:0 16px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 12px 32px rgba(4,16,28,.28);font:800 15px var(--font);cursor:pointer}
 .pq-ask svg,.pq-h svg{width:40px;height:40px;display:block;flex:none}
 .pq-ask:hover{background:var(--soft)}
-.pq-ask:focus-visible,.pq-x:focus-visible,.pq-new:focus-visible,.pq-send:focus-visible,.pq-chip:focus-visible,.pq-in:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pq-ask:focus-visible,.pq-x:focus-visible,.pq-new:focus-visible,.pq-speak:focus-visible,.pq-mic:focus-visible,.pq-send:focus-visible,.pq-chip:focus-visible,.pq-in:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .pq-panel{position:fixed;z-index:40;right:max(16px,2vw);bottom:calc(max(16px,2vw) + 68px);width:min(400px,calc(100vw - 24px));height:min(640px,calc(100dvh - 168px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 64px rgba(4,16,28,.38);overflow:hidden}
 .pq-panel[hidden]{display:none}
 .pq-h{display:flex;align-items:center;gap:12px;padding:14px 12px 12px 14px;background:radial-gradient(120% 140% at 80% 120%,rgba(36,185,159,.45),transparent 50%),linear-gradient(135deg,var(--sky1),var(--sky2));color:var(--on-dark)}
 .pq-h .eyebrow{color:var(--mint)}
 .pq-h h2{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.pq-new{margin-left:auto;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:700 13px var(--font);cursor:pointer}
+.pq-new,.pq-speak{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:700 13px var(--font);cursor:pointer}
+.pq-speak{margin-left:auto}
+.pq-speak.on{background:var(--teal);color:var(--night);border-color:var(--teal)}
 .pq-new:hover,.pq-x:hover{background:rgba(255,255,255,.1)}
 .pq-x{width:36px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;font:700 22px/1 var(--font);cursor:pointer}
 .pq-note,.pq-banner{margin:0;padding:8px 14px;font-size:13px;line-height:1.45}
@@ -372,6 +374,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .pq-f{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-end;gap:8px;margin:0;padding:10px 12px 12px;border-top:1px solid var(--line);background:var(--card)}
 .pq-in{flex:1;resize:none;min-height:46px;max-height:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:16px/1.4 var(--font)}
 .pq-in::placeholder{color:var(--mute)}
+.pq-mic{flex:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pq-mic svg{width:22px;height:22px;display:block}
+.pq-mic.on{background:var(--teal);color:var(--night);border-color:var(--teal)}
 .pq-send{min-height:46px;padding:0 14px;border:0;border-radius:10px;background:var(--ice);color:#fff;font:800 14px var(--font);cursor:pointer}
 .pq-send:disabled{opacity:.45;cursor:default}
 .pq-wait{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
@@ -692,6 +697,7 @@ footer .wrap{padding-right:112px}
   <path class="blink" d="M347 171C363 151 387 154 400 173C418 199 410 234 389 244C363 257 337 232 337 196L371 186Z"/>
   <path fill="#607B88" d="M183 231Q256 165 329 231L256 302Z"/></g></svg>
     <div><p class="eyebrow">Cold-chain assistant</p><h2 id="pq-title">Pinguin</h2></div>
+    <button type="button" class="pq-speak" id="pq-speak" aria-pressed="false">Speak</button>
     <button type="button" class="pq-new" id="pq-new">New</button>
     <button type="button" class="pq-x" id="pq-x" aria-label="Close chat">×</button>
   </div>
@@ -701,6 +707,7 @@ footer .wrap{padding-right:112px}
   <p class="pq-sr" id="pq-status" role="status"></p>
   <form class="pq-f" id="pq-form">
     <label class="pq-sr" for="pq-in">Message</label>
+    <button type="button" class="pq-mic" id="pq-mic" aria-pressed="false" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
     <textarea id="pq-in" class="pq-in" rows="1" maxlength="2000" placeholder="What's the logger showing?" autocomplete="off" enterkeyhint="send"></textarea>
     <button type="submit" class="pq-send" id="pq-send" disabled>Send</button>
   </form>
@@ -872,8 +879,11 @@ const loop=()=>{frame();if(!RM)requestAnimationFrame(loop)};loop();
 </script>
 <script>
 {
-const ask=document.getElementById("pq-ask"),panel=document.getElementById("pq-panel"),log=document.getElementById("pq-log"),form=document.getElementById("pq-form"),input=document.getElementById("pq-in"),sendBtn=document.getElementById("pq-send"),banner=document.getElementById("pq-banner"),status=document.getElementById("pq-status");
-const WELCOME="Tell me what the logger is doing. I'll give you the next step: who to call, what to write down, and how to keep the doses cold. I can't say whether a dose is still good.";
+const ask=document.getElementById("pq-ask"),panel=document.getElementById("pq-panel"),log=document.getElementById("pq-log"),form=document.getElementById("pq-form"),input=document.getElementById("pq-in"),sendBtn=document.getElementById("pq-send"),banner=document.getElementById("pq-banner"),status=document.getElementById("pq-status"),micBtn=document.getElementById("pq-mic"),speakBtn=document.getElementById("pq-speak");
+const WELCOME="What's the logger showing, and is anyone with the fridge right now?";
+const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+let speakOn=false,listening=false,rec=null;
+try{speakOn=sessionStorage.getItem("pq-speak")==="1"}catch(e){}
 const STARTERS=["Our fridge just left 2–8°C. What should we do first?","What should we write down for the excursion report?","How does Pinguin move doses to another clinic?"];
 const history=[];
 let busy=false,abort=null,generation=0;
@@ -881,7 +891,13 @@ const format=text=>text.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}
 const pin=()=>{log.scrollTop=log.scrollHeight};
 function bubble(kind,text){const el=document.createElement("div");el.className="pq-msg "+kind;el.textContent=text;log.appendChild(el);pin();return el}
 function setStatus(text){status.textContent=text||""}
-function sync(){sendBtn.textContent=busy?"Stop":"Send";sendBtn.disabled=busy?false:input.value.trim().length===0;sendBtn.setAttribute("aria-label",busy?"Stop reply":"Send message")}
+function sync(){sendBtn.textContent=busy?"Stop":"Send";sendBtn.disabled=busy?false:input.value.trim().length===0;sendBtn.setAttribute("aria-label",busy?"Stop reply":"Send message");speakBtn.classList.toggle("on",speakOn);speakBtn.setAttribute("aria-pressed",speakOn?"true":"false");speakBtn.setAttribute("aria-label",speakOn?"Stop reading replies aloud":"Read replies aloud");micBtn.classList.toggle("on",listening);micBtn.setAttribute("aria-pressed",listening?"true":"false");micBtn.setAttribute("aria-label",listening?"Stop listening":"Speak instead of typing")}
+function plain(text){return String(text||"").replace(/\*\*/g,"").replace(/[#*_]/g,"").replace(/\s+/g," ").trim()}
+function stopTalking(){if(window.speechSynthesis)speechSynthesis.cancel()}
+function sayAloud(text){if(!speakOn||!window.speechSynthesis)return;const said=plain(text);if(!said)return;stopTalking();const u=new SpeechSynthesisUtterance(said);u.lang="en-US";u.rate=1;speechSynthesis.speak(u)}
+function lastBotText(){const nodes=[...log.querySelectorAll(".pq-msg.bot")];return nodes.length?nodes[nodes.length-1].textContent:""}
+function focusInput(){if(!matchMedia("(pointer: coarse)").matches)input.focus()}
+function stopMic(){listening=false;try{rec&&rec.stop()}catch(e){}sync()}
 function showWelcome(){
   log.replaceChildren();
   bubble("bot",WELCOME);
@@ -917,11 +933,14 @@ function reset(){
   abort?.abort();
   abort=null;busy=false;history.length=0;
   input.value="";input.style.height="auto";
+  stopTalking();stopMic();
   showWelcome();setStatus("");sync();
 }
 async function send(raw){
   const text=String(raw??"").trim();
   if(!text||busy)return;
+  stopTalking();
+  if(listening)stopMic();
   if(history.length>=20){showError("This chat is full. Start a new one.");return}
   const gen=++generation;
   log.querySelector(".pq-chips")?.remove();
@@ -969,6 +988,7 @@ async function send(raw){
     if(!reply.trim())throw Object.assign(new Error("Pinguin didn't send a reply. Try again."),{friendly:true});
     history.push({role:"assistant",content:reply});
     setStatus("Pinguin replied.");
+    sayAloud(reply);
   }catch(err){
     if(gen!==generation)return;
     if(err.name==="AbortError"){
@@ -982,14 +1002,43 @@ async function send(raw){
   }finally{
     if(gen!==generation)return;
     busy=false;abort=null;sync();
-    if(!panel.hidden)input.focus();
+    if(!panel.hidden)focusInput();
   }
 }
-function open(){panel.hidden=false;ask.setAttribute("aria-expanded","true");refresh();input.focus()}
+function open(){panel.hidden=false;ask.setAttribute("aria-expanded","true");refresh();focusInput()}
 function close(){panel.hidden=true;ask.setAttribute("aria-expanded","false");ask.focus()}
 ask.addEventListener("click",()=>panel.hidden?open():close());
 document.getElementById("pq-x").addEventListener("click",close);
-document.getElementById("pq-new").addEventListener("click",()=>{reset();input.focus()});
+document.getElementById("pq-new").addEventListener("click",()=>{reset();focusInput()});
+speakBtn.addEventListener("click",()=>{
+  speakOn=!speakOn;
+  try{sessionStorage.setItem("pq-speak",speakOn?"1":"0")}catch(e){}
+  sync();
+  if(speakOn)sayAloud(lastBotText());
+  else stopTalking();
+});
+micBtn.addEventListener("click",()=>{
+  if(!SpeechRec){showError("This browser can't hear you. Chrome on a phone can.");return}
+  if(listening){stopMic();return}
+  stopTalking();
+  rec=new SpeechRec();
+  rec.lang="en-US";
+  rec.interimResults=true;
+  rec.continuous=false;
+  rec.onresult=ev=>{
+    let said="";
+    for(let i=ev.resultIndex;i<ev.results.length;i++){
+      const bit=ev.results[i][0].transcript;
+      if(ev.results[i].isFinal)said+=bit;
+      else{input.value=bit;input.dispatchEvent(new Event("input"))}
+    }
+    said=said.trim();
+    if(said){input.value=said;send(said)}
+  };
+  rec.onerror=ev=>{listening=false;sync();if(!ev||ev.error==="aborted"||ev.error==="no-speech")return;showError("I didn't catch that. Try the mic again.")};
+  rec.onend=()=>{listening=false;sync()};
+  try{rec.start();listening=true;sync();setStatus("Listening.")}catch(e){showError("The mic didn't start. Try again.")}
+});
 form.addEventListener("submit",e=>{e.preventDefault();if(busy){abort?.abort();return}send(input.value)});
 input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}});
 input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(120,input.scrollHeight)+"px";sync()});
