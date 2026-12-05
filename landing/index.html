@@ -241,23 +241,11 @@ th{font-weight:700}td.y{color:var(--ok);font-weight:700}td.n{color:var(--fg2)}
   .dispatch-lane li::before{top:4px}
   .dispatch-lane li:not(:last-child)::after{top:14px;bottom:-4px;left:4px;width:2px;height:auto}
 }
-.pb2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
-.golive{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.golive ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
-.golive li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45}
-.golive li::before{content:"";width:18px;height:18px;border-radius:6px;border:2px solid var(--teal);margin-top:2px}
-.golive li b{display:block}
-.proof{background:var(--night);color:var(--on-dark);border-radius:18px;padding:24px;background-image:radial-gradient(ellipse at 80% 120%,rgba(36,185,159,.35),transparent 55%)}
-.proof h3{font:600 24px/1.15 var(--serif);letter-spacing:-.02em;margin-top:8px}
-.proof p{color:var(--on-dark-mute);font-size:15px;margin-top:8px}
-.measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
-.measures div{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:14px}
-.measures small{display:block;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice-hi)}
 .caveats{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
 .caveats div{border-top:1px solid var(--line);padding:18px 0;font-size:15px;color:var(--mute)}
 .caveats b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
-@media(max-width:900px){.pb2{grid-template-columns:minmax(0,1fr)}.caveats{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.axis,.trow{grid-template-columns:minmax(0,1fr);gap:10px}.axis>span{display:none}.who{grid-column:1;grid-template-columns:minmax(0,1fr)}.measures{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.caveats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.axis,.trow{grid-template-columns:minmax(0,1fr);gap:10px}.axis>span{display:none}.who{grid-column:1;grid-template-columns:minmax(0,1fr)}}
 /* closing */
 .close{text-align:center}
 form{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
@@ -430,17 +418,6 @@ footer .wrap{padding-right:112px}
         <div class="who"><div><small>Product / dispatcher</small>Checklist, pick list by lot, timestamps</div><div><small>People</small>Stop vaccinating from the unit; label DO NOT USE; pack and move; confirm backup is in range</div></div></div>
       <div class="trow"><div class="stg"><b>File</b><small>T+25–60</small></div><div class="track"><span class="span" style="left:41.667%;width:58.333%;background:var(--ice-hi)"></span></div>
         <div class="who"><div><small>Product / dispatcher</small>Draft CDC worksheet, manufacturer packets and state notice</div><div><small>People</small>Sign; call manufacturers; submit to state</div></div></div>
-    </div>
-
-    <div class="pb2 rv">
-      <div class="golive"><p class="eyebrow">Before go-live, per clinic</p><ul>
-        <li><span><b>People ladder</b>Primary and backup vaccine coordinator, on-call manager, medical director, with mobiles</span></li>
-        <li><span><b>Backup storage</b>On-site unit and/or a partner site with a 24-hour contact and capacity confirmation</span></li>
-        <li><span><b>Repair</b>Preferred vendor and backup: hours, fees, cost cap, and how they confirm jobs</span></li>
-        <li><span><b>Alarm path</b>Monitor reaches us; emergency plan and VFC reporting channel on file; offline paper copy</span></li>
-      </ul></div>
-      <div class="proof"><p class="eyebrow" style="color:var(--on-dark-mute)">Pilot proof</p><h3>A Friday-night drill with 3 to 5 clinics.</h3><p>The happy path, plus failures: an unreachable coordinator, a vendor who declines, a receiving site that is full.</p>
-        <div class="measures"><div><small>Measure</small>Time to owner</div><div><small>Measure</small>Receiving site YES</div><div><small>Measure</small>Accepted repair ETA</div><div><small>Measure</small>Dispatcher minutes</div></div></div>
     </div>
 
     <div class="caveats rv">
